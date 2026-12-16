@@ -1,0 +1,30 @@
+// Rend les images fixes : node render.mjs [indices] [--nosub]
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const root = path.dirname(new URL(import.meta.url).pathname);
+const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2' };
+const srv = http.createServer((q, s) => {
+  const f = path.join(root, decodeURIComponent(q.url.split('?')[0]) === '/' ? 'index.html' : decodeURIComponent(q.url.split('?')[0]));
+  if (!f.startsWith(root) || !fs.existsSync(f)) { s.writeHead(404); return s.end(); }
+  s.writeHead(200, { 'content-type': types[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(s);
+}).listen(0);
+const port = srv.address().port;
+const args = process.argv.slice(2);
+const nosub = args.includes('--nosub');
+const ids = (args.find((a) => /^[0-9,]+$/.test(a)) || '0,1,2,3,4').split(',').map(Number);
+const names = ['1_personnage', '2_chat', '3_dragon', '4_monstre', '5_ville'];
+fs.mkdirSync(path.join(root, 'out'), { recursive: true });
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+for (const i of ids) {
+  const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
+  p.on('console', (m) => m.type() === 'error' && console.log('console:', m.text()));
+  p.on('pageerror', (e) => console.log('pageerror:', e.message));
+  const t = Date.now();
+  await p.goto(`http://localhost:${port}/?s=${i}${nosub ? '&nosub' : ''}`);
+  await p.waitForFunction('window.__done', null, { timeout: 180000 });
+  await p.screenshot({ path: path.join(root, 'out', names[i] + '.png') });
+  console.log(names[i], ((Date.now() - t) / 1000).toFixed(1) + 's');
+  await p.close();
+}
+await b.close(); srv.close();
