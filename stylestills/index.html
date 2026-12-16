@@ -17,15 +17,52 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
 <script type="module">
 import * as THREE from 'three';
 import { SCENES } from '/src/scenes.js';
+import { sceneDinner, sceneSquare } from '/src/scenes2.js';
+SCENES.push(sceneDinner, sceneSquare);
 await document.fonts.load('900 40px Fraunces'); await document.fonts.load('italic 900 40px Mont'); await document.fonts.load('800 40px Fraunces');
 const i = +new URLSearchParams(location.search).get('s');
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 r.setPixelRatio(1); r.setSize(1080, 1920);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
-const { scene, camera, sub, subStyle } = SCENES[i]();
+const { scene, camera, sub, subStyle, post } = SCENES[i]();
 const el = document.getElementById('sub'); if (subStyle) el.className = subStyle;
 el.innerHTML = new URLSearchParams(location.search).has('nosub') ? '' : sub;
-r.render(scene, camera);
+if (post) {
+  r.shadowMap.type = THREE.VSMShadowMap;
+  document.getElementById('c').style.filter = 'none'; document.getElementById('vig').style.display = 'none';
+  const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+  const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+  const { GTAOPass } = await import('three/addons/postprocessing/GTAOPass.js');
+  const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+  const { BokehPass } = await import('three/addons/postprocessing/BokehPass.js');
+  const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+  const { ShaderPass } = await import('three/addons/postprocessing/ShaderPass.js');
+  const rt = new THREE.WebGLRenderTarget(1080, 1920, { type: THREE.HalfFloatType, samples: 4 });
+  const c = new EffectComposer(r, rt);
+  c.addPass(new RenderPass(scene, camera));
+  if (post.ao) {
+    const ao = new GTAOPass(scene, camera, 1080, 1920);
+    ao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1, samples: 16 });
+    ao.blendIntensity = post.ao; c.addPass(ao);
+  }
+  if (post.dof) c.addPass(new BokehPass(scene, camera, post.dof));
+  if (post.bloom) c.addPass(new UnrealBloomPass(new THREE.Vector2(1080, 1920), post.bloom, 0.5, 1.2));
+  c.addPass(new OutputPass());
+  // étalonnage : désaturation légère, réchauffement, grain fixe (déterministe), vignette
+  c.addPass(new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, grain: { value: post.grain || 0 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float grain; varying vec2 vUv;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))) * 43758.5453); }
+      void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb;
+        float l = dot(c, vec3(0.299,0.587,0.114)); c = mix(vec3(l), c, 0.86);
+        c *= vec3(1.02, 1.0, 0.96);
+        c += (h(vUv * vec2(1080.0,1920.0)) - 0.5) * grain;
+        vec2 d = vUv - 0.5; c *= 1.0 - 0.35 * smoothstep(0.35, 0.85, length(d * vec2(1.0, 0.8)));
+        gl_FragColor = vec4(c, 1.0); }`,
+  }));
+  c.render();
+} else r.render(scene, camera);
 window.__done = true;
 </script></body></html>

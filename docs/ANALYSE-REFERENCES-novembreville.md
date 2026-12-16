@@ -47,3 +47,25 @@ Format : 576×1024 à 30 i/s, sans doute téléchargé en basse définition.
 | Sous-titres | Poppins MAJUSCULES, mots-clés jaunes | serif gras, casse normale, blanc |
 | Plans | 6–8 par vidéo | ≈ 90 par vidéo |
 | Peau | blanche | beige (héros blanc) |
+
+## Pourquoi nos images v1 étaient moins bonnes, et ce qui a été corrigé (v2, 16/12/2026)
+Comparaison image par image (`stylestills/out/comparaison_v2.png`) :
+
+| Écart v1 | Chez @novembreville | Correction v2 |
+|---|---|---|
+| Personnages en ombrage toon à 3 bandes : effet « 3D bon marché » | Personnages presque plats, ombre à peine visible | `setShading('flat')` : rampe douce, quasi plate |
+| Contours sur tous les objets du décor : image chargée | Contours seulement sur les personnages : ils se détachent du décor | Décor sans contour (`o: 0`) |
+| Lumière dure, aucune lumière indirecte : effet plastique | Ombres très douces, coins assombris, lumière qui « baigne » | Occlusion ambiante GTAO, ombres VSM floues, hémisphère doux |
+| Couleurs saturées | Palette éteinte : gris-vert, beige, ardoise | Désaturation de 14 %, léger réchauffement |
+| Image trop nette et propre | Grain léger, vignette, halo des lampes | Grain fixe, vignette, bloom réservé aux sources (seuil au-dessus du blanc) |
+| Yeux énormes | Yeux plus petits, petite bouche, yeux fermés « ^^ » | `nvFace` aux proportions des références |
+| Murs nus | Papier peint à pois, parquet, carrelage en damier, cadres, calendrier | Textures dessinées sur canevas |
+| Cadrages serrés, en biais | Perspective frontale, souvent symétrique ; personnages plus petits dans des pièces plus grandes | Caméra frontale, recul, personnages réduits |
+
+Piège rencontré : le flou de profondeur (BokehPass) efface les contours, qui sont des coques inversées absentes de la passe de profondeur. Il est désactivé ; c'est le brouillard qui donne la profondeur.
+
+## Comment ces vidéos sont probablement faites (hypothèse, confiance moyenne)
+- Les décors ont un rendu de lumière physique (lumière indirecte, occlusion ambiante, ombres douces) typique de Blender (Eevee ou Cycles). Confiance d'environ 60 %.
+- Les personnages sont des rigs réutilisés avec un ombrage plat et un contour épais : *toon shader* plus coque inversée ou Freestyle, ou bien des pantins 2D. Les mêmes poses reviennent d'une vidéo à l'autre.
+- L'animation est minimale : petites rotations de membres, clignements, lents zooms. C'est rentable à produire en volume.
+- Rien n'indique Claude Code en particulier. Si c'est le cas, l'usage le plus probable est l'écriture de scripts Python pour Blender (`bpy`).

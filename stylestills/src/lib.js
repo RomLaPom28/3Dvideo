@@ -13,19 +13,25 @@ export function rng(seed) {
   };
 }
 
-const grad = (() => {
-  const d = new Uint8Array([165, 165, 165, 255, 220, 220, 220, 255, 255, 255, 255, 255]);
-  const t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat);
-  t.minFilter = t.magFilter = THREE.NearestFilter;
+function makeGrad(levels, smooth = false) {
+  const d = new Uint8Array(levels.flatMap((v) => [v, v, v, 255]));
+  const t = new THREE.DataTexture(d, levels.length, 1, THREE.RGBAFormat);
+  t.minFilter = t.magFilter = smooth ? THREE.LinearFilter : THREE.NearestFilter;
   t.needsUpdate = true;
   return t;
-})();
+}
+// Rampe d'ombrage des personnages. 'toon' = 3 aplats nets ; 'flat' = quasi plat, ombre très douce (style @novembreville).
+export const STYLE = { grad: makeGrad([165, 220, 255]) };
+export function setShading(mode) {
+  STYLE.grad = mode === 'flat' ? makeGrad([205, 228, 246, 255, 255], true) : makeGrad([165, 220, 255]);
+  for (const k of [...cache.keys()]) if (k[0] === 't') cache.delete(k);
+}
 
 const cache = new Map();
 // Matériau toon 3 tons (personnages, créatures).
 export function toon(color, opts = {}) {
   const k = 't' + color + JSON.stringify(opts);
-  if (!cache.has(k)) cache.set(k, new THREE.MeshToonMaterial({ color, gradientMap: grad, ...opts }));
+  if (!cache.has(k)) cache.set(k, new THREE.MeshToonMaterial({ color, gradientMap: STYLE.grad, ...opts }));
   return cache.get(k);
 }
 // Matériau doux pour les décors.
