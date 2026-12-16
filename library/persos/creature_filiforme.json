@@ -2,7 +2,7 @@
  "nom": "Créature filiforme (statue vivante)",
  "statut": "brouillon",
  "morpho": "adulte",
- "echelle": 2.7,
+ "echelle": 3.8,
  "trait": 0.03,
  "ajuste": {
   "R": 0.3,
@@ -39,7 +39,7 @@
  "chaussures": "#17181f",
  "yeux": {
   "lumineux": "#ffffff",
-  "intensite": 2.0,
+  "intensite": 1.5,
   "x": 0.3,
   "y": 0.12,
   "rx": 0.2,

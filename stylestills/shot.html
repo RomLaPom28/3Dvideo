@@ -32,5 +32,5 @@ const meterAt = (S.post.meterAt ?? 0.5) * shot.dur;
 window.__meter = meterExposure(r, comp, r.getContext(), S.post, () => { S.update(meterAt); comp.render(); });
 window.__dur = shot.dur;
 window.__frame = (t, q = 0.9) => { S.update(t); comp.render(); return c.toDataURL('image/jpeg', q).slice(23); };
-window.__render = (t) => { S.update(t); comp.render(); }; window.__gl = r.getContext(); window.__info = () => { r.info.autoReset = false; r.info.reset(); comp.render(); return JSON.stringify(r.info.render); }; window.__ready = true;
+window.__render = (t) => { S.update(t); comp.render(); }; window.__gl = r.getContext(); window.__info = () => { r.info.autoReset = false; r.info.reset(); comp.render(); return JSON.stringify(r.info.render); }; window.__S = S; window.__ready = true;
 </script></body></html>

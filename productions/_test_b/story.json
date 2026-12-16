@@ -1,10 +1,248 @@
-{ "id": "_test_b", "end": 6.0, "keywords": [],
-  "shots": [
-  { "id": 1, "t": 0, "set": "studio", "opts": { "light": "neutre" }, "cam": [[0, 1.3, 9], [0, 1.0, 0], 40], "move": { "type": "push", "k": 0 },
-    "actors": [ { "who": "perso", "fiche": "policier", "p": [-1.0, 0], "ry": 0.3, "mood": "surprise" },
-                { "who": "perso", "fiche": "vieil_homme", "p": [1.0, 0], "ry": -0.3, "mood": "peur" } ] },
-  { "id": 2, "t": 2, "set": "studio", "opts": { "light": "neutre" }, "cam": [[0, 4.5, 22], [0, 4.2, 0], 40], "move": { "type": "push", "k": 0 },
-    "actors": [ { "who": "perso", "fiche": "creature_filiforme", "p": [0, 0], "ry": 0.4, "pose": "saisie", "serre": 0.2 },
-                { "who": "perso", "fiche": "policier", "p": [2.2, 1.5], "ry": -0.4 } ] },
-  { "id": 3, "t": 4, "set": "studio", "opts": { "light": "neutre" }, "cam": [[0.5, 7.2, 6.5], [0, 7.6, 0], 40], "move": { "type": "push", "k": 0 },
-    "actors": [ { "who": "perso", "fiche": "creature_filiforme", "p": [0, 0], "ry": 0.15, "pose": "saisie", "serre": 0.3 } ] } ] }
+{
+ "id": "_test_b",
+ "end": 10.4,
+ "keywords": [
+  "monstre",
+  "terrifiant",
+  "personne",
+  "seconde",
+  "policier"
+ ],
+ "shots": [
+  {
+   "id": 1,
+   "t": 0,
+   "ref": "0 : vue aérienne, créature minuscule sur la plateforme",
+   "set": "lac_montagne",
+   "cam": [
+    [
+     0,
+     150,
+     380
+    ],
+    [
+     0,
+     0,
+     -30
+    ],
+    38
+   ],
+   "move": {
+    "type": "push",
+    "k": 0.07
+   },
+   "actors": [
+    {
+     "who": "perso",
+     "fiche": "creature_filiforme",
+     "p": [
+      0,
+      60
+     ],
+     "ry": 3.1416,
+     "still": true
+    }
+   ],
+   "texte": "Dans cette ville, un monstre terrifiant ne peut"
+  },
+  {
+   "id": 2,
+   "t": 2.4,
+   "ref": "1 : contre-plongée au ras de l'eau, la créature tend les bras vers la ville",
+   "set": "lac_montagne",
+   "cam": {
+    "vise": 0,
+    "plan": "pied",
+    "az": 125,
+    "el": -10,
+    "fov": 48,
+    "decal": [
+     -0.1,
+     0.1
+    ]
+   },
+   "move": {
+    "type": "truck",
+    "k": 1.2
+   },
+   "actors": [
+    {
+     "who": "perso",
+     "fiche": "creature_filiforme",
+     "p": [
+      0,
+      60
+     ],
+     "ry": 3.1416,
+     "pose": "saisie",
+     "serre": 0.15,
+     "keys": [
+      [
+       0.5,
+       {
+        "serre": 0.35
+       }
+      ]
+     ]
+    }
+   ],
+   "texte": "bouger que si personne ne le regarde !"
+  },
+  {
+   "id": 3,
+   "t": 4.9,
+   "ref": "2 : gros plan du visage de la créature, contre-plongée",
+   "set": "lac_montagne",
+   "cam": {
+    "vise": 0,
+    "plan": "gros",
+    "az": 10,
+    "el": -14,
+    "fov": 36,
+    "decal": [
+     0,
+     0.15
+    ]
+   },
+   "move": {
+    "type": "push",
+    "k": 0.12
+   },
+   "actors": [
+    {
+     "who": "perso",
+     "fiche": "creature_filiforme",
+     "p": [
+      0,
+      60
+     ],
+     "ry": 0.0,
+     "pose": "saisie",
+     "serre": 0.3,
+     "bouche": {
+      "h": 0.09
+     },
+     "keys": [
+      [
+       0.45,
+       {
+        "bouche": {
+         "h": 0.17
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "texte": "Et une seule seconde"
+  },
+  {
+   "id": 4,
+   "t": 6.5,
+   "ref": "7 : le policier de dos, la main griffue au-dessus de lui",
+   "set": "lac_montagne",
+   "cam": {
+    "vise": 0,
+    "plan": "americain",
+    "az": 155,
+    "el": -22,
+    "fov": 50,
+    "decal": [
+     0.25,
+     -0.35
+    ]
+   },
+   "move": {
+    "type": "push",
+    "k": 0.1
+   },
+   "actors": [
+    {
+     "who": "perso",
+     "fiche": "policier",
+     "p": [
+      6,
+      5.0
+     ],
+     "ry": 0,
+     "mood": "neutre",
+     "gaze": [
+      30,
+      4,
+      40
+     ]
+    },
+    {
+     "who": "perso",
+     "fiche": "creature_filiforme",
+     "p": [
+      5,
+      14
+     ],
+     "ry": 3.4,
+     "pose": "saisie",
+     "serre": 0.4,
+     "still": true
+    }
+   ],
+   "texte": "Mais quand un policier a détourné le regard"
+  },
+  {
+   "id": 5,
+   "t": 8.4,
+   "ref": "8 : gros plan, le policier détourne le regard",
+   "set": "lac_montagne",
+   "cam": {
+    "vise": 0,
+    "plan": "gros",
+    "az": 28,
+    "el": -12,
+    "fov": 40
+   },
+   "move": {
+    "type": "push",
+    "k": 0.08
+   },
+   "actors": [
+    {
+     "who": "perso",
+     "fiche": "policier",
+     "p": [
+      6,
+      5.0
+     ],
+     "ry": 0,
+     "mood": "mefiance",
+     "gaze": 1,
+     "keys": [
+      [
+       0.35,
+       {
+        "gaze": [
+         -30,
+         1.5,
+         10
+        ],
+        "mood": "neutre"
+       }
+      ]
+     ]
+    },
+    {
+     "who": "perso",
+     "fiche": "creature_filiforme",
+     "p": [
+      5,
+      14
+     ],
+     "ry": 3.4,
+     "pose": "saisie",
+     "serre": 0.4,
+     "still": true
+    }
+   ],
+   "texte": "une seule seconde…"
+  }
+ ],
+ "words": "text_words.json"
+}

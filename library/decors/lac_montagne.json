@@ -1,0 +1,263 @@
+{
+ "nom": "Lac de montagne avec ville au bord de l'eau",
+ "statut": "brouillon",
+ "graine": 4,
+ "ambiance": "jour",
+ "ciel": {
+  "haut": "#3f9be8",
+  "horizon": "#d6ecf7",
+  "brume": [
+   700,
+   3800
+  ]
+ },
+ "soleil": {
+  "dir": [
+   -0.45,
+   0.8,
+   0.5
+  ],
+  "force": 2.6,
+  "ambiance": 1.5,
+  "ombre": {
+   "c": [
+    0,
+    20
+   ],
+   "r": 70
+  }
+ },
+ "relief": {
+  "base": 2.2,
+  "grain": 0.5,
+  "formes": [
+   {
+    "type": "rivage",
+    "p": [
+     0,
+     0
+    ],
+    "n": [
+     0,
+     1
+    ],
+    "terre": 2.2,
+    "profondeur": 6,
+    "plage": 1.5,
+    "talus": 18,
+    "ondule": 6
+   },
+   {
+    "type": "montagne",
+    "c": [
+     0,
+     -430
+    ],
+    "r": [
+     520,
+     230
+    ],
+    "h": 230,
+    "bruit": 0.35,
+    "crete": 0.25,
+    "echelle": 110
+   },
+   {
+    "type": "montagne",
+    "c": [
+     -520,
+     -260
+    ],
+    "r": [
+     260,
+     200
+    ],
+    "h": 170,
+    "bruit": 0.4
+   },
+   {
+    "type": "montagne",
+    "c": [
+     560,
+     -300
+    ],
+    "r": [
+     280,
+     220
+    ],
+    "h": 190,
+    "bruit": 0.4
+   },
+   {
+    "type": "colline",
+    "c": [
+     0,
+     -120
+    ],
+    "r": [
+     420,
+     60
+    ],
+    "h": 14,
+    "bruit": 0.5
+   },
+   {
+    "type": "plat",
+    "c": [
+     0,
+     -35
+    ],
+    "r": [
+     330,
+     40
+    ],
+    "h": 2.2,
+    "bord": 1.2
+   }
+  ]
+ },
+ "sol": {
+  "taille": 2000,
+  "segments": 240,
+  "centre": [
+   0,
+   -300
+  ],
+  "plage": 1.6
+ },
+ "eau": {
+  "niveau": 0,
+  "couleur": "#20b8c8",
+  "bord": "#8fe8de",
+  "degrade": 5
+ },
+ "quartiers": [
+  {
+   "de": [
+    -300,
+    -2
+   ],
+   "a": [
+    300,
+    -2
+   ],
+   "rangs": 4,
+   "prof": 9,
+   "rue": 5,
+   "recul": 7,
+   "larg": [
+    6,
+    11
+   ],
+   "etages": [
+    2,
+    4
+   ],
+   "graine": 2
+  }
+ ],
+ "foret": [
+  {
+   "n": 16000,
+   "zone": {
+    "x": [
+     -800,
+     800
+    ],
+    "z": [
+     -700,
+     -45
+    ]
+   },
+   "altMin": 2.5,
+   "penteMax": 1.6,
+   "clairiere": 0.25,
+   "taille": 2.4,
+   "sapins": 0.85
+  }
+ ],
+ "objets": [
+  {
+   "type": "ponton",
+   "p": [
+    -300,
+    5.5
+   ],
+   "ry": 1.5708,
+   "long": 600,
+   "larg": 5,
+   "haut": 2.0,
+   "pas": 4,
+   "eviter": 0,
+   "flotte": true
+  },
+  {
+   "type": "ponton",
+   "p": [
+    0,
+    8
+   ],
+   "ry": 0,
+   "long": 46,
+   "larg": 2.6,
+   "haut": 1.0,
+   "flotte": true
+  },
+  {
+   "type": "plateforme",
+   "p": [
+    0,
+    60
+   ],
+   "long": 16,
+   "larg": 16,
+   "haut": 0.9,
+   "flotte": true
+  },
+  {
+   "type": "voilier",
+   "p": [
+    70,
+    120
+   ],
+   "ry": 0.6,
+   "flotte": true
+  },
+  {
+   "type": "voilier",
+   "p": [
+    -90,
+    160
+   ],
+   "ry": -0.4,
+   "flotte": true,
+   "voile": "#f6f1e7"
+  },
+  {
+   "type": "voilier",
+   "p": [
+    150,
+    240
+   ],
+   "ry": 2.2,
+   "flotte": true
+  },
+  {
+   "type": "voilier",
+   "p": [
+    -40,
+    300
+   ],
+   "ry": 1.0,
+   "flotte": true
+  },
+  {
+   "type": "phare",
+   "p": [
+    210,
+    14
+   ],
+   "haut": 14
+  }
+ ]
+}

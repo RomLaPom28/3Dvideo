@@ -14,11 +14,12 @@ const QUALITY = mode === 'final' ? '&detail=0.75' : '&detail=0.5&noao';
 const prod = path.join(ROOT, 'productions', id), story = JSON.parse(fs.readFileSync(path.join(prod, 'story.json')));
 const only = opt('shots', '') ? opt('shots').split(',') : null;
 
+// champs sans effet sur l'image (texte, sous-titres, bruitages, notes) : exclus de l'empreinte du plan → pas de re-rendu
 // empreinte du moteur : tout le code qui influe sur l'image
 const engineFiles = ['stylestills/shot.html', ...fs.readdirSync(path.join(ROOT, 'stylestills/src')).filter((f) => f.endsWith('.js')).map((f) => 'stylestills/src/' + f),
   ...fs.readdirSync(path.join(ROOT, 'stylestills/src/historia')).map((f) => 'stylestills/src/historia/' + f),
   ...['b', 'monde'].flatMap((d) => fs.existsSync(path.join(ROOT, 'stylestills/src', d)) ? fs.readdirSync(path.join(ROOT, 'stylestills/src', d)).filter((f) => f.endsWith('.js')).map((f) => `stylestills/src/${d}/${f}`) : []),
-  ...['persos', 'objets'].flatMap((d) => fs.existsSync(path.join(ROOT, 'library', d)) ? fs.readdirSync(path.join(ROOT, 'library', d)).filter((f) => f.endsWith('.json')).map((f) => `library/${d}/${f}`) : [])];
+  ...['persos', 'objets', 'decors'].flatMap((d) => fs.existsSync(path.join(ROOT, 'library', d)) ? fs.readdirSync(path.join(ROOT, 'library', d)).filter((f) => f.endsWith('.json')).map((f) => `library/${d}/${f}`) : [])];
 const engine = crypto.createHash('sha1'); engineFiles.sort().forEach((f) => engine.update(fs.readFileSync(path.join(ROOT, f)))); const EH = engine.digest('hex').slice(0, 8);
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -30,7 +31,7 @@ const port = srv.address().port;
 const shots = story.shots.map((s, i) => ({ ...s, t1: story.shots[i + 1]?.t ?? story.end }));
 const outDir = path.join(prod, 'cache', strip ? 'strips' : stills ? 'stills' : mode); fs.mkdirSync(outDir, { recursive: true });
 const todo = shots.filter((s) => !only || only.includes(String(s.id))).map((s) => {
-  const h = crypto.createHash('sha1').update(JSON.stringify({ ...s, t: undefined, t1: undefined }) + (s.t1 - s.t).toFixed(3) + EH + mode + QUALITY + strip).digest('hex').slice(0, 10);
+  const h = crypto.createHash('sha1').update(JSON.stringify({ ...s, t: undefined, t1: undefined, texte: undefined, ref: undefined, sfx: undefined, tag: undefined }) + (s.t1 - s.t).toFixed(3) + EH + mode + QUALITY + strip).digest('hex').slice(0, 10);
   return { s, file: path.join(outDir, `${String(s.id).padStart(3, '0')}_${h}.${stills ? 'jpg' : 'mp4'}`) };
 });
 // un navigateur par tâche : chaque navigateur a son propre processus graphique (sinon un seul cœur travaille)

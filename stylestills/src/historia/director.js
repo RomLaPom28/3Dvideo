@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { SETS } from './sets.js';
 import { heroActor, zombieActor, civilActor, babyBasket, persoActor } from './actors.js';
 import { regleTrait } from '../b/perso.js';
+import { paysage } from '../monde/paysage.js';
 import { scatter } from '../scenes5.js';
 import { rng, STYLE } from '../lib.js';
 STYLE.litFace = true;  // vidéo HISTORIA : visages éclairés par la scène (+ légère émission)
@@ -16,7 +17,7 @@ const angDiff = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d 
 
 // Bibliothèque d'assets en données (library/<genre>/<nom>.json), chargée avant la construction des plans.
 // Une fiche se cite par son nom (« policier »), ou { base: 'policier', ...modifs } ; story.cast définit des fiches propres à la production.
-export const LIB = { persos: {} };
+export const LIB = { persos: {}, decors: {} };
 const deep = (a, b) => { if (!b || typeof b !== 'object' || Array.isArray(b)) return b ?? a; const o = { ...(a || {}) }; for (const k of Object.keys(b)) o[k] = deep(a?.[k], b[k]); return o; };
 export function fiche(f) {
   if (!f) return {};
@@ -29,6 +30,7 @@ export async function loadLibrary(story, root = '') {
   const names = new Set(), see = (f) => { if (typeof f === 'string') names.add(f); else if (f?.base) see(f.base); };
   for (const sh of story.shots) { for (const a of sh.actors || []) see(a.fiche); for (const c of sh.crowds || []) (c.fiches || [c.fiche]).forEach(see); }
   for (const n of Object.values(story.cast || {})) see(n);
+  for (const sh of story.shots) if (!SETS[sh.set] && !LIB.decors[sh.set]) { const r = await fetch(`${root}/library/decors/${sh.set}.json`); if (r.ok) LIB.decors[sh.set] = await r.json(); }
   for (const n of names) if (!LIB.persos[n]) { const r = await fetch(`${root}/library/persos/${n}.json`); if (r.ok) { LIB.persos[n] = await r.json(); see(LIB.persos[n]); } }
   for (const n of Object.values(LIB.persos)) if (n.base && typeof n.base === 'string' && !LIB.persos[n.base]) await loadLibrary({ shots: [{ actors: [{ fiche: n.base }] }] }, root);
 }
@@ -71,7 +73,7 @@ const sm01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x
 // Allège la géométrie (logiciel sans GPU : le coût suit le nombre de triangles). k = 1 : intacte ; 0,5 : moitié des segments.
 const GEO_CACHE = new Map();
 function lighter(g, k) {
-  const P = g.parameters, T = g.type; if (!P) return g;
+  const P = g.parameters, T = g.type; if (!P || g.userData.garder) return g;  // garder : UV ou attributs modifiés après construction
   const r = (n, m) => Math.max(m, Math.round(n * k));
   const key = T + JSON.stringify(P, (kk, v) => (v && v.isVector2 ? [v.x, v.y] : v)) + k;
   if (GEO_CACHE.has(key)) return GEO_CACHE.get(key);
@@ -89,9 +91,61 @@ export function simplify(scene, k) {
   scene.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && o.geometry) o.geometry = lighter(o.geometry, k); });
 }
 
+// Hauteur du premier objet solide sous (x, z) : terrain, plancher, quai (eau, ciel et arbres ignorés).
+function solAt(scene) {
+  const rc = new THREE.Raycaster(), cibles = []; scene.updateMatrixWorld(true);
+  scene.traverse((o) => { if (o.isMesh && !['eau', 'ciel'].includes(o.name) && !o.parent?.name?.startsWith('foret')) cibles.push(o); });
+  // 5 sondes sur l'emprise d'un pied (un rayon unique peut tomber entre deux lames de plancher)
+  const one = (x, z) => { rc.set(new THREE.Vector3(x, 800, z), new THREE.Vector3(0, -1, 0)); const h = rc.intersectObjects(cibles, false)[0]; return h ? h.point.y : -Infinity; };
+  return (x, z) => { const y = Math.max(...[[0, 0], [0.2, 0], [-0.2, 0], [0, 0.2], [0, -0.2]].map(([a, b]) => one(x + a, z + b))); return Number.isFinite(y) ? y : 0; };
+}
+// Caméra décrite par rapport à un acteur, en vocabulaire de tournage (aucune coordonnée à calculer) :
+// { vise: indice d'acteur | [x, y, z], plan: 'tres_gros' | 'gros' | 'rapproche' | 'americain' | 'pied' | 'large', dist (m, remplace plan),
+//   az: azimut en degrés autour de l'acteur (0 = face à lui, 90 = sa gauche, 180 = dans son dos), el: élévation en degrés (négatif = contre-plongée),
+//   fov, decal: [x, y] décalage du sujet dans l'image (fractions de la demi-largeur / demi-hauteur, + = droite / haut) }
+// Le point visé et la distance viennent du squelette (tête, buste, hanches) et de la taille réelle de la tête : valables pour un enfant comme pour un géant.
+const PLANS = { tres_gros: ['tete', 0.55], gros: ['tete', 0.34], rapproche: ['cou', 0.2], americain: ['hanches', 0.11], pied: ['hanches', 0.075], large: ['hanches', 0.035] };
+function autoCam(c, actors, scene) {
+  const fov = c.fov ?? 40, tan = Math.tan(THREE.MathUtils.degToRad(fov / 2));
+  let T, ry = 0, d = c.dist ?? 4;
+  if (typeof c.vise === 'number') {
+    const A = actors[c.vise], rig = A.rig; rig.root.updateMatrixWorld(true); ry = rig.root.rotation.y;
+    const [ou, frac] = PLANS[c.plan || 'rapproche'] || PLANS.rapproche, w = (o) => o.getWorldPosition(new THREE.Vector3());
+    const tete = w(rig.head), hb = new THREE.Box3().setFromObject(rig.head), hh = hb.max.y - hb.min.y;
+    T = ou === 'tete' ? tete : ou === 'cou' ? w(rig.J.neck || rig.head).lerp(tete, 0.3) : w(rig.J.hips).lerp(tete, ou === 'hanches' && c.plan === 'americain' ? 0.35 : 0.1);
+    if (c.dist === undefined) d = hh / (frac * 2 * tan);
+    if (c.haut !== undefined) { const b = new THREE.Box3().setFromObject(rig.root); T.y = b.min.y + (b.max.y - b.min.y) * c.haut; }
+  } else T = V(c.vise);
+  const az = THREE.MathUtils.degToRad(c.az ?? 0) + ry, el = THREE.MathUtils.degToRad(c.el ?? 0);
+  const dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)), P = T.clone().addScaledVector(dir, d);
+  if (c.decal) { const right = new THREE.Vector3(Math.cos(az), 0, -Math.sin(az)), up = new THREE.Vector3(0, 1, 0);
+    T.addScaledVector(right, c.decal[0] * d * tan * 9 / 16).addScaledVector(up, -(c.decal[1] || 0) * d * tan); }
+  // collision : un obstacle (plancher, mur, terrain) entre le sujet et la caméra la ramène devant lui (sauf collision: false)
+  if (c.collision !== false && scene) {
+    const cibles = []; scene.traverse((o) => { if (o.isMesh && !['eau', 'ciel'].includes(o.name) && !o.parent?.name?.startsWith('foret') && !isActor(o)) cibles.push(o); });
+    const D = P.clone().sub(T), L = D.length(); D.normalize();
+    // plusieurs rayons autour de l'axe : un rayon seul passe entre deux lames de plancher ou deux barreaux
+    let hmin = Infinity; const side = new THREE.Vector3().crossVectors(D, new THREE.Vector3(0, 1, 0)).normalize(), up = new THREE.Vector3().crossVectors(side, D);
+    for (const [a, b] of [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]]) {
+      const o = T.clone().addScaledVector(side, a).addScaledVector(up, b), h = new THREE.Raycaster(o, D, 0.3, L).intersectObjects(cibles, false)[0];
+      if (h) hmin = Math.min(hmin, h.distance); }
+    if (hmin < Infinity) P.copy(T).addScaledVector(D, Math.max(0.5, hmin - 0.35));
+  }
+  return [P.toArray(), T.toArray(), fov];
+}
+const isActor = (o) => { for (let p = o; p; p = p.parent) if (p.userData?.actor) return true; return false; };
+
 export function buildShot(shot, { detail = 1, H = 1920 } = {}) {
-  const set = SETS[shot.set](shot.opts || {});
+  // décor : fonction de sets.js, ou fiche de données (library/decors/<nom>.json) construite par le moteur de paysage
+  let set;
+  if (SETS[shot.set]) set = SETS[shot.set](shot.opts || {});
+  else if (LIB.decors[shot.set]) { const F = deep(LIB.decors[shot.set], shot.opts || {}), w = paysage(F);
+    set = { scene: w.scene, world: w, cams: F.cams || {}, post: { ao: 0, bloom: 0.35, grain: 0.03, ...(F.post || {}) }, mood: F.ambiance || 'jour', near: 0.3, far: 4000 }; }
+  else throw new Error(`décor inconnu « ${shot.set} » (sets.js ou library/decors/${shot.set}.json)`);
   const { scene } = set;
+  // sol : dans un décor extérieur, un acteur placé en [x, z] se pose sur ce qui est sous lui (terrain, ponton, quai), pas à y = 0
+  if (set.world) { const sol = solAt(scene); const up = (p) => (p && p.length === 2 ? [p[0], sol(p[0], p[1]), p[1]] : p);
+    for (const a of shot.actors || []) { a.p = up(a.p || [0, 0]); a.to = up(a.to); } }
   const actors = (shot.actors || []).map((a, i) => makeActor(scene, a, i));
   for (const c of shot.crowds || []) {
     const pts = scatter(c.seed || 1, c.n, { x: c.x, z: c.z, minD: c.minD || 0.9, avoid: c.avoid || [] });
@@ -102,9 +156,10 @@ export function buildShot(shot, { detail = 1, H = 1920 } = {}) {
       scale: 0.94 + R() * 0.12 }, k)));
   }
   // caméra
-  const cs = typeof shot.cam === 'string' ? set.cams[shot.cam] : shot.cam;
+  let cs = typeof shot.cam === 'string' ? set.cams[shot.cam] : shot.cam;
+  if (cs && !Array.isArray(cs)) { scene.updateMatrixWorld(true); cs = autoCam(cs, actors, scene); }
   if (!cs) throw new Error(`plan ${shot.id} : caméra inconnue « ${shot.cam} » (décor ${shot.set} : ${Object.keys(set.cams).join(', ')})`);
-  const camera = new THREE.PerspectiveCamera(cs[2] || 50, 1080 / 1920, 0.05, 400);
+  const camera = new THREE.PerspectiveCamera(cs[2] || 50, 1080 / 1920, set.near ?? 0.05, set.far ?? 400);
   let P0, T0;
   if (cs[4]) { P0 = cs[4].position.clone(); T0 = P0.clone().add(new THREE.Vector3(0, 0, -6).applyQuaternion(cs[4].quaternion)); if (cs[4].up) camera.up.copy(cs[4].up); }
   else { P0 = V(cs[0]); T0 = V(cs[1]); if (cs[3]) camera.up.set(...cs[3]); }
@@ -186,7 +241,7 @@ export function buildShot(shot, { detail = 1, H = 1920 } = {}) {
   simplify(scene, detail);
   update(0);
   // ambiance par décor : cible d'exposition (nuit : sujets lisibles, fond sombre) et liseré de contre-jour
-  const mood = shot.mood || MOOD[shot.set] || 'int';
+  const mood = shot.mood || set.mood || MOOD[shot.set] || 'int';
   const post = { key: { nuit: 0.2, int: 0.4, jour: 0.45 }[mood], rim: { nuit: 0.28, int: 0.12, jour: 0.08 }[mood], ...set.post, ...(shot.post || {}) };
   applyRim(actors.map((A) => A.rig.root), post);
   return { scene, camera, post, update };

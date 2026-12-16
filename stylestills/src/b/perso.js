@@ -347,7 +347,7 @@ function calotteModelee(ctx, hd, R, couleur, o = {}) {
     const t = th * THREE.MathUtils.clamp(e / fondu, -0.25, 1);
     P.setXYZ(i, d.x * R * (1 + t), d.y * R * (1 + t), d.z * R * (1 + t));
   }
-  geo.computeVertexNormals();
+  geo.computeVertexNormals(); geo.userData.garder = true;
   return piece(ctx, hd, geo, couleur);
 }
 function coiffure(ctx0, hd, style, couleur, R, seed = 1, couleur2 = 0xc0473a) {
@@ -393,7 +393,7 @@ function coiffure(ctx0, hd, style, couleur, R, seed = 1, couleur2 = 0xc0473a) {
     const crv = new THREE.CatmullRomCurve3([V(0, 0.55, -1.04), V(0, 0.4, -1.35), V(0.05, -0.1, -1.42), V(0.12, -0.6, -1.25)].map((v) => v.multiplyScalar(R)));
     const geo = new THREE.TubeGeometry(crv, 40, 0.2 * R, 16, false), P = geo.attributes.position;
     for (let i = 0; i <= 40; i++) { const c = crv.getPointAt(i / 40), f = 1 - 0.75 * Math.pow(i / 40, 1.5); for (let j = 0; j <= 16; j++) { const k = i * 17 + j; const v = V(P.getX(k), P.getY(k), P.getZ(k)).sub(c).multiplyScalar(f).add(c); P.setXYZ(k, v.x, v.y, v.z); } }
-    geo.computeVertexNormals(); piece(ctx, hd, geo, couleur);
+    geo.computeVertexNormals(); geo.userData.garder = true; piece(ctx, hd, geo, couleur);
     piece(ctx, hd, sph(0.2 * R), couleur, { p: crv.getPointAt(0).toArray() });
   } else if (style === 'bonnet') { // bonnet de laine (couleur2) avec revers et pompon, mèches sur les côtés
     for (const s of [-1, 1]) piece(ctx, hd, sph(0.24 * R), couleur, { p: [s * 0.85 * R, 0.12 * R, -0.25 * R], s: [0.6, 1, 1.1] });
@@ -458,6 +458,7 @@ export function personnage(parent, spec = {}) {
     dessineVisage(fg, E, { peau: peauCss, lunettes: spec.lunettes, moustache: spec.moustache, taches: spec.taches, sansYeux: !!spec.yeux?.lumineux, sansSourcils: spec.yeux?.sourcils === false }); tex.needsUpdate = true;
     if (rig0.yeux) { const o = E.oeil, open = o.ouvert ?? 1; for (const e of rig0.yeux) e.scale.set(e.userData.base[0] * o.rx / 0.2, Math.max(0.004, e.userData.base[1] * o.ry / 0.25 * open), 0.08); } };
   const rr = R * 1.006, fgeo = new THREE.SphereGeometry(rr, 96, 64, 0, Math.PI), P = fgeo.attributes.position, UV = fgeo.attributes.uv;
+  fgeo.userData.garder = true; // UV propres : ne pas remplacer par une version allégée (aperçu)
   for (let i = 0; i < P.count; i++) UV.setXY(i, 0.5 + 0.5 * (P.getX(i) / rr) * 0.976, 0.5 + 0.5 * (P.getY(i) / rr) * 0.976);
   const faceMesh = new THREE.Mesh(fgeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, color: teinte.clone() }));
   faceMesh.renderOrder = 2; const pivotVisage = G(hd); pivotVisage.add(faceMesh);

@@ -71,6 +71,10 @@ def words_for_subs(d, story=None):
         out.append([w, a, b])
     return out
 def make_ass(d, story):
+    if not os.path.exists(os.path.join(d, story.get('words', 'voice_words.json'))):
+        open(os.path.join(d, 'subs.ass'), 'w').write('[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\n\n[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\nStyle: Mot,Poppins ExtraBold,136,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,10,4,5,40,40,0,1\n\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n'); return
+    return make_ass_words(d, story)
+def make_ass_words(d, story):
     kw = [k.lower() for k in story.get('keywords', [])]
     S0 = story.get('start', 0)  # extrait : la vidéo commence à S0 secondes de la voix
     W = [[w, a - S0, b - S0] for w, a, b in words_for_subs(d, story) if S0 - 0.05 <= a < story['end']]
@@ -144,19 +148,40 @@ def assemble(pid, mode='preview'):
     mus_db = story.get('music_db', -17)
     # 1. mixage audio (voix + musique sous la voix + bruitages), puis loudness en deux passes : −14 LUFS exacts
     mix = os.path.join(out, f'{pid}_mix.wav')
-    fa = (f"[0:a]atrim=start={S0},asetpts=PTS-STARTPTS,aresample=48000,volume=1.0[vo];[1:a]aresample=48000,volume={mus_db}dB,afade=t=in:d=0.6,afade=t=out:st={T-2.5}:d=2.5[mu];[2:a]aresample=48000[fx];"
-          f"[vo][mu][fx]amix=inputs=3:normalize=0:duration=longest,atrim=0:{T}")
-    sh('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(d, story['voice']), '-i', os.path.join(d, story['music']), '-i', os.path.join(d, 'sfx.wav'), '-filter_complex', fa, '-ac', '2', mix)
+    # voix et musique facultatives (production sans voix : rythme de la référence, bruitages seuls)
+    ins, parts, lab = [], [], []
+    if story.get('voice') and os.path.exists(os.path.join(d, story['voice'])):
+        ins.append(os.path.join(d, story['voice'])); parts.append(f"[{len(ins)-1}:a]atrim=start={S0},asetpts=PTS-STARTPTS,aresample=48000,volume=1.0[vo]"); lab.append('[vo]')
+    if story.get('music') and os.path.exists(os.path.join(d, story['music'])):
+        ins.append(os.path.join(d, story['music'])); parts.append(f"[{len(ins)-1}:a]aresample=48000,volume={mus_db}dB,afade=t=in:d=0.6,afade=t=out:st={T-2.5}:d=2.5[mu]"); lab.append('[mu]')
+    ins.append(os.path.join(d, 'sfx.wav')); parts.append(f"[{len(ins)-1}:a]aresample=48000[fx]"); lab.append('[fx]')
+    fa = ';'.join(parts) + ';' + ''.join(lab) + f"amix=inputs={len(lab)}:normalize=0:duration=longest,atrim=0:{T}"
+    sh('ffmpeg', '-v', 'error', '-y', *[x for i in ins for x in ('-i', i)], '-filter_complex', fa, '-ac', '2', mix)
     m = subprocess.run(['ffmpeg', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
     j = json.loads(m[m.rindex('{'):m.rindex('}') + 1])
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
           f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
     # 2. image : plans + sous-titres + fondu final ; son : mix normalisé
+    if j['input_i'] == '-inf': ln = 'anull'  # piste muette (ni voix ni bruitage) : rien à normaliser
     fc = f"[0:v]ass={ass}:fontsdir={fonts},fade=t=out:st={T-1.0}:d=1.0[v];[1:a]{ln},aresample=48000[a]"
     sh('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-i', mix,
        '-filter_complex', fc, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-crf', '18' if mode == 'final' else '24', '-preset', 'medium', '-pix_fmt', 'yuv420p',
        '-c:a', 'aac', '-b:a', '192k', '-t', str(T), '-movflags', '+faststart', dst)
     print('assemblage OK :', dst)
+
+def words(pid):
+    """Production sans voix : sous-titres mot à mot tirés du champ « texte » de chaque plan, répartis sur la durée du plan
+    au prorata de la longueur des mots (écrit text_words.json, même format que voice_words.json)."""
+    d = os.path.join(ROOT, 'productions', pid); story = json.load(open(os.path.join(d, 'story.json'))); sh_ = story['shots']
+    segs = []
+    for i, s in enumerate(sh_):
+        if not s.get('texte'): continue
+        t0, t1 = s['t'] + 0.08, (sh_[i + 1]['t'] if i + 1 < len(sh_) else story['end']) - 0.05
+        ws = s['texte'].split(); L = sum(len(w) + 2 for w in ws); t = t0; out = []
+        for w in ws: dt = (t1 - t0) * (len(w) + 2) / L; out.append([w, round(t, 2), round(t + dt * 0.9, 2)]); t += dt
+        segs.append({'s': out[0][1], 'e': out[-1][2], 'text': s['texte'], 'words': out})
+    json.dump({'lang': 'fr', 'segments': segs}, open(os.path.join(d, 'text_words.json'), 'w'), ensure_ascii=False, indent=1)
+    print('text_words.json :', sum(len(x['words']) for x in segs), 'mots')
 
 def sheet(pid, kind='stills', cols=10, w=150):
     """Planche de contrôle : une image par plan, numérotée (lecture par Claude : ~3 k tokens)."""
@@ -176,4 +201,5 @@ if __name__ == '__main__':
     if cmd == 'ingest': ingest(*ARGS[1:])
     elif cmd == 'assemble': assemble(*ARGS[1:])
     elif cmd == 'sheet': sheet(*ARGS[1:])
+    elif cmd == 'words': words(*ARGS[1:])
     else: print(__doc__)
