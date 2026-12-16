@@ -55,7 +55,7 @@ export function sceneHero() {
 }
 
 // ============ 2. Chat : sur le rebord de la fenêtre ============
-function cat(parent, p, ry = 0) {
+export function cat(parent, p, ry = 0) {
   const g = new THREE.Group(); g.position.set(...p); g.rotation.y = ry; parent.add(g);
   const fur = toon(0xec8a3a), cream = toon(0xf7e6c8), pink = toon(0xf2a0a8);
   part(g, new THREE.SphereGeometry(0.5, 40, 28), fur, { p: [0, 0.5, -0.05], s: [1, 1.08, 0.95] });
@@ -120,7 +120,7 @@ export function sceneCat() {
 }
 
 // ============ 3. Dragon : sur la colline au-dessus du village ============
-function dragon(parent, p, ry = 0) {
+export function dragon(parent, p, ry = 0) {
   const g = new THREE.Group(); g.position.set(...p); g.rotation.y = ry; parent.add(g);
   const sk = toon(0x58b05a), belly = toon(0xf3dc8e), horn = toon(0xf6ecd2), wing = toon(0x8a4fc2, { side: THREE.DoubleSide });
   part(g, new THREE.SphereGeometry(0.9, 40, 28), sk, { p: [0, 0.95, 0], s: [1, 1.05, 0.9] });

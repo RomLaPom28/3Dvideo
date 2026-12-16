@@ -35,19 +35,19 @@ export function nvFace({ look = [0, 0], mood = 'calm', skin = '#e9c9a6' } = {}) 
   };
 }
 
-function wallpaper(base, dot, w, h) {
+export function wallpaper(base, dot, w, h) {
   return canvasTex(256, 256, (g, W, H) => {
     g.fillStyle = base; g.fillRect(0, 0, W, H);
     g.fillStyle = dot;
     for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { g.beginPath(); g.arc(x * 64 + (y % 2) * 32 + 16, y * 64 + 16, 5, 0, 7); g.fill(); }
   }, [w * 1.2, h * 1.2]);
 }
-function checker(a, b, w, d) {
+export function checker(a, b, w, d) {
   return canvasTex(256, 256, (g, W) => {
     for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) { g.fillStyle = (x + y) % 2 ? a : b; g.fillRect(x * W / 2, y * W / 2, W / 2, W / 2); }
   }, [w / 1.2, d / 1.2]);
 }
-function planks(base, w, d) {
+export function planks(base, w, d) {
   return canvasTex(512, 512, (g, W, H) => {
     const R = rng(3);
     for (let i = 0; i < 6; i++) {
@@ -57,9 +57,9 @@ function planks(base, w, d) {
     }
   }, [w / 2.5, d / 2.5]);
 }
-const mat = (map, rough = 0.95) => new THREE.MeshStandardMaterial({ map, roughness: rough });
+export const mat = (map, rough = 0.95) => new THREE.MeshStandardMaterial({ map, roughness: rough });
 
-function softLight(L, size = 1024, radius = 6) {
+export function softLight(L, size = 1024, radius = 6) {
   L.castShadow = true; L.shadow.mapSize.set(size, size); L.shadow.radius = radius; L.shadow.blurSamples = 16; L.shadow.bias = -0.0005;
   return L;
 }
@@ -143,7 +143,7 @@ export function sceneDinner() {
 }
 
 // ============ B. Place du village, automne (extérieur) ============
-function bareTree(parent, p, seed, scale = 1) {
+export function bareTree(parent, p, seed, scale = 1) {
   const R = rng(seed), m = soft(0x3e3229);
   const grow = (a, dir, len, rad, depth) => {
     const b = a.clone().add(dir.clone().multiplyScalar(len));
@@ -155,7 +155,7 @@ function bareTree(parent, p, seed, scale = 1) {
   };
   grow(new THREE.Vector3(...p), new THREE.Vector3(0, 1, 0), 2.0 * scale, 0.16 * scale, 4);
 }
-function townHouse(parent, x, z, { w, floors, wall, seed, ry = 0 }) {
+export function townHouse(parent, x, z, { w, floors, wall, seed, ry = 0 }) {
   const R = rng(seed), fh = 1.35, h = floors * fh + 0.4, d = 2.6;
   const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; parent.add(g);
   part(g, rbox(w, h, d, 0.03), soft(wall), { p: [0, h / 2, 0], o: 0 });

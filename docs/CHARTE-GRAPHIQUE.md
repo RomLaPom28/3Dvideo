@@ -1,0 +1,55 @@
+# Charte graphique (v1, 16/12/2026)
+
+Le principe : **des personnages doux et un monde éclairé comme au cinéma.**
+Le dessin des personnages vient de @novembreville. La lumière, le relief et les titres d'accroche viennent de nos vidéos style Roblox.
+Le genre (drame, joie, horreur, magie, SF) se règle **uniquement par la lumière et la palette**. Les personnages ne changent jamais de style.
+
+Code : `stylestills/src/` (`charte.js` pour les visages et les coiffures, `lib.js` et `build.js` pour les briques, `scenes2.js` et `scenes3.js` pour les exemples).
+Planches de référence : `stylestills/out/charte_expressions.png`, `charte_personnages.png`.
+
+## 1. Les « acteurs » : contour noir, ombrage quasi plat
+Sont des acteurs : les personnages, les animaux, les créatures, et les véhicules ou objets héros (bateau, fusée, astéroïde, planète).
+- `setShading('flat')` : l'ombre est à peine visible, la couleur reste franche.
+- Contour noir épais : 0,03 unité pour les personnages, jusqu'à 0,06 pour les très gros objets (planète).
+- Tête ronde, 0,52 de rayon pour 1,1 de corps. Corps en cloche, mains en boules, petites jambes.
+- **Le visage est toujours dessiné à plat** (`face()`), même pour un animal ou un monstre. Tout ce qui a un visage vit.
+
+## 2. Le décor : pas de contour, lumière douce
+- Aucun contour (`o: 0`). C'est ce qui fait ressortir les acteurs.
+- Matériaux mats (`soft`), textures dessinées sur canevas : papier peint, parquet, damier, pavés.
+- Occlusion ambiante (GTAO), ombres floues (VSM), brouillard pour la profondeur.
+- Le détail est au service du récit : calendrier, cadre photo, horloge, panneau avec du texte.
+
+## 3. Visages : 12 expressions
+`calm`, `talk`, `happy`, `laugh`, `love`, `sad`, `cry`, `scared`, `angry`, `surprised`, `blase`, `shy`, `smug`.
+Options : `glasses`, `mustache`, `freckles`, `look: [x, y]` (direction du regard).
+Les yeux font 0,17 rad (0,20 pour la peur et la surprise). Joues roses toujours présentes, sauf pour `shy`, qui a de grosses joues.
+Pour un animal ou un monstre, on garde les mêmes yeux. On ajoute seulement museau, crocs ou sourcils.
+
+## 4. Variété des personnages
+On varie en priorité la coiffure (`curly`, `bowl`, `bun`, `spiky`, `ponytail`, `afro`, `bald`, `cap`, `bob`), puis la couleur de peau (`PALETTE.skins`), la taille (`scale` de 0,85 pour un enfant à 1,08 pour un adulte), les accessoires et la couleur du manteau.
+**Deux personnages d'une même scène ne partagent jamais la même coiffure et la même couleur de manteau.**
+
+## 5. Lumière par genre
+| Genre | Ciel / fond | Lumière principale | Effets |
+|---|---|---|---|
+| Quotidien, drame | gris doux, intérieur beige-vert | suspension chaude, fenêtre bleue | grain léger, bloom discret |
+| Joie | ciel clair, couleurs plus vives | soleil chaud en 3/4 | bloom 0,3 |
+| Magie, merveilleux | coucher de soleil rose-orangé | contre-jour chaud + face pêche | bloom 0,4 |
+| Horreur | nuit bleue, brouillard | lune en contre-jour, sources chaudes ponctuelles | yeux lumineux, bloom 0,5 |
+| SF, espace | bleu nuit + nébuleuses | soleil blanc latéral | flammes et halos très lumineux |
+| Catastrophe | ciel orageux gris-sarcelle | lumière blanche froide + contre-jour | écume, embruns |
+
+## 6. Texte à l'écran
+- Sous-titres : Fraunces 800, blanc, ombre sombre, 1 à 3 mots, à 63 % de la hauteur. Mot clé en `<b>`.
+- Accroche (2 premières secondes) : bandeau Anton en majuscules, ligne 1 sur fond jaune `#ffd23c`, ligne 2 sur fond rouge `#e8312f`, légèrement incliné.
+- Étiquettes de lieu ou de chapitre (« BUNKER 03 ») : Anton sur fond sombre, en haut.
+
+## 7. Étalonnage commun (toutes les images)
+ACES, désaturation de 14 %, léger réchauffement, grain fixe, vignette. Le bloom ne touche que ce qui dépasse le blanc (lampes, flammes, yeux lumineux).
+
+## 8. Pièges connus
+- Le flou de profondeur (BokehPass) efface les contours : ne pas l'utiliser.
+- Seuil de bloom sous 1 : les yeux blancs se mettent à briller.
+- Lumière ponctuelle trop proche d'une tête : le visage est brûlé. Garder plus d'1 m.
+- Cadrage 9:16 : 3 personnages maximum de front, sinon ceux des bords sont coupés.

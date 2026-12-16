@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:Anton;src:url(/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+#banner{position:absolute;top:7%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:10px;font:100px Anton;text-transform:uppercase;line-height:1.05}
+#banner span{padding:4px 26px 6px;transform:rotate(-1.5deg)}
+#banner span:nth-child(1){background:#ffd23c;color:#14110f}
+#banner span:nth-child(2){background:#e8312f;color:#fff}
 @font-face{font-family:Mont;font-weight:900;font-style:italic;src:url(/node_modules/@fontsource/montserrat/files/montserrat-latin-900-italic.woff2)}
 @font-face{font-family:Fraunces;font-weight:800;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-800-normal.woff2)}
 @font-face{font-family:Fraunces;font-weight:900;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
@@ -13,19 +18,23 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
 </style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
-</head><body><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div>
+</head><body><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div><div id="banner"></div>
 <script type="module">
 import * as THREE from 'three';
 import { SCENES } from '/src/scenes.js';
 import { sceneDinner, sceneSquare } from '/src/scenes2.js';
 SCENES.push(sceneDinner, sceneSquare);
+import { sheetExpressions, sheetCast, sceneDragonSquare, scenePets, sceneTsunami, sceneSpace } from '/src/scenes3.js';
+SCENES.push(sheetExpressions, sheetCast, sceneDragonSquare, scenePets, sceneTsunami, sceneSpace);
 await document.fonts.load('900 40px Fraunces'); await document.fonts.load('italic 900 40px Mont'); await document.fonts.load('800 40px Fraunces');
 const i = +new URLSearchParams(location.search).get('s');
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 r.setPixelRatio(1); r.setSize(1080, 1920);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
-const { scene, camera, sub, subStyle, post } = SCENES[i]();
+await document.fonts.load('40px Anton');
+const { scene, camera, sub, subStyle, post, banner } = SCENES[i]();
+if (banner) document.getElementById('banner').innerHTML = banner.map((t) => '<span>' + t + '</span>').join('');
 const el = document.getElementById('sub'); if (subStyle) el.className = subStyle;
 el.innerHTML = new URLSearchParams(location.search).has('nosub') ? '' : sub;
 if (post) {
