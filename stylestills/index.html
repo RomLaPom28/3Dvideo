@@ -15,10 +15,12 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
  text-shadow:0 0 6px #1a1410,0 4px 0 #1a1410,3px 3px 0 #1a1410,-3px 3px 0 #1a1410,3px -2px 0 #1a1410,-3px -2px 0 #1a1410;padding:0 60px}
 #sub.horror{font:italic 900 76px Mont;letter-spacing:-1px;-webkit-text-stroke:3px #0b0b10;paint-order:stroke fill;text-shadow:0 5px 0 #0b0b10,0 0 14px rgba(0,0,0,.6);top:60%}
 #sub.horror b{color:#ff2d4a}
+#tag{position:absolute;top:6%;left:0;right:0;text-align:center}
+#tag span{display:inline-block;font:84px Anton;text-transform:uppercase;color:#f3efe6;background:rgba(18,16,14,.86);padding:6px 34px 10px;border-left:12px solid #ffd23c}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
 </style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
-</head><body><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div><div id="banner"></div>
+</head><body><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div><div id="banner"></div><div id="tag"></div>
 <script type="module">
 import * as THREE from 'three';
 import { SCENES } from '/src/scenes.js';
@@ -28,6 +30,8 @@ import { sheetExpressions, sheetCast, sceneDragonSquare, scenePets, sceneTsunami
 SCENES.push(sheetExpressions, sheetCast, sceneDragonSquare, scenePets, sceneTsunami, sceneSpace);
 import { sceneDragonNight, sceneSharkBelow } from '/src/scenes4.js';
 SCENES.push(sceneDragonNight, sceneSharkBelow);
+import { ZSCENES } from '/src/scenes5.js';
+SCENES.push(...ZSCENES);
 await document.fonts.load('900 40px Fraunces'); await document.fonts.load('italic 900 40px Mont'); await document.fonts.load('800 40px Fraunces');
 const i = +new URLSearchParams(location.search).get('s');
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
@@ -35,7 +39,8 @@ r.setPixelRatio(1); r.setSize(1080, 1920);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 await document.fonts.load('40px Anton');
-const { scene, camera, sub, subStyle, post, banner } = SCENES[i]();
+const { scene, camera, sub, subStyle, post, banner, tag } = SCENES[i]();
+if (tag) document.getElementById('tag').innerHTML = '<span>' + tag + '</span>';
 if (banner) document.getElementById('banner').innerHTML = banner.map((t) => '<span>' + t + '</span>').join('');
 const el = document.getElementById('sub'); if (subStyle) el.className = subStyle;
 el.innerHTML = new URLSearchParams(location.search).has('nosub') ? '' : sub;
