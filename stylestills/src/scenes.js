@@ -13,7 +13,7 @@ function sun(scene, pos, color = 0xfff0d8, intensity = 2.2, target = [0, 0, 0], 
   d.position.set(...pos); d.target.position.set(...target);
   d.castShadow = true; d.shadow.mapSize.set(2048, 2048);
   Object.assign(d.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 0.5, far: 60 });
-  d.shadow.bias = -0.0008; d.shadow.normalBias = 0.02;
+  d.shadow.bias = -0.0015; d.shadow.normalBias = 0.05;
   scene.add(d, d.target); return d;
 }
 
@@ -380,3 +380,127 @@ export function sceneTown() {
 }
 
 export const SCENES = [sceneHero, sceneCat, sceneDragon, sceneMonster, sceneTown];
+
+// ============ 6. Nuit : le héros impassible et la créature (test « horreur ») ============
+function lurker(parent, p, ry = 0) {
+  const g = new THREE.Group(); g.position.set(...p); g.rotation.y = ry; parent.add(g);
+  const skin = toon(0xb9b4c2), cloth = toon(0x3a3446), dark = toon(0x0d0b10);
+  // jambes interminables, torse maigre voûté
+  for (const sx of [-1, 1]) {
+    limb(g, [sx * 0.16, 0.08, 0], [sx * 0.2, 0.95, 0.12], 0.07, cloth, 0.025);
+    limb(g, [sx * 0.2, 0.95, 0.12], [sx * 0.15, 1.75, 0], 0.08, cloth, 0.025);
+    part(g, new THREE.SphereGeometry(0.1, 14, 10), dark, { p: [sx * 0.16, 0.05, 0.08], s: [0.8, 0.5, 1.6] });
+  }
+  limb(g, [0, 1.75, 0], [0, 2.55, 0.12], 0.15, cloth, 0.03);
+  part(g, new THREE.SphereGeometry(0.3, 20, 14), cloth, { p: [0, 2.55, 0.1], s: [1.25, 0.45, 0.7], o: 0.03 });
+  // bras qui pendent jusqu'aux genoux, doigts trop longs
+  for (const sx of [-1, 1]) {
+    const el = [sx * 0.5, 1.95, 0.2], wr = [sx * 0.52, 1.2, 0.3];
+    limb(g, [sx * 0.4, 2.55, 0.08], el, 0.055, skin, 0.022);
+    limb(g, el, wr, 0.045, skin, 0.022);
+    for (let k = 0; k < 4; k++) {
+      const a = (k - 1.5) * 0.12;
+      const tip = [wr[0] + sx * Math.sin(a) * 0.1 + sx * 0.02, wr[1] - 0.42 + Math.abs(a) * 0.4, wr[2] + 0.05 + Math.cos(a) * 0.08];
+      limb(g, wr, tip, 0.014, skin, 0.012);
+    }
+  }
+  limb(g, [0, 2.6, 0.1], [0, 2.78, 0.2], 0.06, skin, 0.02);
+  // tête penchée : orbites noires, sourire jusqu'aux oreilles
+  const hd = head(g, {
+    r: 0.36, skin: 0xc9c3d0, p: [0.05, 2.98, 0.28], ears: false, o: 0.03,
+    face: (f) => {
+      for (const sx of [-1, 1]) {
+        const [x, y] = f.P(sx * 0.33, 0.15);
+        const gr = f.g.createRadialGradient(x, y, 0, x, y, 0.42 * f.K);
+        gr.addColorStop(0, 'rgba(20,10,30,0.95)'); gr.addColorStop(0.55, 'rgba(40,25,55,0.6)'); gr.addColorStop(1, 'rgba(40,25,55,0)');
+        f.g.fillStyle = gr; f.g.beginPath(); f.g.arc(x, y, 0.42 * f.K, 0, 7); f.g.fill();
+        f.ell(sx * 0.33, 0.15, 0.24, 0.27, '#050307', INK, 0.03);
+        f.ell(sx * 0.3, 0.13, 0.045, 0.045, '#f4f0e6');
+      }
+      // sourire : croissant blanc + dents
+      const N = 30, up = [], lo = [];
+      for (let i = 0; i <= N; i++) {
+        const u = -0.95 + (1.9 * i) / N, c = Math.cos((u / 0.95) * Math.PI / 2);
+        up.push([u, -0.1 - 0.12 * c + 0.12 * (1 - c)]); lo.push([u, -0.1 - 0.5 * c + 0.12 * (1 - c)]);
+      }
+      f.path([...up, ...lo.slice().reverse()], { fill: '#f2ede2', lw: 0.035, close: true });
+      f.path([...up.slice(2, N - 1), ...lo.slice(2, N - 1).reverse()].map(([u, v], i, a) => [u * 0.96, v + (i < a.length / 2 ? -0.06 : 0.06)]), { fill: '#120810', stroke: null, close: true });
+      for (let i = 2; i < N - 1; i++) {
+        const [u0, v0] = up[i], [u1] = up[i + 1];
+        f.path([[u0, v0], [u1, up[i + 1][1]], [(u0 + u1) / 2, (v0 + up[i + 1][1]) / 2 - 0.09]], { fill: '#f2ede2', lw: 0.01, close: true });
+        const [w0, z0] = lo[i], [w1, z1] = lo[i + 1];
+        f.path([[w0, z0], [w1, z1], [(w0 + w1) / 2, (z0 + z1) / 2 + 0.11]], { fill: '#f2ede2', lw: 0.01, close: true });
+      }
+      for (let i = 0; i < 9; i++) f.path([[-0.75 + i * 0.19, -0.02 - Math.cos((-0.75 + i * 0.19) / 0.95 * 1.57) * 0.08], [-0.75 + i * 0.19, -0.3 - Math.cos((-0.75 + i * 0.19) / 0.95 * 1.57) * 0.25]], { stroke: 'rgba(90,70,80,0.5)', lw: 0.012 });
+    },
+  });
+  hd.rotation.set(0.35, -0.2, 0.3);
+  hd.scale.set(1, 1.2, 1);
+  // cheveux filasses
+  const R = rng(13);
+  for (let i = 0; i < 16; i++) {
+    const a = Math.PI * (0.55 + (i / 15) * 0.9) + (R() - 0.5) * 0.1;
+    const x = Math.sin(a) * 0.3, z = Math.cos(a) * 0.3;
+    tube(hd, [[x * 0.6, 0.33, z * 0.6], [x * 1.1, 0.15, z * 1.1], [x * 1.2, -0.25 - R() * 0.2, z * 1.15], [x * 1.25 + (R() - 0.5) * 0.1, -0.7 - R() * 0.4, z * 1.2]], 0.035, toon(0x0c0a0f), 0.012);
+  }
+  // chapeau à large bord
+  part(hd, new THREE.CylinderGeometry(0.62, 0.66, 0.04, 40), toon(0x4a3a2c), { p: [0, 0.3, 0], o: 0.02 });
+  part(hd, new THREE.CylinderGeometry(0.26, 0.32, 0.3, 32), toon(0x4a3a2c), { p: [0, 0.45, 0], o: 0.02 });
+  return g;
+}
+export function sceneNight() {
+  const s = new THREE.Scene();
+  s.background = skyTex('#0d1430', '#2c3d66', '#1a2648');
+  s.fog = new THREE.FogExp2(0x1c2a4a, 0.045);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), soft(0x3d4a66));
+  ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
+  // maisons de part et d'autre, fenêtres chaudes
+  const walls = [0x6d7896, 0x8a8aa0, 0x7a6f86];
+  for (let i = 0; i < 6; i++) for (const sx of [-1, 1]) {
+    const z = 2 - i * 4.2 - (sx > 0 ? 1.5 : 0), h = 5 + ((i + (sx > 0)) % 2) * 2.2;
+    const g = new THREE.Group(); g.position.set(sx * 5, 0, z); s.add(g);
+    part(g, rbox(3, h, 3.4, 0.05), toon(walls[(i + (sx > 0)) % 3]), { p: [0, h / 2, 0], o: 0.03 });
+    part(g, rbox(3.5, 0.18, 3.9, 0.04), toon(0x3a3046), { p: [0, h + 0.05, 0], o: 0.02 });
+    for (let k = 0; k < 2; k++) for (let fl = 0; fl < Math.floor(h / 1.7); fl++) {
+      const lit = (i + k + fl) % 4 !== 0;
+      part(g, new THREE.PlaneGeometry(0.7, 0.9), flat(lit ? 0xffb85a : 0x1a2238), { p: [-sx * 1.51, 1.4 + fl * 1.6, -0.7 + k * 1.4], r: [0, -sx * Math.PI / 2, 0], o: 0, shadow: false });
+      if (lit && i < 3 && fl === 0) { const L = new THREE.PointLight(0xffa040, 3.5, 4, 2); L.position.set(sx * 5 - sx * 2.0, 1.5, z - 0.7 + k * 1.4); s.add(L); }
+    }
+    // balcon en bois
+    if (h > 4) part(g, rbox(0.5, 0.6, 2.4, 0.03), toon(0x5a4030), { p: [-sx * 1.75, 3.1, 0], o: 0.02 });
+  }
+  // poteaux et fils électriques
+  const poles = [];
+  for (let i = 0; i < 5; i++) {
+    const px = -3.4, pz = 1 - i * 5.5;
+    limb(s, [px, 0, pz], [px, 5.5, pz], 0.08, toon(0x2a2230), 0.02);
+    part(s, rbox(1.4, 0.08, 0.08, 0.02), toon(0x2a2230), { p: [px, 5.2, pz], o: 0.015 });
+    poles.push([px, 5.2, pz]);
+  }
+  for (let i = 0; i < poles.length - 1; i++) for (const dx of [-0.6, 0.6]) {
+    const a = [poles[i][0] + dx, 5.25, poles[i][2]], b = [poles[i + 1][0] + dx, 5.25, poles[i + 1][2]];
+    const m = [(a[0] + b[0]) / 2, 4.85, (a[2] + b[2]) / 2];
+    tube(s, [a, m, b], 0.012, toon(0x0a0a10), 0, false);
+  }
+  // réservoir d'eau au loin
+  limb(s, [2.5, 0, -18], [2.5, 6, -18], 0.12, toon(0x3a3046), 0.02);
+  part(s, new THREE.CylinderGeometry(1.2, 1.2, 1.6, 24), toon(0x56607a), { p: [2.5, 6.8, -18], o: 0.03 });
+  // la créature derrière le héros
+  lurker(s, [0.55, 0, -2.4], -0.15);
+  // le héros, impassible, mains dans les poches
+  human(s, {
+    p: [-0.35, 0, 0.6], ry: 0.12, coat: 0x2b2a33, pants: 0x1d1c24, shoes: 0xe9e4da, hair: 0x15131c, hairStyle: 'spiky', seed: 21, neck: 0.1,
+    skin: 0xf0d6c4, buttons: false, scarf: 0xb3332e,
+    armL: [-0.33, 0.62, 0.25], armR: [0.33, 0.62, 0.25],
+    face: humanFace({ look: [0.55, 0], mood: 'cool', lidColor: '#f0d6c4' }),
+  });
+  s.add(new THREE.HemisphereLight(0x6f88cc, 0x2a2a3e, 1.7));
+  sun(s, [-4, 9, -6], 0x9fb8ff, 1.6, [0, 0, -1], 7);        // lune, en contre-jour
+  const rim = new THREE.DirectionalLight(0x86a6ff, 1.2); rim.position.set(3, 3, -6); s.add(rim);
+  const key = new THREE.PointLight(0xffb070, 9, 7, 2); key.position.set(-2.2, 2.4, 3); s.add(key); // lumière chaude d'une fenêtre sur le héros
+  return {
+    scene: s, camera: cam([0.25, 1.5, 6.3], [0.1, 2.05, -1], 48),
+    sub: 'T’as <b>peur</b> ?', subStyle: 'horror',
+  };
+}
+SCENES.push(sceneNight);

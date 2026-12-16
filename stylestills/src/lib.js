@@ -162,6 +162,9 @@ export function eye(f, lon, lat, { r = 0.26, look = [0, 0], pupil = 0.55, lid = 
     f.g.beginPath(); f.g.ellipse(x, y, r * f.K, r * 1.05 * f.K, 0, 0, Math.PI * 2); f.g.clip();
     f.g.fillStyle = lid > 0 ? f.lidColor || '#e9c9a6' : '';
     f.g.fillRect(x - r * f.K * 1.2, y - r * f.K * 1.2, r * f.K * 2.4, r * f.K * 2.4 * lid);
+    const ly = y - r * f.K * 1.2 + r * f.K * 2.4 * lid;
+    f.g.beginPath(); f.g.moveTo(x - r * f.K * 1.1, ly); f.g.lineTo(x + r * f.K * 1.1, ly);
+    f.g.lineWidth = 0.05 * f.K; f.g.strokeStyle = '#15110f'; f.g.stroke();
     f.g.restore();
     f.ell(lon, lat, r, r * 1.05, null, '#15110f', 0.045);
   }
@@ -172,7 +175,7 @@ export function head(parent, { r = 0.5, skin = 0xe9c9a6, p = [0, 0, 0], face, ea
   const g = new THREE.Group();
   g.position.set(...p);
   parent.add(g);
-  part(g, new THREE.SphereGeometry(r, 64, 48), toon(skin), { o });
+  part(g, new THREE.SphereGeometry(r, 64, 48), toon(skin), { o }).children[0].receiveShadow = false; // peau propre, sans ombres de mèches
   if (face) {
     const m = new THREE.Mesh(new THREE.SphereGeometry(r * 1.004, 96, 64),
       new THREE.MeshBasicMaterial({ map: faceTexture(face), transparent: true, toneMapped: false, depthWrite: false }));

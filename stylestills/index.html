@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
 <style>
+@font-face{font-family:Mont;font-weight:900;font-style:italic;src:url(/node_modules/@fontsource/montserrat/files/montserrat-latin-900-italic.woff2)}
 @font-face{font-family:Fraunces;font-weight:800;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-800-normal.woff2)}
 @font-face{font-family:Fraunces;font-weight:900;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
 #c{filter:saturate(.85) contrast(.97) sepia(.06)}
 html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
 #sub{position:absolute;left:0;right:0;top:63%;text-align:center;font:800 64px Fraunces;color:#fff;
  text-shadow:0 0 6px #1a1410,0 4px 0 #1a1410,3px 3px 0 #1a1410,-3px 3px 0 #1a1410,3px -2px 0 #1a1410,-3px -2px 0 #1a1410;padding:0 60px}
+#sub.horror{font:italic 900 76px Mont;letter-spacing:-1px;-webkit-text-stroke:3px #0b0b10;paint-order:stroke fill;text-shadow:0 5px 0 #0b0b10,0 0 14px rgba(0,0,0,.6);top:60%}
+#sub.horror b{color:#ff2d4a}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
 </style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
@@ -14,14 +17,15 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
 <script type="module">
 import * as THREE from 'three';
 import { SCENES } from '/src/scenes.js';
-await document.fonts.load('900 40px Fraunces'); await document.fonts.load('800 40px Fraunces');
+await document.fonts.load('900 40px Fraunces'); await document.fonts.load('italic 900 40px Mont'); await document.fonts.load('800 40px Fraunces');
 const i = +new URLSearchParams(location.search).get('s');
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 r.setPixelRatio(1); r.setSize(1080, 1920);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
-const { scene, camera, sub } = SCENES[i]();
-document.getElementById('sub').textContent = new URLSearchParams(location.search).has('nosub') ? '' : sub;
+const { scene, camera, sub, subStyle } = SCENES[i]();
+const el = document.getElementById('sub'); if (subStyle) el.className = subStyle;
+el.innerHTML = new URLSearchParams(location.search).has('nosub') ? '' : sub;
 r.render(scene, camera);
 window.__done = true;
 </script></body></html>

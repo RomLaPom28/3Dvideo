@@ -13,7 +13,7 @@ const port = srv.address().port;
 const args = process.argv.slice(2);
 const nosub = args.includes('--nosub');
 const ids = (args.find((a) => /^[0-9,]+$/.test(a)) || '0,1,2,3,4').split(',').map(Number);
-const names = ['1_personnage', '2_chat', '3_dragon', '4_monstre', '5_ville'];
+const names = ['1_personnage', '2_chat', '3_dragon', '4_monstre', '5_ville', '6_nuit_horreur'];
 fs.mkdirSync(path.join(root, 'out'), { recursive: true });
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const i of ids) {
