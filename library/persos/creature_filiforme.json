@@ -1,0 +1,66 @@
+{
+ "nom": "Créature filiforme (statue vivante)",
+ "statut": "brouillon",
+ "morpho": "adulte",
+ "echelle": 2.7,
+ "trait": 0.03,
+ "ajuste": {
+  "R": 0.3,
+  "jambe": 4.4,
+  "jambeR": 0.13,
+  "tronc": 3.8,
+  "ampleur": 0.4,
+  "taille": 0.42,
+  "poitrine": 0.8,
+  "epaule": 1.0,
+  "prof": 0.72,
+  "bras": 5.2,
+  "brasR": 0.13,
+  "main": 0.13,
+  "pied": 0.3,
+  "voute": 0.35,
+  "flechi": 0.08,
+  "cou": 0.95
+ },
+ "peau": "#17181f",
+ "brillant": 0.9,
+ "tete": {
+  "forme": [
+   0.62,
+   1.05,
+   0.72
+  ]
+ },
+ "haut": {
+  "type": "pull",
+  "couleur": "#17181f"
+ },
+ "bas": "#17181f",
+ "chaussures": "#17181f",
+ "yeux": {
+  "lumineux": "#ffffff",
+  "intensite": 2.0,
+  "x": 0.3,
+  "y": 0.12,
+  "rx": 0.2,
+  "ry": 0.15,
+  "sourcils": false
+ },
+ "visage": {
+  "bouche": {
+   "type": "crocs",
+   "w": 0.3,
+   "h": 0.13,
+   "y": -0.5,
+   "n": 9
+  },
+  "joues": 0
+ },
+ "mains": {
+  "doigts": 4,
+  "long": 6.5,
+  "ep": 0.2,
+  "eventail": 1.1,
+  "griffe": "#17181f"
+ }
+}

@@ -176,3 +176,44 @@ export function babyBasket(s, { p = [0, 0, 0], ry = 0 } = {}) {
   part(hd, new THREE.SphereGeometry(0.215, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), soft(0xe8d8f0), { r: [-0.5, 0, 0], o: 0.015 });
   return { root: g, head: hd, update: () => {} };
 }
+
+// ---------- Personnages de la direction B (b/perso.js) : fiche de données → acteur animé ----------
+// Même interface que les autres acteurs (update(t, état)) : poses et marche de rig.js, couche de vie, regard, humeur fondue.
+// L'humeur accepte les noms B (peur, surprise, colere…) ou les anciens noms (scared, surprised, angry…).
+import { personnage, expression, poseDoigts } from '../b/perso.js';
+const MOOD_B = { calm: 'neutre', blase: 'neutre', talk: 'parle', happy: 'joie', sad: 'tristesse', scared: 'peur', surprised: 'surprise', angry: 'colere',
+  mefiant: 'mefiance', smug: 'sourire', disgust: 'degout', panic: 'panique', cry: 'pleurs', laugh: 'rire', determined: 'determination' };
+const lerp = (a, b, w) => a + (b - a) * w;
+function mixExpr(a, b, w) {  // fondu entre deux expressions B (nombres et tableaux interpolés, types de bouche / d'œil basculés à mi-chemin)
+  if (w >= 1) return b; if (w <= 0) return a;
+  const m = (x, y) => {
+    if (typeof x === 'number' && typeof y === 'number') return lerp(x, y, w);
+    if (Array.isArray(x) && Array.isArray(y)) return x.map((v, i) => lerp(v, y[i], w));
+    if (x && y && typeof x === 'object' && typeof y === 'object') { const o = {}; for (const k of new Set([...Object.keys(x), ...Object.keys(y)])) o[k] = m(x[k], y[k]); return o; }
+    if (typeof y === 'number' && x == null) return y * w; if (typeof x === 'number' && y == null) return x * (1 - w);
+    return w < 0.5 ? x : y;
+  };
+  return m(a, b);
+}
+// fiche.visage : réglages appliqués à toutes les expressions (ex. bouche de créature) ; fiche.exprOver[nom] : retouche d'une expression
+const exprB = (nom, fiche) => { const n = MOOD_B[nom] || nom || 'neutre', v = fiche.visage || {}, o = fiche.exprOver?.[n] || {};
+  return expression(n, { ...v, ...o, oeil: { ...v.oeil, ...o.oeil }, sourcil: { ...v.sourcil, ...o.sourcil }, bouche: { ...v.bouche, ...o.bouche } }); };
+export function persoActor(s, { p = [0, 0, 0], ry = 0, seed = 1, fiche = {}, scale = 1 } = {}) {
+  const rig = personnage(s, { ...fiche, p, ry, echelle: (fiche.echelle || 1) * scale });
+  const life = lifeOf(seed), base = fiche.expr || 'neutre';
+  let last = '';
+  rig.update = (t, st) => {
+    const g = animate(rig, st, t, life, { idle: st.idle ?? 1 });
+    const P0 = st.serre !== undefined ? poseDoigts(rig, st.serre) : null;
+    if (P0) { for (const [k, v] of Object.entries(P0)) { const r = rig.rest[k] || [0, 0, 0]; rig.J[k].rotation.set(r[0] + v[0], r[1] + v[1], r[2] + v[2]); } }
+    let E = exprB(st.mood || base, fiche);
+    if (st.moodPrev !== undefined) E = mixExpr(exprB(st.moodPrev || base, fiche), E, sm((st.since?.mood ?? 99) / 0.25));
+    const sc = st.noSaccade ? [0, 0] : life.sacc(t), lk = st.look || [0, 0], gl = g?.look || [0, 0], r0 = E.oeil.reg || [0, 0];
+    const reg = [Math.max(-1, Math.min(1, r0[0] + lk[0] + gl[0] + sc[0] * 0.6)), Math.max(-1, Math.min(1, r0[1] + lk[1] + gl[1] + sc[1] * 0.6))];
+    const open = st.noBlink ? 1 : life.blink(t), h = E.oeil.haut || [0, 0];
+    const oeil = { ...E.oeil, reg, ouvert: open, haut: open < 0.999 ? [Math.max(h[0], 1 - open), Math.max(h[1], 1 - open)] : E.oeil.haut };
+    E = { ...E, oeil, bouche: st.bouche ? { ...E.bouche, ...st.bouche } : E.bouche };
+    const k = key(E); if (k !== last) { rig.dessine(E); last = k; }
+  };
+  return rig;
+}

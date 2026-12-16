@@ -2,7 +2,8 @@
 // Tout est fonction du temps local du plan : même t → même image.
 import * as THREE from 'three';
 import { SETS } from './sets.js';
-import { heroActor, zombieActor, civilActor, babyBasket } from './actors.js';
+import { heroActor, zombieActor, civilActor, babyBasket, persoActor } from './actors.js';
+import { regleTrait } from '../b/perso.js';
 import { scatter } from '../scenes5.js';
 import { rng, STYLE } from '../lib.js';
 STYLE.litFace = true;  // vidéo HISTORIA : visages éclairés par la scène (+ légère émission)
@@ -13,11 +14,31 @@ const XZ = (p) => (p.length === 2 ? [p[0], 0, p[1]] : p);
 const faceTo = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]);
 const angDiff = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
 
+// Bibliothèque d'assets en données (library/<genre>/<nom>.json), chargée avant la construction des plans.
+// Une fiche se cite par son nom (« policier »), ou { base: 'policier', ...modifs } ; story.cast définit des fiches propres à la production.
+export const LIB = { persos: {} };
+const deep = (a, b) => { if (!b || typeof b !== 'object' || Array.isArray(b)) return b ?? a; const o = { ...(a || {}) }; for (const k of Object.keys(b)) o[k] = deep(a?.[k], b[k]); return o; };
+export function fiche(f) {
+  if (!f) return {};
+  if (typeof f === 'string') { if (!LIB.persos[f]) throw new Error(`fiche inconnue « ${f} » (library/persos/${f}.json)`); return fiche(LIB.persos[f]); }
+  if (f.base) { const { base, ...over } = f; return deep(fiche(base), over); }
+  return f;
+}
+export async function loadLibrary(story, root = '') {
+  Object.assign(LIB.persos, story.cast || {});
+  const names = new Set(), see = (f) => { if (typeof f === 'string') names.add(f); else if (f?.base) see(f.base); };
+  for (const sh of story.shots) { for (const a of sh.actors || []) see(a.fiche); for (const c of sh.crowds || []) (c.fiches || [c.fiche]).forEach(see); }
+  for (const n of Object.values(story.cast || {})) see(n);
+  for (const n of names) if (!LIB.persos[n]) { const r = await fetch(`${root}/library/persos/${n}.json`); if (r.ok) { LIB.persos[n] = await r.json(); see(LIB.persos[n]); } }
+  for (const n of Object.values(LIB.persos)) if (n.base && typeof n.base === 'string' && !LIB.persos[n.base]) await loadLibrary({ shots: [{ actors: [{ fiche: n.base }] }] }, root);
+}
+
 function makeActor(scene, a, i) {
   const p = XZ(a.p || [0, 0]);
   const ry = a.face ? faceTo([p[0], p[2]], a.face) : (a.ry || 0);
-  const mk = { hero: heroActor, zombie: zombieActor, civil: civilActor, bebe: babyBasket }[a.who];
-  const r = mk(scene, { p, ry, scale: a.scale || 1, seed: a.seed ?? 10 + i, eyes: a.eyes });
+  const mk = { hero: heroActor, zombie: zombieActor, civil: civilActor, bebe: babyBasket, perso: persoActor }[a.who];
+  if (!mk) throw new Error(`acteur inconnu « ${a.who} » (hero, zombie, civil, bebe, perso)`);
+  const r = mk(scene, { p, ry, scale: a.scale || 1, seed: a.seed ?? 10 + i, eyes: a.eyes, fiche: a.who === 'perso' ? fiche(a.fiche) : undefined });
   if (a.lie) r.root.rotation.x = -Math.PI / 2;  // allongé sur le dos, tête vers -z
   return { rig: r, spec: a, p0: p, ry0: ry };
 }
@@ -68,7 +89,7 @@ export function simplify(scene, k) {
   scene.traverse((o) => { if (o.isMesh && !o.isInstancedMesh && o.geometry) o.geometry = lighter(o.geometry, k); });
 }
 
-export function buildShot(shot, { detail = 1 } = {}) {
+export function buildShot(shot, { detail = 1, H = 1920 } = {}) {
   const set = SETS[shot.set](shot.opts || {});
   const { scene } = set;
   const actors = (shot.actors || []).map((a, i) => makeActor(scene, a, i));
@@ -76,7 +97,7 @@ export function buildShot(shot, { detail = 1 } = {}) {
     const pts = scatter(c.seed || 1, c.n, { x: c.x, z: c.z, minD: c.minD || 0.9, avoid: c.avoid || [] });
     const R = rng((c.seed || 1) * 7);
     pts.forEach(([x, z], k) => actors.push(makeActor(scene, { who: c.who || 'zombie', p: [x, z], face: c.face, ry: c.face ? undefined : (c.ry || 0) + (R() - 0.5) * (c.jitter ?? 0.5),
-      seed: (c.seed || 1) * 100 + k, eyes: c.eyes ?? 1.6, pose: c.pose, walk: c.walk && { ...c.walk, cadence: c.walk.cadence * (0.85 + R() * 0.3) }, to: c.move && [x + c.move[0], z + c.move[1]],
+      seed: (c.seed || 1) * 100 + k, eyes: c.eyes ?? 1.6, fiche: c.fiches ? c.fiches[k % c.fiches.length] : c.fiche, pose: c.pose, walk: c.walk && { ...c.walk, cadence: c.walk.cadence * (0.85 + R() * 0.3) }, to: c.move && [x + c.move[0], z + c.move[1]],
       keys: c.keys, headTurn: c.headTurn, go: c.go && [c.go[0] + (R() - 0.5) * (c.goJitter ?? 0.1), c.go[1]], gaze: c.gaze, mood: c.mood, still: c.still,
       scale: 0.94 + R() * 0.12 }, k)));
   }
@@ -138,7 +159,7 @@ export function buildShot(shot, { detail = 1 } = {}) {
     if (shot.shake) { const a = shot.shake; P.x += a * Math.sin(t * 13.1) * 0.6; P.y += a * Math.sin(t * 17.3 + 1); T.x += a * Math.sin(t * 11.7 + 2) * 0.5; }
     camera.position.copy(P); camera.lookAt(T);
     if (mv.type === 'roll') camera.rotateZ(k * (e - 0.5));
-    if (shot.fov) camera.fov = shot.fov; camera.updateProjectionMatrix();
+    if (shot.fov) camera.fov = shot.fov; camera.updateProjectionMatrix(); regleTrait(camera, H);
     for (const A of actors) {
       const st = stateAt(A.spec, u, dur);
       const p = posAt(A, u), pp = posAt(A, Math.max(0, u - 0.02)), pn = posAt(A, Math.min(1, u + 0.02));

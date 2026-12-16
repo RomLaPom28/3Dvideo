@@ -1,0 +1,10 @@
+{ "id": "_test_b", "end": 6.0, "keywords": [],
+  "shots": [
+  { "id": 1, "t": 0, "set": "studio", "opts": { "light": "neutre" }, "cam": [[0, 1.3, 9], [0, 1.0, 0], 40], "move": { "type": "push", "k": 0 },
+    "actors": [ { "who": "perso", "fiche": "policier", "p": [-1.0, 0], "ry": 0.3, "mood": "surprise" },
+                { "who": "perso", "fiche": "vieil_homme", "p": [1.0, 0], "ry": -0.3, "mood": "peur" } ] },
+  { "id": 2, "t": 2, "set": "studio", "opts": { "light": "neutre" }, "cam": [[0, 4.5, 22], [0, 4.2, 0], 40], "move": { "type": "push", "k": 0 },
+    "actors": [ { "who": "perso", "fiche": "creature_filiforme", "p": [0, 0], "ry": 0.4, "pose": "saisie", "serre": 0.2 },
+                { "who": "perso", "fiche": "policier", "p": [2.2, 1.5], "ry": -0.4 } ] },
+  { "id": 3, "t": 4, "set": "studio", "opts": { "light": "neutre" }, "cam": [[0.5, 7.2, 6.5], [0, 7.6, 0], 40], "move": { "type": "push", "k": 0 },
+    "actors": [ { "who": "perso", "fiche": "creature_filiforme", "p": [0, 0], "ry": 0.15, "pose": "saisie", "serre": 0.3 } ] } ] }

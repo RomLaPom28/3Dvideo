@@ -16,7 +16,9 @@ const only = opt('shots', '') ? opt('shots').split(',') : null;
 
 // empreinte du moteur : tout le code qui influe sur l'image
 const engineFiles = ['stylestills/shot.html', ...fs.readdirSync(path.join(ROOT, 'stylestills/src')).filter((f) => f.endsWith('.js')).map((f) => 'stylestills/src/' + f),
-  ...fs.readdirSync(path.join(ROOT, 'stylestills/src/historia')).map((f) => 'stylestills/src/historia/' + f)];
+  ...fs.readdirSync(path.join(ROOT, 'stylestills/src/historia')).map((f) => 'stylestills/src/historia/' + f),
+  ...['b', 'monde'].flatMap((d) => fs.existsSync(path.join(ROOT, 'stylestills/src', d)) ? fs.readdirSync(path.join(ROOT, 'stylestills/src', d)).filter((f) => f.endsWith('.js')).map((f) => `stylestills/src/${d}/${f}`) : []),
+  ...['persos', 'objets'].flatMap((d) => fs.existsSync(path.join(ROOT, 'library', d)) ? fs.readdirSync(path.join(ROOT, 'library', d)).filter((f) => f.endsWith('.json')).map((f) => `library/${d}/${f}`) : [])];
 const engine = crypto.createHash('sha1'); engineFiles.sort().forEach((f) => engine.update(fs.readFileSync(path.join(ROOT, f)))); const EH = engine.digest('hex').slice(0, 8);
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };

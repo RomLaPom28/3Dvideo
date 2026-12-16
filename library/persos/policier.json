@@ -1,0 +1,5 @@
+{ "nom": "Policier", "statut": "brouillon", "morpho": "adulte", "peau": "#e9c9a6", "coiffure": "raie", "cheveux": "#3a2a1e",
+  "haut": { "type": "costume", "couleur": "#2b3550", "couleur2": "#dfe4ec", "cravate": "#1b2030", "boutons": true,
+            "insignes": [{ "couleur": "#e0b84a", "couleur2": "#b5862a", "a": 0.5, "y": 0.7 }, { "forme": "bande", "couleur": "#c23a3a", "a": -0.45, "y": 0.72, "r": 0.09 }] },
+  "bas": "#232a3e", "chaussures": "#15161a",
+  "couvreChef": { "type": "casquette", "couleur": "#2b3550", "couleur2": "#15161a", "insigne": "#e0b84a" } }

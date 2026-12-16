@@ -31,18 +31,23 @@ function traitMat(u) {
 }
 // Ombrage quasi plat : matcap lumière haut-gauche ; ombre = assombrissement maximal (0,06 ≈ référence).
 const MATCAPS = new Map();
-export function matcap(ombre = 0.07) {
-  if (MATCAPS.has(ombre)) return MATCAPS.get(ombre);
+// brillant > 0 (matière laquée) : la couleur est cuite dans la texture (le reflet blanc s'ajoute au lieu d'être multiplié).
+export function matcap(ombre = 0.07, brillant = 0, couleur = 0xffffff) {
+  const mk = ombre + '|' + brillant + (brillant ? '|' + couleur : ''); if (MATCAPS.has(mk)) return MATCAPS.get(mk);
+  const C = brillant ? new THREE.Color(couleur).convertLinearToSRGB() : new THREE.Color(1, 1, 1);
   const N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d'), im = g.createImageData(N, N);
   const L = new THREE.Vector3(-0.45, 0.6, 0.66).normalize();
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
     const nx = (x + 0.5) / N * 2 - 1, ny = 1 - (y + 0.5) / N * 2, r2 = nx * nx + ny * ny;
     const nz = Math.sqrt(Math.max(0, 1 - Math.min(1, r2))), d = nx * L.x + ny * L.y + nz * L.z;
-    const t = THREE.MathUtils.smoothstep(d, -0.25, 0.85), v = 255 * (1 - ombre * (1 - t)), k = (y * N + x) * 4;
-    im.data[k] = im.data[k + 1] = im.data[k + 2] = v; im.data[k + 3] = 255;
+    const t = THREE.MathUtils.smoothstep(d, -0.25, 0.85), k = (y * N + x) * 4;
+    // brillant (matière laquée) : reflet net en haut à gauche + liseré clair sur le bord, au-dessus de l'aplat
+    const spec = brillant ? brillant * (THREE.MathUtils.smoothstep(d, 0.9, 0.97) * 1.6 + 0.35 * THREE.MathUtils.smoothstep(r2, 0.72, 0.98)) : 0;
+    const sh = 1 - ombre * (1 - t);
+    im.data[k] = Math.min(255, 255 * (C.r * sh + spec * 0.6)); im.data[k + 1] = Math.min(255, 255 * (C.g * sh + spec * 0.6)); im.data[k + 2] = Math.min(255, 255 * (C.b * sh + spec * 0.6)); im.data[k + 3] = 255;
   }
   g.putImageData(im, 0, 0);
-  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; MATCAPS.set(ombre, t); return t;
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; MATCAPS.set(mk, t); return t;
 }
 const col = (c) => new THREE.Color(c);
 
@@ -95,7 +100,7 @@ export function expression(nom = 'neutre', over = {}) {
   return { ...NEUTRE, ...e, ...over, oeil: m('oeil'), sourcil: m('sourcil'), bouche: m('bouche') };
 }
 
-export function dessineVisage(g, E, { peau = '#e9c9a6', lunettes = false, moustache = false, taches = false } = {}) {
+export function dessineVisage(g, E, { peau = '#e9c9a6', lunettes = false, moustache = false, taches = false, sansYeux = false, sansSourcils = false } = {}) {
   const LW = 0.055;
   const trace = (lw = LW, c = INK) => { g.lineWidth = lw; g.strokeStyle = c; g.lineCap = 'round'; g.lineJoin = 'round'; g.stroke(); };
   const ell = (x, y, rx, ry, fill, lw) => { g.beginPath(); g.ellipse(x, y, Math.max(1e-3, rx), Math.max(1e-3, ry), 0, 0, Math.PI * 2); if (fill) { g.fillStyle = fill; g.fill(); } if (lw) trace(lw); };
@@ -112,7 +117,8 @@ export function dessineVisage(g, E, { peau = '#e9c9a6', lunettes = false, mousta
   // yeux
   for (const s of [-1, 1]) {
     const x = s * 0.34;
-    if (O.forme === 'arc') { g.beginPath(); g.moveTo(x - 0.17, ey - 0.05); g.quadraticCurveTo(x, ey + 0.19, x + 0.17, ey - 0.05); trace(0.064); }
+    if (sansYeux) { /* yeux en volume (lumineux) */ }
+    else if (O.forme === 'arc') { g.beginPath(); g.moveTo(x - 0.17, ey - 0.05); g.quadraticCurveTo(x, ey + 0.19, x + 0.17, ey - 0.05); trace(0.064); }
     else if (O.forme === 'serre') { g.beginPath(); g.moveTo(x + s * 0.15, ey + 0.11); g.lineTo(x - s * 0.13, ey + 0.0); g.lineTo(x + s * 0.15, ey - 0.11); trace(0.064); }
     else {
       const rx = O.rx, ry = O.ry;
@@ -145,7 +151,7 @@ export function dessineVisage(g, E, { peau = '#e9c9a6', lunettes = false, mousta
     // sourcils : l'extrémité intérieure monte (tristesse, peur) ou descend (colère) ; asym : le sourcil droit seul se lève
     const xi = x - s * 0.14, xo = x + s * 0.16, base = S.y + (s > 0 ? S.asym : 0);
     const yi = base + S.i, yo = base + S.o;
-    g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo((xi + xo) / 2, Math.max(yi, yo) + S.courbe, xo, yo); trace(S.ep);
+    if (!sansSourcils) { g.beginPath(); g.moveTo(xi, yi); g.quadraticCurveTo((xi + xo) / 2, Math.max(yi, yo) + S.courbe, xo, yo); trace(S.ep); }
     if (lunettes) ell(x, ey, 0.29, 0.29, null, 0.05);
   }
   if (lunettes) { g.beginPath(); g.moveTo(-0.05, ey + 0.05); g.quadraticCurveTo(0, ey + 0.1, 0.05, ey + 0.05); trace(0.045); }
@@ -162,6 +168,13 @@ export function dessineVisage(g, E, { peau = '#e9c9a6', lunettes = false, mousta
   else if (B.type === 'zigzag') { g.moveTo(mx - w, my); for (let i = 1; i <= 6; i++) g.lineTo(mx - w + i * (w / 3), my + (i % 2 ? 0.03 : -0.005)); trace(0.043); }
   else if (B.type === 'vague') { g.moveTo(mx - w, my); for (let i = 1; i <= 16; i++) { const t = i / 16; g.lineTo(mx - w + 2 * w * t, my + Math.sin(t * Math.PI * 4) * 0.022); } trace(0.042); }
   else if (B.type === 'o') { ell(mx, my - 0.02, w, h, sombre, 0.045); }
+  else if (B.type === 'crocs') { // gueule de créature : fente sombre bordée de dents pointues (h = ouverture)
+    const n = B.n ?? 7, fond = B.fond ?? '#140a0c', dent = B.dent ?? '#f2eee4';
+    g.ellipse(mx, my, w, Math.max(0.012, h), 0, 0, Math.PI * 2); g.fillStyle = fond; g.fill();
+    g.save(); g.beginPath(); g.ellipse(mx, my, w, Math.max(0.012, h), 0, 0, Math.PI * 2); g.clip(); g.fillStyle = dent;
+    for (const sg of [1, -1]) for (let i = 0; i < n; i++) { const x0 = mx - w + (2 * w) * (i / n), x1 = x0 + 2 * w / n, yb = my + sg * h * 1.05;
+      g.beginPath(); g.moveTo(x0, yb); g.lineTo(x1, yb); g.lineTo((x0 + x1) / 2, yb - sg * Math.max(0.03, h * 0.75)); g.closePath(); g.fill(); }
+    g.restore(); g.beginPath(); }
   else if (B.type === 'ouverte' || B.type === 'sanglot' || B.type === 'cri') {
     const up = B.type === 'ouverte' ? 1 : -1, top = my + c * 0.6;
     const forme = () => { g.beginPath();
@@ -265,7 +278,38 @@ function texTronc(H, y0, y1, haut, R) {
     for (const a of [-0.38, 0.38]) bouton(a, T * 0.77, 0.06);
     g.beginPath(); g.rect(U(-0.22), Y(T * 0.66), U(0.22) - U(-0.22), Y(T * 0.52) - Y(T * 0.66)); ink(3);
   }
+  // insignes : écusson ou badge sur la poitrine (a = angle depuis le devant, côté gauche du porteur par défaut)
+  for (const b of [].concat(haut.insignes || [])) { const a = b.a ?? 0.45, y = (b.y ?? 0.72) * T, r = (b.r ?? 0.11) * R, cx = U(a), cy = Y(y), px = (U(a + 0.01) - U(a)) / (0.01) / (R * M_TOUR), py = (Y(y) - Y(y + 0.01 * R)) / (0.01 * R);
+    g.fillStyle = b.couleur || '#e0b84a'; g.beginPath();
+    if (b.forme === 'bande') g.rect(cx - r * 1.3 * px, cy - r * 0.5 * py, r * 2.6 * px, r * py); else g.ellipse(cx, cy, r * px, r * py, 0, 0, 7);
+    g.fill(); ink(3); if (b.couleur2) { g.fillStyle = b.couleur2; g.beginPath(); g.ellipse(cx, cy, r * 0.45 * px, r * 0.45 * py, 0, 0, 7); g.fill(); } }
   const t2 = new THREE.CanvasTexture(cv); t2.colorSpace = THREE.SRGBColorSpace; t2.anisotropy = 8; return t2;
+}
+const M_TOUR = 0.6; // rayon moyen du tronc (en R) pour convertir un angle en largeur peinte
+
+// Couvre-chefs : indépendants de la coiffure (posés par-dessus), détachables (groupe nommé 'couvreChef' : chute, vol).
+// type : casquette (visière), kepi (calot cylindrique + visière), chapeau (bords ronds), casque (demi-sphère), haut_de_forme.
+export function couvreChef(ctx, hd, c, R) {
+  const g = new THREE.Group(); g.name = 'couvreChef'; hd.add(g);
+  const k = c.couleur ?? 0x2a3550, k2 = c.couleur2 ?? 0x15161a, ins = c.insigne;
+  const y0 = (c.hauteur ?? 0.62) * R, tl = c.inclinaison ?? -0.12;
+  g.position.set(0, y0, -0.05 * R); g.rotation.x = tl;
+  if (c.type === 'casquette' || c.type === 'kepi') {
+    const h = (c.type === 'kepi' ? 0.55 : 0.42) * R, rb = 0.98 * R, rt = (c.type === 'kepi' ? 1.02 : 1.08) * R;
+    piece(ctx, g, new THREE.CylinderGeometry(rt, rb, h, 40), k, { p: [0, h / 2, 0], s: [1, 1, c.type === 'kepi' ? 1 : 1.04] });
+    if (c.type === 'casquette') piece(ctx, g, new THREE.SphereGeometry(rt, 40, 12, 0, Math.PI * 2, 0, Math.PI / 2), k, { p: [0, h, 0], s: [1, 0.28, 1.04] });
+    piece(ctx, g, new THREE.CylinderGeometry(rb * 1.005, rb * 1.005, 0.13 * R, 40), k2, { p: [0, 0.07 * R, 0] });
+    const v = piece(ctx, g, new THREE.CylinderGeometry(0.62 * R, 0.62 * R, 0.05 * R, 32, 1, false, -Math.PI / 2, Math.PI), k2, { p: [0, 0.02 * R, 0.72 * R], s: [1.15, 1, 0.75] }); v.rotation.x = 0.22;
+    if (ins) piece(ctx, g, new THREE.CylinderGeometry(0.15 * R, 0.15 * R, 0.03 * R, 20), ins, { p: [0, h * 0.55, rb * 1.0 + 0.01 * R], r: [Math.PI / 2, 0, 0] });
+  } else if (c.type === 'chapeau' || c.type === 'haut_de_forme') {
+    const h = (c.type === 'haut_de_forme' ? 1.2 : 0.6) * R;
+    piece(ctx, g, new THREE.CylinderGeometry(0.85 * R, 0.98 * R, h, 40), k, { p: [0, h / 2, 0] });
+    piece(ctx, g, new THREE.CylinderGeometry(1.55 * R, 1.55 * R, 0.06 * R, 48), k, { p: [0, 0.03 * R, 0] });
+    piece(ctx, g, new THREE.CylinderGeometry(0.99 * R, 0.99 * R, 0.16 * R, 40), k2, { p: [0, 0.12 * R, 0] });
+  } else if (c.type === 'casque') {
+    piece(ctx, g, new THREE.SphereGeometry(1.1 * R, 40, 20, 0, Math.PI * 2, 0, Math.PI / 2), k, { p: [0, -0.15 * R, 0] });
+  }
+  return g;
 }
 
 // Coiffures : une CALOTTE MODELÉE sur le crâne (coque dont l'épaisseur suit une ligne d'implantation : front, tempes,
@@ -383,14 +427,15 @@ export function personnage(parent, spec = {}) {
   const M = { ...MORPHO[spec.morpho || 'adulte'], ...(spec.ajuste || {}) }, R = M.R;
   const coupe = COUPE[spec.haut?.type || 'pull'];
   const teinte = col(spec.teinte ?? 0xffffff), ombre = spec.ombre ?? 0.07;
-  const mats = new Map(), u = { tw: { value: (spec.trait ?? 0.05) * R } };
+  const ech = spec.echelle || 1, mats = new Map(), u = { tw: { value: (spec.trait ?? 0.05) * R * ech } };
   const ctx = {
     trait: traitMat(u),
     mat(c, map, om) { const k = c + '|' + (map ? map.uuid : '') + '|' + (om ?? ombre);
-      if (!mats.has(k)) mats.set(k, new THREE.MeshMatcapMaterial({ color: col(c).multiply(teinte), map: map || null, matcap: matcap(om ?? ombre) }));
+      const br = spec.brillant || 0;
+      if (!mats.has(k)) mats.set(k, new THREE.MeshMatcapMaterial({ color: (br ? col(0xffffff) : col(c)).multiply(teinte), map: map || null, matcap: matcap(om ?? ombre, br, c) }));
       return mats.get(k); },
   };
-  const root = G(parent, spec.p || [0, 0, 0]); root.rotation.y = spec.ry || 0; root.userData.actor = spec.nom || 'personnage';
+  const root = G(parent, spec.p || [0, 0, 0]); root.rotation.y = spec.ry || 0; root.scale.setScalar(ech); root.userData.actor = spec.nom || 'personnage';
   const J = {}, footH = 0.13 * R, th = M.jambe * R / 2, sh = th;
   const hipY = M.jambe * R + footH * 1.4;
   J.hips = G(root, [0, hipY, 0]); J.spine = G(J.hips);
@@ -410,13 +455,25 @@ export function personnage(parent, spec = {}) {
   const rig0 = {}; const S = 2048, cv = document.createElement('canvas'); cv.width = cv.height = S; const fg = cv.getContext('2d');
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const dessine = (E) => { rig0.E = E; fg.setTransform(1, 0, 0, 1, 0, 0); fg.clearRect(0, 0, S, S); fg.setTransform(S * 0.488, 0, 0, -S * 0.488, S / 2, S / 2);
-    dessineVisage(fg, E, { peau: peauCss, lunettes: spec.lunettes, moustache: spec.moustache, taches: spec.taches }); tex.needsUpdate = true; };
+    dessineVisage(fg, E, { peau: peauCss, lunettes: spec.lunettes, moustache: spec.moustache, taches: spec.taches, sansYeux: !!spec.yeux?.lumineux, sansSourcils: spec.yeux?.sourcils === false }); tex.needsUpdate = true;
+    if (rig0.yeux) { const o = E.oeil, open = o.ouvert ?? 1; for (const e of rig0.yeux) e.scale.set(e.userData.base[0] * o.rx / 0.2, Math.max(0.004, e.userData.base[1] * o.ry / 0.25 * open), 0.08); } };
   const rr = R * 1.006, fgeo = new THREE.SphereGeometry(rr, 96, 64, 0, Math.PI), P = fgeo.attributes.position, UV = fgeo.attributes.uv;
   for (let i = 0; i < P.count; i++) UV.setXY(i, 0.5 + 0.5 * (P.getX(i) / rr) * 0.976, 0.5 + 0.5 * (P.getY(i) / rr) * 0.976);
   const faceMesh = new THREE.Mesh(fgeo, new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, color: teinte.clone() }));
   faceMesh.renderOrder = 2; const pivotVisage = G(hd); pivotVisage.add(faceMesh);
+  // tête non sphérique (créatures, ovoïde) : facteurs [largeur, hauteur, profondeur], appliqués au crâne, au visage et à la coiffure
+  if (spec.tete?.forme) { const f = spec.tete.forme; for (const c of hd.children) c.scale.multiply(new THREE.Vector3(...f)); }
+  // yeux lumineux (créatures) : deux lentilles émissives posées sur le crâne à la place des yeux dessinés ; suivent ouverture et taille de l'œil
+  if (spec.yeux?.lumineux) {
+    const y = spec.yeux, f = spec.tete?.forme || [1, 1, 1], m = new THREE.MeshBasicMaterial({ color: new THREE.Color(y.lumineux).multiplyScalar(y.intensite ?? 3), toneMapped: true });
+    rig0.yeux = [-1, 1].map((sx) => { const x = sx * (y.x ?? 0.34), yy = y.y ?? -0.04, z = Math.sqrt(Math.max(0.05, 1 - x * x - yy * yy));
+      const e = new THREE.Mesh(new THREE.SphereGeometry(R, 24, 16), m); e.position.set(x * R * f[0], yy * R * f[1], z * R * f[2] * 0.97);
+      e.lookAt(e.position.clone().multiplyScalar(2)); e.userData.base = [(y.rx ?? 0.2) * (y.k ?? 1), (y.ry ?? 0.25) * (y.k ?? 1)]; e.scale.set(e.userData.base[0], e.userData.base[1], 0.08);
+      e.userData.noRim = true; hd.add(e); return e; });
+  }
   dessine(expression(spec.expr || 'neutre', spec.regard ? { oeil: { ...EXPRESSIONS[spec.expr || 'neutre']?.oeil, reg: spec.regard } } : {}));
   if (spec.coiffure) coiffure(ctx, hd, spec.coiffure, spec.cheveux ?? 0x1b1714, R, spec.seed || 1, spec.cheveux2 ?? 0xc0473a);
+  if (spec.couvreChef) rig0.couvreChef = couvreChef(ctx, hd, spec.couvreChef, R);
   // écharpe : anneau autour de la base de la tête + pan qui tombe devant
   if (spec.echarpe) { // anneau autour des épaules, juste sous le menton, et pan plaqué devant
     const e = spec.echarpe, ey = pf.y1 - 0.4 * R, re = pf.rad(ey) + 0.02 * R;
@@ -434,6 +491,18 @@ export function personnage(parent, spec = {}) {
     membre(ctx, E, [0, 0, 0], [0, -fa, 0], M.brasR * R * 0.94, manche).userData.vetement = true;
     const H = J['ha' + k] = G(E, [0, -fa, 0]);
     piece(ctx, H, new THREE.SphereGeometry(M.main * R, 20, 14), peau);
+    // doigts longs articulés (créatures, mains expressives) : n doigts de 2 phalanges en éventail ; pliés par la clé de pose serre[L|R]
+    if (spec.mains?.doigts) {
+      const md = spec.mains, n = md.doigts, Lg = (md.long ?? 1) * M.main * R, ep = (md.ep ?? 0.22) * M.main * R, coul = md.couleur ?? peau;
+      for (let i = 0; i < n; i++) {
+        const a = ((i - (n - 1) / 2) / Math.max(1, n - 1)) * (md.eventail ?? 0.9) * -s, pouce = md.pouce && i === 0;
+        const F = J[`f${k}${i}a`] = G(H, [Math.sin(a) * M.main * R * 0.6, -M.main * R * 0.6, M.main * R * (pouce ? 0.5 : 0.15)]);
+        F.rotation.z = a; membre(ctx, F, [0, 0, 0], [0, -Lg * 0.55, 0], ep, coul);
+        const F2 = J[`f${k}${i}b`] = G(F, [0, -Lg * 0.55, 0]); membre(ctx, F2, [0, 0, 0], [0, -Lg * 0.45, 0], ep * 0.8, coul);
+        if (md.griffe) { const c = piece(ctx, F2, new THREE.ConeGeometry(ep * 0.8, Lg * 0.22, 10), md.griffe, { p: [0, -Lg * 0.45 - Lg * 0.09, 0], r: [Math.PI, 0, 0] }); }
+        rig0.doigts = (rig0.doigts || 0) + 1;
+      }
+    }
   }
   // jambes : hanche → genou → pied
   const bas = spec.bas ?? 0x26324f, chaus = spec.chaussures ?? 0x2a2320;
@@ -457,6 +526,7 @@ export function personnage(parent, spec = {}) {
   }
   const rest = { spine: [M.voute, 0, 0], neck: [-M.voute * 0.8, 0, 0], shL: [0.04, 0, -spread], shR: [0.04, 0, spread], elL: [-0.12, 0, 0], elR: [-0.12, 0, 0],
     hipL: [-M.flechi, 0, 0], hipR: [-M.flechi, 0, 0], knL: [2 * M.flechi, 0, 0], knR: [2 * M.flechi, 0, 0] };
+  for (const [k, j] of Object.entries(J)) if (/^f[LR]\d+[ab]$/.test(k)) rest[k] = [j.rotation.x, j.rotation.y, j.rotation.z];
   const rig = { ...rig0, root, J, head: hd, body: { headR: R, ...M }, rest, hipY, legs: [th, sh], spec, M, R, ctx, faceMesh, pivotVisage, dessine, profil: pf, outline: u };
   setPose(rig, spec.pose || {});
   Object.defineProperty(rig, 'E', { get: () => rig0.E });
@@ -467,6 +537,14 @@ export function personnage(parent, spec = {}) {
 
 // Change l'expression (redessine le calque du visage).
 export function exprime(rig, nom, over = {}) { rig.dessine(expression(nom, over)); }
+
+// Pliage des doigts longs : serre = 0 (ouverts) … 1 (poing / griffes refermées), par côté ; renvoie des clés de pose pour setPose.
+export function poseDoigts(rig, serre) {
+  const P = {}; if (!serre) return P;
+  for (const k of Object.keys(rig.J)) { const m = /^f([LR])(\d+)([ab])$/.exec(k); if (!m) continue;
+    const v = Array.isArray(serre) ? serre[m[1] === 'L' ? 0 : 1] : serre; P[k] = [(m[3] === 'a' ? 0.9 : 1.2) * v, 0, 0]; }
+  return P;
+}
 
 // Assis : cuisses à l'horizontale sur une assise de hauteur yAssise (m, monde), tibias vers le sol (pieds à plat ou dans le vide).
 export function asseoir(rig, yAssise, { ecart = 0.08 } = {}) {

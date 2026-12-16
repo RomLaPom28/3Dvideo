@@ -1,0 +1,2 @@
+{ "nom": "Vieil homme à lunettes", "statut": "brouillon", "morpho": "age", "peau": "#efcfae", "coiffure": "chauve", "cheveux": "#d8d4cc",
+  "lunettes": true, "haut": { "type": "gilet", "couleur": "#8a6a3e", "couleur2": "#f1ece0", "boutons": true }, "bas": "#4a4038", "chaussures": "#3a2a22" }
