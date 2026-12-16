@@ -1,0 +1,34 @@
+{
+ "id": "p4_matieres_nuit",
+ "phase": 4,
+ "titre": "Matières : bois, métal, tissu, verre, béton, plastique · lumière nuit",
+ "W": 1080,
+ "H": 1350,
+ "params": {
+  "titre": "Matières : bois, métal, tissu, verre, béton, plastique · lumière nuit",
+  "ambiance": "nuit",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    2.3,
+    4.2
+   ],
+   "fov": 38
+  },
+  "personnages": [],
+  "ambiance_test": "nuit"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": []
+  }
+ },
+ "temps_ms": {
+  "construction": 5425,
+  "rendu": 4243,
+  "controle": 1333,
+  "total_page": 15099
+ }
+}

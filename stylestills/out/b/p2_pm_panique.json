@@ -1,0 +1,86 @@
+{
+ "id": "p2_pm_panique",
+ "phase": 2,
+ "titre": "Expression « panique » · plan moyen (salon)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Expression « panique » · plan moyen (salon)",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0.305,
+    1.183,
+    3.496
+   ],
+   "fov": 36
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "expr": "panique",
+    "p": [
+     0.3,
+     0,
+     0.6
+    ],
+    "ry": -0.15,
+    "teinte": "#fff1df"
+   }
+  ],
+  "expression": "panique",
+  "plan": "PM"
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Malo : se détache mal du fond (écart de couleur ΔE 14 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     228.65667034248128,
+     317.94087867082845,
+     840.8755228998036,
+     930.1597312281508
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 2.9,
+     "tete_px": 306,
+     "oeil_px": 122,
+     "contour_px": 15.3,
+     "face": 0.98,
+     "lum_fond": 0.4,
+     "lum_perso": 0.43,
+     "ecart_couleur": 14
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 6767,
+  "rendu": 7127,
+  "controle": 7270,
+  "total_page": 25721
+ }
+}

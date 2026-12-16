@@ -1,0 +1,74 @@
+{
+ "id": "p1_lea_trois_quarts",
+ "phase": 1,
+ "titre": "Léa (Enfant) · Trois-quarts",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Léa (Enfant) · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    0.665,
+    3.522
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Léa",
+    "morpho": "enfant",
+    "peau": 15981768,
+    "coiffure": "queue",
+    "cheveux": 12866858,
+    "cheveux2": 3108822,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 5205920,
+    "chaussures": 12073259,
+    "taches": true,
+    "ry": -0.7853981633974483,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "trois_quarts",
+  "hauteur_m": 1.21,
+  "tetes": 2.42
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Léa",
+     "visible": 1,
+     "distance": 3.52,
+     "tete_px": 197,
+     "oeil_px": 79,
+     "contour_px": 9.9,
+     "face": 0.71,
+     "lum_fond": 0.8,
+     "lum_perso": 0.57,
+     "ecart_couleur": 23
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 293,
+  "rendu": 4809,
+  "controle": 9262,
+  "total_page": 15067
+ }
+}

@@ -1,0 +1,255 @@
+{
+ "id": "p5_distances_jour",
+ "phase": 5,
+ "titre": "Personnages de 3 à 13 m de la caméra (rue, jour)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Personnages de 3 à 13 m de la caméra (rue, jour)",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    2.3,
+    5.6
+   ],
+   "fov": 40
+  },
+  "personnages": [
+   {
+    "nom": "Léa",
+    "morpho": "enfant",
+    "peau": 15981768,
+    "coiffure": "queue",
+    "cheveux": 12866858,
+    "cheveux2": 3108822,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 5205920,
+    "chaussures": 12073259,
+    "taches": true,
+    "p": [
+     0.2763898966458974,
+     0.08,
+     2.5999999999999996
+    ],
+    "ry": 0,
+    "expr": "joie",
+    "teinte": "#ffffff"
+   },
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     -0.42993983922695156,
+     0.08,
+     1.3999999999999995
+    ],
+    "ry": 0,
+    "expr": "surprise",
+    "teinte": "#ffffff"
+   },
+   {
+    "nom": "Inès",
+    "morpho": "adulte",
+    "peau": 11565650,
+    "coiffure": "longs",
+    "cheveux": 1775380,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850
+    },
+    "collants": 2763317,
+    "chaussures": 2761504,
+    "p": [
+     0.13307661690358025,
+     0.08,
+     -0.9000000000000004
+    ],
+    "ry": 0,
+    "expr": "colere",
+    "teinte": "#ffffff"
+   },
+   {
+    "nom": "Bernard",
+    "morpho": "corpulent",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 6965810,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "moustache": true,
+    "p": [
+     -0.7390870569568072,
+     0.08,
+     -3.9000000000000004
+    ],
+    "ry": 0,
+    "expr": "rire",
+    "teinte": "#ffffff"
+   },
+   {
+    "nom": "Odette",
+    "morpho": "age",
+    "peau": 15851471,
+    "coiffure": "chignon",
+    "cheveux": 12170928,
+    "cheveux2": 9064386,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "lunettes": true,
+    "echarpe": {
+     "couleur": 14268490
+    },
+    "objet": {
+     "main": "R",
+     "type": "canne"
+    },
+    "p": [
+     1.117843581990074,
+     0.08,
+     -7.4
+    ],
+    "ry": 0,
+    "expr": "tristesse",
+    "teinte": "#ffffff"
+   }
+  ]
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Léa : se détache mal du fond (écart de couleur ΔE 14 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     561.7323724506832,
+     1290.3495188294928,
+     973.4879155339056,
+     1702.105061912715
+    ]
+   },
+   {
+    "level": "alerte",
+    "kind": "superposition",
+    "msg": "Bernard : seulement 23 % du personnage est visible",
+    "box": [
+     246.95563547369977,
+     520.7094973324663,
+     420.14193569681515,
+     693.8957975555816
+    ]
+   },
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Odette : se détache mal du fond (écart de couleur ΔE 11 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     711.5804297743207,
+     541.5219259192324,
+     831.7923290196775,
+     661.7338251645892
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Léa",
+     "visible": 1,
+     "distance": 3.2,
+     "tete_px": 206,
+     "oeil_px": 82,
+     "contour_px": 10.3,
+     "face": 0.91,
+     "lum_fond": 0.64,
+     "lum_perso": 0.58,
+     "ecart_couleur": 14
+    },
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 4.26,
+     "tete_px": 186,
+     "oeil_px": 74,
+     "contour_px": 9.3,
+     "face": 0.98,
+     "lum_fond": 0.53,
+     "lum_perso": 0.42,
+     "ecart_couleur": 17
+    },
+    {
+     "nom": "Inès",
+     "visible": 0.99,
+     "distance": 6.51,
+     "tete_px": 122,
+     "oeil_px": 49,
+     "contour_px": 6.1,
+     "face": 0.99,
+     "lum_fond": 0.55,
+     "lum_perso": 0.33,
+     "ecart_couleur": 29
+    },
+    {
+     "nom": "Bernard",
+     "visible": 0.23,
+     "distance": 9.44,
+     "tete_px": 87,
+     "oeil_px": 35,
+     "contour_px": 4.3,
+     "face": 0.99,
+     "lum_fond": 0.51,
+     "lum_perso": 0.43,
+     "ecart_couleur": 20
+    },
+    {
+     "nom": "Odette",
+     "visible": 0.89,
+     "distance": 12.73,
+     "tete_px": 60,
+     "oeil_px": 24,
+     "contour_px": 3,
+     "face": 0.99,
+     "lum_fond": 0.54,
+     "lum_perso": 0.52,
+     "ecart_couleur": 11
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 10488,
+  "rendu": 6517,
+  "controle": 10129,
+  "total_page": 31110
+ }
+}

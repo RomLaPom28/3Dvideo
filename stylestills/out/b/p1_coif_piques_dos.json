@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_piques_dos",
+ "phase": 1,
+ "titre": "Coiffure « piques » · Dos",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « piques » · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "piques",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 5913124,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": 3.141592653589793,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "piques",
+  "vue": "dos"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "piques",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": -1,
+     "lum_fond": 0.77,
+     "lum_perso": 0.33,
+     "ecart_couleur": 45
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 384,
+  "rendu": 8558,
+  "controle": 3858,
+  "total_page": 13987
+ }
+}

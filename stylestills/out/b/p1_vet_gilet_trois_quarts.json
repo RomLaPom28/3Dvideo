@@ -1,0 +1,66 @@
+{
+ "id": "p1_vet_gilet_trois_quarts",
+ "phase": 1,
+ "titre": "Vêtement « gilet » · Trois-quarts",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « gilet » · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "gilet",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "gilet",
+     "couleur": 14711342,
+     "couleur2": 14278112,
+     "manches": 4016732
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": -0.7853981633974483,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "gilet",
+  "vue": "trois_quarts"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "gilet",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": 0.7,
+     "lum_fond": 0.82,
+     "lum_perso": 0.41,
+     "ecart_couleur": 45
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 1020,
+  "rendu": 7375,
+  "controle": 4530,
+  "total_page": 20332
+ }
+}

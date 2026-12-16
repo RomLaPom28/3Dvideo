@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_carre_face",
+ "phase": 1,
+ "titre": "Coiffure « carre » · Face",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « carre » · Face",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "carre",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "carre",
+    "cheveux": 12866858,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": 0,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "carre",
+  "vue": "face"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "carre",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 1,
+     "lum_fond": 0.8,
+     "lum_perso": 0.54,
+     "ecart_couleur": 30
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 315,
+  "rendu": 6045,
+  "controle": 6704,
+  "total_page": 15295
+ }
+}

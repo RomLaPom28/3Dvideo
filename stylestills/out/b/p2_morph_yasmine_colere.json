@@ -1,0 +1,79 @@
+{
+ "id": "p2_morph_yasmine_colere",
+ "phase": 2,
+ "titre": "Yasmine · « colere »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Yasmine · « colere »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.407,
+    1.905
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Yasmine",
+    "morpho": "mince",
+    "ajuste": {
+     "R": 0.27,
+     "jambe": 2.15,
+     "tronc": 2.2,
+     "taille": 0.5,
+     "poitrine": 0.52,
+     "epaule": 0.52
+    },
+    "peau": 9067068,
+    "coiffure": "boucles",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "pull",
+     "couleur": 14726474,
+     "couleur2": 3108822,
+     "rayures": true
+    },
+    "bas": 3820138,
+    "chaussures": 15328470,
+    "taches": false,
+    "expr": "colere",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "colere"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Yasmine",
+     "visible": 1,
+     "distance": 1.91,
+     "tete_px": 300,
+     "oeil_px": 120,
+     "contour_px": 15,
+     "face": 1,
+     "lum_fond": 0.73,
+     "lum_perso": 0.28,
+     "ecart_couleur": 47
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 377,
+  "rendu": 13108,
+  "controle": 1434,
+  "total_page": 18188
+ }
+}

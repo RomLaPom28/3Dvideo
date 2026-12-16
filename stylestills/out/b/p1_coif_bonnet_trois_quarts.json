@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_bonnet_trois_quarts",
+ "phase": 1,
+ "titre": "Coiffure « bonnet » · Trois-quarts",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « bonnet » · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "bonnet",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "bonnet",
+    "cheveux": 3811874,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": -0.7853981633974483,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "bonnet",
+  "vue": "trois_quarts"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "bonnet",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 0.71,
+     "lum_fond": 0.78,
+     "lum_perso": 0.48,
+     "ecart_couleur": 39
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 322,
+  "rendu": 8146,
+  "controle": 4481,
+  "total_page": 17786
+ }
+}

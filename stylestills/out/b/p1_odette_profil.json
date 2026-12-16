@@ -1,0 +1,81 @@
+{
+ "id": "p1_odette_profil",
+ "phase": 1,
+ "titre": "Odette (Personne âgée) · Profil",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Odette (Personne âgée) · Profil",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    0.937,
+    4.922
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Odette",
+    "morpho": "age",
+    "peau": 15851471,
+    "coiffure": "chignon",
+    "cheveux": 12170928,
+    "cheveux2": 9064386,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "lunettes": true,
+    "echarpe": {
+     "couleur": 14268490
+    },
+    "objet": {
+     "main": "R",
+     "type": "canne"
+    },
+    "ry": -1.5707963267948966,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "profil",
+  "hauteur_m": 1.74,
+  "tetes": 2.99
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Odette",
+     "visible": 1,
+     "distance": 4.92,
+     "tete_px": 164,
+     "oeil_px": 65,
+     "contour_px": 8.2,
+     "face": -0.03,
+     "lum_fond": 0.83,
+     "lum_perso": 0.51,
+     "ecart_couleur": 31
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 363,
+  "rendu": 12000,
+  "controle": 1289,
+  "total_page": 16670
+ }
+}

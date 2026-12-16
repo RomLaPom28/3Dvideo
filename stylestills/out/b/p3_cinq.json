@@ -1,0 +1,265 @@
+{
+ "id": "p3_cinq",
+ "phase": 3,
+ "titre": "Cinq personnages dans une pièce, étagés en profondeur (salon)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Cinq personnages dans une pièce, étagés en profondeur (salon)",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0.065,
+    2.369,
+    7.951
+   ],
+   "fov": 42
+  },
+  "personnages": [
+   {
+    "nom": "Bernard",
+    "morpho": "corpulent",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 6965810,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "moustache": true,
+    "p": [
+     -0.5,
+     0,
+     -1.6
+    ],
+    "ry": 0,
+    "expr": "rire",
+    "assis": true,
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Odette",
+    "morpho": "age",
+    "peau": 15851471,
+    "coiffure": "chignon",
+    "cheveux": 12170928,
+    "cheveux2": 9064386,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "lunettes": true,
+    "echarpe": {
+     "couleur": 14268490
+    },
+    "objet": null,
+    "p": [
+     0.5,
+     0,
+     -1.55
+    ],
+    "ry": -0.1,
+    "expr": "sourire",
+    "assis": true,
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Gaspard",
+    "morpho": "colosse",
+    "peau": 11565650,
+    "coiffure": "bonnet",
+    "cheveux": 1775380,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "gilet",
+     "couleur": 14711342,
+     "couleur2": 14278112
+    },
+    "bas": 3029583,
+    "chaussures": 3811874,
+    "manches": 4016732,
+    "p": [
+     1.05,
+     0,
+     -0.55
+    ],
+    "ry": -0.45,
+    "expr": "surprise",
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Hugo",
+    "morpho": "mince",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 5924984,
+     "cravate": 9316906
+    },
+    "bas": 4871780,
+    "chaussures": 2761504,
+    "p": [
+     -1,
+     0,
+     -0.35
+    ],
+    "ry": 0.4,
+    "expr": "mefiance",
+    "pose": {
+     "shL": [
+      -0.3,
+      0,
+      -0.1
+     ],
+     "elL": [
+      -1.7,
+      0,
+      0
+     ],
+     "shR": [
+      -0.3,
+      0,
+      0.1
+     ],
+     "elR": [
+      -1.7,
+      0,
+      0
+     ]
+    },
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Léa",
+    "morpho": "enfant",
+    "peau": 15981768,
+    "coiffure": "queue",
+    "cheveux": 12866858,
+    "cheveux2": 3108822,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 5205920,
+    "chaussures": 12073259,
+    "taches": true,
+    "p": [
+     0.15,
+     0,
+     0.75
+    ],
+    "ry": -0.1,
+    "expr": "joie",
+    "pose": {
+     "shR": [
+      -0.2,
+      0,
+      1.4
+     ],
+     "elR": [
+      0,
+      0,
+      0.6
+     ]
+    },
+    "teinte": "#fff1df"
+   }
+  ]
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Hugo : se détache mal du fond (écart de couleur ΔE 7 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     134.91691240304334,
+     684.3010311773842,
+     303.5771961616461,
+     852.9613149359868
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Bernard",
+     "visible": 0.97,
+     "distance": 9.59,
+     "tete_px": 81,
+     "oeil_px": 32,
+     "contour_px": 4,
+     "face": 0.99,
+     "lum_fond": 0.27,
+     "lum_perso": 0.37,
+     "ecart_couleur": 34
+    },
+    {
+     "nom": "Odette",
+     "visible": 0.7,
+     "distance": 9.38,
+     "tete_px": 77,
+     "oeil_px": 31,
+     "contour_px": 3.9,
+     "face": 0.98,
+     "lum_fond": 0.45,
+     "lum_perso": 0.58,
+     "ecart_couleur": 23
+    },
+    {
+     "nom": "Gaspard",
+     "visible": 0.98,
+     "distance": 8.5,
+     "tete_px": 74,
+     "oeil_px": 29,
+     "contour_px": 3.7,
+     "face": 0.94,
+     "lum_fond": 0.35,
+     "lum_perso": 0.44,
+     "ecart_couleur": 47
+    },
+    {
+     "nom": "Hugo",
+     "visible": 1,
+     "distance": 8.3,
+     "tete_px": 84,
+     "oeil_px": 34,
+     "contour_px": 4.2,
+     "face": 0.96,
+     "lum_fond": 0.34,
+     "lum_perso": 0.37,
+     "ecart_couleur": 7
+    },
+    {
+     "nom": "Léa",
+     "visible": 1,
+     "distance": 7.34,
+     "tete_px": 85,
+     "oeil_px": 34,
+     "contour_px": 4.3,
+     "face": 0.98,
+     "lum_fond": 0.22,
+     "lum_perso": 0.55,
+     "ecart_couleur": 34
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 8309,
+  "rendu": 9194,
+  "controle": 11132,
+  "total_page": 32494
+ }
+}

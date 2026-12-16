@@ -1,0 +1,72 @@
+{
+ "id": "p1_hugo_profil",
+ "phase": 1,
+ "titre": "Hugo (Adulte mince) · Profil",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Hugo (Adulte mince) · Profil",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.109,
+    5.806
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Hugo",
+    "morpho": "mince",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 5924984,
+     "cravate": 9316906
+    },
+    "bas": 4871780,
+    "chaussures": 2761504,
+    "ry": -1.5707963267948966,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "profil",
+  "hauteur_m": 2.07,
+  "tetes": 3.7
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Hugo",
+     "visible": 1,
+     "distance": 5.81,
+     "tete_px": 134,
+     "oeil_px": 54,
+     "contour_px": 6.7,
+     "face": 0,
+     "lum_fond": 0.83,
+     "lum_perso": 0.32,
+     "ecart_couleur": 50
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 371,
+  "rendu": 6787,
+  "controle": 6219,
+  "total_page": 16510
+ }
+}

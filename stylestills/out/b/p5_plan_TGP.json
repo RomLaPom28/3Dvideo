@@ -1,0 +1,73 @@
+{
+ "id": "p5_plan_TGP",
+ "phase": 5,
+ "titre": "Très gros plan (rue, jour)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Très gros plan (rue, jour)",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.575,
+    2.459
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     0,
+     0.08,
+     0.6
+    ],
+    "ry": 0,
+    "expr": "determination",
+    "teinte": "#ffffff"
+   }
+  ],
+  "plan": "TGP"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 1.86,
+     "tete_px": 729,
+     "oeil_px": 292,
+     "contour_px": 36.5,
+     "face": 1,
+     "lum_fond": 0.12,
+     "lum_perso": 0.49,
+     "ecart_couleur": 45
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 4931,
+  "rendu": 12369,
+  "controle": 3755,
+  "total_page": 25827
+ }
+}

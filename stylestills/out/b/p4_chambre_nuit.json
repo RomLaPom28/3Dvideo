@@ -1,0 +1,73 @@
+{
+ "id": "p4_chambre_nuit",
+ "phase": 4,
+ "titre": "Décor : Chambre de nuit",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Décor : Chambre de nuit",
+  "ambiance": "nuit",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.4,
+    4
+   ],
+   "fov": 46
+  },
+  "personnages": [
+   {
+    "nom": "Inès",
+    "morpho": "adulte",
+    "peau": 11565650,
+    "coiffure": "longs",
+    "cheveux": 1775380,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850
+    },
+    "collants": 2763317,
+    "chaussures": 2761504,
+    "p": [
+     -0.55,
+     0,
+     -0.9000000000000004
+    ],
+    "ry": -0.3,
+    "expr": "sourire",
+    "teinte": "#b0a8c2"
+   }
+  ],
+  "decor": "chambre",
+  "options": {
+   "ciel": "nuit"
+  }
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Inès",
+     "visible": 1,
+     "distance": 4.86,
+     "tete_px": 140,
+     "oeil_px": 56,
+     "contour_px": 7,
+     "face": 0.92,
+     "lum_fond": 0.3,
+     "lum_perso": 0.23,
+     "ecart_couleur": 25
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 5930,
+  "rendu": 17657,
+  "controle": 2977,
+  "total_page": 28799
+ }
+}

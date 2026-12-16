@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_boucles_face",
+ "phase": 1,
+ "titre": "Coiffure « boucles » · Face",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « boucles » · Face",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "boucles",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 1775380,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": 0,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "boucles",
+  "vue": "face"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "boucles",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 1,
+     "lum_fond": 0.78,
+     "lum_perso": 0.48,
+     "ecart_couleur": 29
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 3255,
+  "rendu": 10552,
+  "controle": 1729,
+  "total_page": 16013
+ }
+}

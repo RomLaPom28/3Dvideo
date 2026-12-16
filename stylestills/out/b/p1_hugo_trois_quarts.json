@@ -1,0 +1,72 @@
+{
+ "id": "p1_hugo_trois_quarts",
+ "phase": 1,
+ "titre": "Hugo (Adulte mince) · Trois-quarts",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Hugo (Adulte mince) · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.109,
+    5.806
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Hugo",
+    "morpho": "mince",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 5924984,
+     "cravate": 9316906
+    },
+    "bas": 4871780,
+    "chaussures": 2761504,
+    "ry": -0.7853981633974483,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "trois_quarts",
+  "hauteur_m": 2.07,
+  "tetes": 3.7
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Hugo",
+     "visible": 1,
+     "distance": 5.81,
+     "tete_px": 134,
+     "oeil_px": 54,
+     "contour_px": 6.7,
+     "face": 0.7,
+     "lum_fond": 0.83,
+     "lum_perso": 0.38,
+     "ecart_couleur": 44
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 418,
+  "rendu": 9959,
+  "controle": 2785,
+  "total_page": 16128
+ }
+}

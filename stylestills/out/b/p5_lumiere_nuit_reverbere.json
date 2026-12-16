@@ -1,0 +1,93 @@
+{
+ "id": "p5_lumiere_nuit_reverbere",
+ "phase": 5,
+ "titre": "Éclairage nuit (sous un réverbère)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Éclairage nuit (sous un réverbère)",
+  "ambiance": "nuit",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    -2.616,
+    1.203,
+    2.499
+   ],
+   "fov": 36
+  },
+  "personnages": [
+   {
+    "nom": "Inès",
+    "morpho": "adulte",
+    "peau": 11565650,
+    "coiffure": "longs",
+    "cheveux": 1775380,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850
+    },
+    "collants": 2763317,
+    "chaussures": 2761504,
+    "p": [
+     -2.6,
+     0.08,
+     -0.2
+    ],
+    "ry": 0.25,
+    "expr": "peur",
+    "teinte": "#fedad0"
+   }
+  ],
+  "eclairage": "nuit_reverbere"
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Source lumineuse très grande à l’écran : vitrine (193 px de rayon)",
+    "box": [
+     -172.1704112966611,
+     885.7173655645636,
+     214.04165413493809,
+     1271.9294309961626
+    ]
+   },
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Source lumineuse très grande à l’écran : fenetre (61 px de rayon)",
+    "box": [
+     -40.148939231068645,
+     791.1348240576651,
+     82.02018206934565,
+     913.3039453580795
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Inès",
+     "visible": 1,
+     "distance": 2.7,
+     "tete_px": 328,
+     "oeil_px": 131,
+     "contour_px": 16.4,
+     "face": 0.96,
+     "lum_fond": 0.14,
+     "lum_perso": 0.33,
+     "ecart_couleur": 31
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 5524,
+  "rendu": 13364,
+  "controle": 2036,
+  "total_page": 25691
+ }
+}

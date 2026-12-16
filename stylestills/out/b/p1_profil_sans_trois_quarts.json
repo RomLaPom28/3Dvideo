@@ -1,0 +1,74 @@
+{
+ "id": "p1_profil_sans_trois_quarts",
+ "phase": 1,
+ "titre": "Malo · Trois-quarts · visage fixe",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Malo · Trois-quarts · visage fixe",
+  "ambiance": "jour",
+  "triche_visage": 0,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "ry": -0.7853981633974483,
+    "expr": "sourire",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "triche": 0,
+  "vue": "trois_quarts"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 0.71,
+     "lum_fond": 0.77,
+     "lum_perso": 0.49,
+     "ecart_couleur": 30
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 905,
+  "rendu": 6053,
+  "controle": 4217,
+  "total_page": 15056
+ }
+}

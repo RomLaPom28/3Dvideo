@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_chignon_dos",
+ "phase": 1,
+ "titre": "Coiffure « chignon » · Dos",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « chignon » · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "chignon",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "chignon",
+    "cheveux": 9067066,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": 3.141592653589793,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "chignon",
+  "vue": "dos"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "chignon",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": -1,
+     "lum_fond": 0.77,
+     "lum_perso": 0.42,
+     "ecart_couleur": 40
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 387,
+  "rendu": 6270,
+  "controle": 7143,
+  "total_page": 16538
+ }
+}

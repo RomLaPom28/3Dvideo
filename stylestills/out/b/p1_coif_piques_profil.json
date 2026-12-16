@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_piques_profil",
+ "phase": 1,
+ "titre": "Coiffure « piques » · Profil",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « piques » · Profil",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "piques",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 5913124,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": -1.5707963267948966,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "piques",
+  "vue": "profil"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "piques",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 0,
+     "lum_fond": 0.78,
+     "lum_perso": 0.42,
+     "ecart_couleur": 36
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 3170,
+  "rendu": 11071,
+  "controle": 1085,
+  "total_page": 15694
+ }
+}

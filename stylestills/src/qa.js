@@ -8,7 +8,7 @@
 // userData.actor sur un personnage, userData.head = { r, face } sur une tête.
 import * as THREE from 'three';
 
-const W = 1080, H = 1920, V = THREE.Vector3;
+let W = 1080, H = 1920; const V = THREE.Vector3; // taille modifiable par runQA({ size })
 const isOutline = (m) => m.material && m.material.isShaderMaterial;
 const anc = (o, f) => { for (let x = o; x; x = x.parent) if (f(x)) return x; return null; };
 const actorOf = (o) => anc(o, (x) => x.userData.actor);
@@ -17,7 +17,8 @@ const glowK = (m) => { const t = m.material; if (!t || !t.isMeshBasicMaterial ||
 const label = (o) => { const a = actorOf(o); if (a) return a.userData.actor; return (o.name || o.geometry.type.replace('Geometry', '').replace('RoundedBox', 'Boîte')); };
 const fmt = (v) => `(${v.x.toFixed(1)}, ${v.y.toFixed(1)}, ${v.z.toFixed(1)})`;
 
-export function runQA({ scene, camera, sub, tag, banner, canvas }) {
+export function runQA({ scene, camera, sub, tag, banner, canvas, size }) {
+  if (size) [W, H] = size;
   scene.updateMatrixWorld(true); camera.updateMatrixWorld();
   const issues = [];
   const add = (level, kind, msg, box) => issues.push({ level, kind, msg, box });

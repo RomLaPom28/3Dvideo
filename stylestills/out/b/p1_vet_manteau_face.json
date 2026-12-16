@@ -1,0 +1,65 @@
+{
+ "id": "p1_vet_manteau_face",
+ "phase": 1,
+ "titre": "Vêtement « manteau » · Face",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « manteau » · Face",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "manteau",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": 0,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "manteau",
+  "vue": "face"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "manteau",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": 1,
+     "lum_fond": 0.81,
+     "lum_perso": 0.34,
+     "ecart_couleur": 50
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 385,
+  "rendu": 8168,
+  "controle": 4196,
+  "total_page": 16717
+ }
+}

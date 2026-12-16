@@ -1,0 +1,74 @@
+{
+ "id": "p1_gaspard_profil",
+ "phase": 1,
+ "titre": "Gaspard (Colosse (morphologie originale)) · Profil",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Gaspard (Colosse (morphologie originale)) · Profil",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    0.957,
+    5.026
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Gaspard",
+    "morpho": "colosse",
+    "peau": 11565650,
+    "coiffure": "bonnet",
+    "cheveux": 1775380,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "gilet",
+     "couleur": 14711342,
+     "couleur2": 14278112
+    },
+    "bas": 3029583,
+    "chaussures": 3811874,
+    "manches": 4016732,
+    "ry": -1.5707963267948966,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "profil",
+  "hauteur_m": 1.78,
+  "tetes": 3.55
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Gaspard",
+     "visible": 1,
+     "distance": 5.03,
+     "tete_px": 138,
+     "oeil_px": 55,
+     "contour_px": 6.9,
+     "face": -0.01,
+     "lum_fond": 0.83,
+     "lum_perso": 0.42,
+     "ecart_couleur": 60
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 390,
+  "rendu": 6336,
+  "controle": 5756,
+  "total_page": 14641
+ }
+}

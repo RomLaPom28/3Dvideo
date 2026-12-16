@@ -1,0 +1,140 @@
+{
+ "id": "p3_objet",
+ "phase": 3,
+ "titre": "Tenir un objet : livre à deux mains, tasse (chambre)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Tenir un objet : livre à deux mains, tasse (chambre)",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0.318,
+    1.536,
+    6.886
+   ],
+   "fov": 38
+  },
+  "personnages": [
+   {
+    "nom": "Léa",
+    "morpho": "enfant",
+    "peau": 15981768,
+    "coiffure": "queue",
+    "cheveux": 12866858,
+    "cheveux2": 3108822,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 5205920,
+    "chaussures": 12073259,
+    "taches": true,
+    "p": [
+     -0.25,
+     0,
+     1
+    ],
+    "ry": 0.2,
+    "expr": "surprise",
+    "regard": [
+     0,
+     -0.5
+    ],
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     0.75,
+     0,
+     -0.2
+    ],
+    "ry": -0.5,
+    "expr": "sourire",
+    "objet": {
+     "main": "R",
+     "type": "tasse"
+    },
+    "pose": {
+     "shR": [
+      -0.45,
+      0,
+      0.15
+     ],
+     "elR": [
+      -1.4,
+      0,
+      0
+     ]
+    },
+    "teinte": "#fff1df"
+   }
+  ]
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Léa : se détache mal du fond (écart de couleur ΔE 12 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     154.46408425336801,
+     937.0304275838623,
+     390.15814405295237,
+     1172.7244873834468
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Léa",
+     "visible": 1,
+     "distance": 5.91,
+     "tete_px": 118,
+     "oeil_px": 47,
+     "contour_px": 5.9,
+     "face": 0.99,
+     "lum_fond": 0.4,
+     "lum_perso": 0.51,
+     "ecart_couleur": 12
+    },
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 7.07,
+     "tete_px": 118,
+     "oeil_px": 47,
+     "contour_px": 5.9,
+     "face": 0.91,
+     "lum_fond": 0.4,
+     "lum_perso": 0.41,
+     "ecart_couleur": 23
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 847,
+  "rendu": 9503,
+  "controle": 6366,
+  "total_page": 20569
+ }
+}

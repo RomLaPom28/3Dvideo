@@ -1,0 +1,71 @@
+{
+ "id": "p2_morph_gaspard_pleurs",
+ "phase": 2,
+ "titre": "Gaspard · « pleurs »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Gaspard · « pleurs »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.391,
+    1.764
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Gaspard",
+    "morpho": "colosse",
+    "peau": 11565650,
+    "coiffure": "bonnet",
+    "cheveux": 1775380,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "gilet",
+     "couleur": 14711342,
+     "couleur2": 14278112
+    },
+    "bas": 3029583,
+    "chaussures": 3811874,
+    "manches": 4016732,
+    "expr": "pleurs",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "pleurs"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Gaspard",
+     "visible": 1,
+     "distance": 1.71,
+     "tete_px": 309,
+     "oeil_px": 124,
+     "contour_px": 15.5,
+     "face": 1,
+     "lum_fond": 0.73,
+     "lum_perso": 0.39,
+     "ecart_couleur": 53
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 1807,
+  "rendu": 8276,
+  "controle": 1220,
+  "total_page": 13373
+ }
+}

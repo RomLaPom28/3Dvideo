@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_boucles_profil",
+ "phase": 1,
+ "titre": "Coiffure « boucles » · Profil",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « boucles » · Profil",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "boucles",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 1775380,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": -1.5707963267948966,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "boucles",
+  "vue": "profil"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "boucles",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 0,
+     "lum_fond": 0.78,
+     "lum_perso": 0.38,
+     "ecart_couleur": 40
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 1462,
+  "rendu": 4652,
+  "controle": 7308,
+  "total_page": 15645
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "id": "p3_table",
+ "phase": 3,
+ "titre": "Trois personnages autour d’une table (cuisine)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Trois personnages autour d’une table (cuisine)",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0.088,
+    2.589,
+    7.934
+   ],
+   "fov": 40
+  },
+  "personnages": [
+   {
+    "nom": "Odette",
+    "morpho": "age",
+    "peau": 15851471,
+    "coiffure": "chignon",
+    "cheveux": 12170928,
+    "cheveux2": 9064386,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "lunettes": true,
+    "echarpe": {
+     "couleur": 14268490
+    },
+    "p": [
+     -0.823170580303842,
+     0,
+     0.2808060461173628
+    ],
+    "ry": 1,
+    "expr": "sourire",
+    "regard": [
+     0.5599999999999999,
+     0
+    ],
+    "assis": true,
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Léa",
+    "morpho": "enfant",
+    "peau": 15981768,
+    "coiffure": "queue",
+    "cheveux": 12866858,
+    "cheveux2": 3108822,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 5205920,
+    "chaussures": 12073259,
+    "taches": true,
+    "p": [
+     0,
+     0,
+     -0.51
+    ],
+    "ry": 0,
+    "expr": "joie",
+    "regard": [
+     0,
+     0
+    ],
+    "assis": true,
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Bernard",
+    "morpho": "corpulent",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 6965810,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "moustache": true,
+    "p": [
+     0.823170580303842,
+     0,
+     0.2808060461173628
+    ],
+    "ry": -1,
+    "expr": "parle",
+    "regard": [
+     -0.5599999999999999,
+     0
+    ],
+    "assis": true,
+    "teinte": "#fff1df"
+   }
+  ]
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Odette : se détache mal du fond (écart de couleur ΔE 14 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     182.3437420110425,
+     789.0935716790248,
+     381.67642031565276,
+     988.426249983635
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Odette",
+     "visible": 0.95,
+     "distance": 7.67,
+     "tete_px": 100,
+     "oeil_px": 40,
+     "contour_px": 5,
+     "face": 0.6,
+     "lum_fond": 0.42,
+     "lum_perso": 0.5,
+     "ecart_couleur": 14
+    },
+    {
+     "nom": "Léa",
+     "visible": 0.76,
+     "distance": 8.6,
+     "tete_px": 77,
+     "oeil_px": 31,
+     "contour_px": 3.8,
+     "face": 0.98,
+     "lum_fond": 0.42,
+     "lum_perso": 0.59,
+     "ecart_couleur": 21
+    },
+    {
+     "nom": "Bernard",
+     "visible": 0.96,
+     "distance": 7.73,
+     "tete_px": 106,
+     "oeil_px": 42,
+     "contour_px": 5.3,
+     "face": 0.61,
+     "lum_fond": 0.42,
+     "lum_perso": 0.34,
+     "ecart_couleur": 18
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 2576,
+  "rendu": 14670,
+  "controle": 5378,
+  "total_page": 25295
+ }
+}

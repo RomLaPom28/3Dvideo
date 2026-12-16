@@ -1,0 +1,73 @@
+{
+ "id": "p2_gp_pleurs",
+ "phase": 2,
+ "titre": "Expression « pleurs » · gros plan",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Expression « pleurs » · gros plan",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.498,
+    2.047
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "expr": "pleurs",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "pleurs",
+  "plan": "GP"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 2.05,
+     "tete_px": 310,
+     "oeil_px": 124,
+     "contour_px": 15.5,
+     "face": 1,
+     "lum_fond": 0.7,
+     "lum_perso": 0.52,
+     "ecart_couleur": 20
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 410,
+  "rendu": 10998,
+  "controle": 2020,
+  "total_page": 16708
+ }
+}

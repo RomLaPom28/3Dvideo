@@ -1,0 +1,69 @@
+{
+ "id": "p2_morph_hugo_pleurs",
+ "phase": 2,
+ "titre": "Hugo · « pleurs »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Hugo · « pleurs »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.697,
+    1.976
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Hugo",
+    "morpho": "mince",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 5924984,
+     "cravate": 9316906
+    },
+    "bas": 4871780,
+    "chaussures": 2761504,
+    "expr": "pleurs",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "pleurs"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Hugo",
+     "visible": 1,
+     "distance": 1.98,
+     "tete_px": 300,
+     "oeil_px": 120,
+     "contour_px": 15,
+     "face": 1,
+     "lum_fond": 0.74,
+     "lum_perso": 0.46,
+     "ecart_couleur": 28
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 387,
+  "rendu": 6385,
+  "controle": 8085,
+  "total_page": 17594
+ }
+}

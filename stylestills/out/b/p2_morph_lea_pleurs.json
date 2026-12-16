@@ -1,0 +1,83 @@
+{
+ "id": "p2_morph_lea_pleurs",
+ "phase": 2,
+ "titre": "Léa · « pleurs »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Léa · « pleurs »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    0.923,
+    1.764
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Léa",
+    "morpho": "enfant",
+    "peau": 15981768,
+    "coiffure": "queue",
+    "cheveux": 12866858,
+    "cheveux2": 3108822,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 5205920,
+    "chaussures": 12073259,
+    "taches": true,
+    "expr": "pleurs",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "pleurs"
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Léa : se détache mal du fond (écart de couleur ΔE 11 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     59.99999999999994,
+     149.99999999999994,
+     660,
+     750
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Léa",
+     "visible": 1,
+     "distance": 1.76,
+     "tete_px": 300,
+     "oeil_px": 120,
+     "contour_px": 15,
+     "face": 1,
+     "lum_fond": 0.76,
+     "lum_perso": 0.67,
+     "ecart_couleur": 11
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 1679,
+  "rendu": 12140,
+  "controle": 2349,
+  "total_page": 21033
+ }
+}

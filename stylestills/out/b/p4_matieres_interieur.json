@@ -1,0 +1,34 @@
+{
+ "id": "p4_matieres_interieur",
+ "phase": 4,
+ "titre": "Matières : bois, métal, tissu, verre, béton, plastique · lumière interieur",
+ "W": 1080,
+ "H": 1350,
+ "params": {
+  "titre": "Matières : bois, métal, tissu, verre, béton, plastique · lumière interieur",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    2.3,
+    4.2
+   ],
+   "fov": 38
+  },
+  "personnages": [],
+  "ambiance_test": "interieur"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": []
+  }
+ },
+ "temps_ms": {
+  "construction": 2500,
+  "rendu": 2494,
+  "controle": 7583,
+  "total_page": 18016
+ }
+}

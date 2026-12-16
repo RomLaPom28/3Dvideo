@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_queue_dos",
+ "phase": 1,
+ "titre": "Coiffure « queue » · Dos",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « queue » · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "queue",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "queue",
+    "cheveux": 14726474,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": 3.141592653589793,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "queue",
+  "vue": "dos"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "queue",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": -1,
+     "lum_fond": 0.77,
+     "lum_perso": 0.61,
+     "ecart_couleur": 39
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 2295,
+  "rendu": 11126,
+  "controle": 3110,
+  "total_page": 19326
+ }
+}

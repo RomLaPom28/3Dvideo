@@ -1,0 +1,66 @@
+{
+ "id": "p1_vet_robe_dos",
+ "phase": 1,
+ "titre": "Vêtement « robe » · Dos",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « robe » · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "robe",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850,
+     "pois": true
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": 3.141592653589793,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "robe",
+  "vue": "dos"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "robe",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": -1,
+     "lum_fond": 0.8,
+     "lum_perso": 0.34,
+     "ecart_couleur": 49
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 5025,
+  "rendu": 8421,
+  "controle": 1693,
+  "total_page": 17549
+ }
+}

@@ -1,0 +1,74 @@
+{
+ "id": "p1_lea_dos",
+ "phase": 1,
+ "titre": "Léa (Enfant) · Dos",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Léa (Enfant) · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    0.665,
+    3.522
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Léa",
+    "morpho": "enfant",
+    "peau": 15981768,
+    "coiffure": "queue",
+    "cheveux": 12866858,
+    "cheveux2": 3108822,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 5205920,
+    "chaussures": 12073259,
+    "taches": true,
+    "ry": 3.141592653589793,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "dos",
+  "hauteur_m": 1.21,
+  "tetes": 2.42
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Léa",
+     "visible": 1,
+     "distance": 3.52,
+     "tete_px": 197,
+     "oeil_px": 79,
+     "contour_px": 9.9,
+     "face": -1,
+     "lum_fond": 0.79,
+     "lum_perso": 0.52,
+     "ecart_couleur": 29
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 362,
+  "rendu": 6165,
+  "controle": 6531,
+  "total_page": 15067
+ }
+}

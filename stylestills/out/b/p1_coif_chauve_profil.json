@@ -1,0 +1,76 @@
+{
+ "id": "p1_coif_chauve_profil",
+ "phase": 1,
+ "titre": "Coiffure « chauve » · Profil",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « chauve » · Profil",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "chauve",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "chauve",
+    "cheveux": 10132122,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": -1.5707963267948966,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "chauve",
+  "vue": "profil"
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "chauve : se détache mal du fond (écart de couleur ΔE 15 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     69.67741935483872,
+     188.70967741935482,
+     650.3225806451612,
+     769.3548387096773
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "chauve",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 0,
+     "lum_fond": 0.78,
+     "lum_perso": 0.65,
+     "ecart_couleur": 15
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 412,
+  "rendu": 6783,
+  "controle": 6485,
+  "total_page": 16972
+ }
+}

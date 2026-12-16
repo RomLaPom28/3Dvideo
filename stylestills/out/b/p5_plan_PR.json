@@ -1,0 +1,85 @@
+{
+ "id": "p5_plan_PR",
+ "phase": 5,
+ "titre": "Plan rapproché (rue, jour)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Plan rapproché (rue, jour)",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.497,
+    3.054
+   ],
+   "fov": 32
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     0,
+     0.08,
+     0.6
+    ],
+    "ry": 0,
+    "expr": "determination",
+    "teinte": "#ffffff"
+   }
+  ],
+  "plan": "PR"
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Malo : se détache mal du fond (écart de couleur ΔE 15 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     130.709042244361,
+     420.10922739181825,
+     949.290957755639,
+     1238.6911429030963
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 2.45,
+     "tete_px": 409,
+     "oeil_px": 164,
+     "contour_px": 20.5,
+     "face": 1,
+     "lum_fond": 0.51,
+     "lum_perso": 0.46,
+     "ecart_couleur": 15
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 685,
+  "rendu": 12910,
+  "controle": 4236,
+  "total_page": 22916
+ }
+}

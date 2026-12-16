@@ -1,0 +1,144 @@
+{
+ "id": "p3_discussion",
+ "phase": 3,
+ "titre": "Deux personnages qui discutent (salon)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Deux personnages qui discutent (salon)",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    2.257,
+    6.91
+   ],
+   "fov": 36
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     -0.5,
+     0,
+     0.5
+    ],
+    "ry": 0.75,
+    "expr": "parle",
+    "regard": [
+     0.7,
+     0
+    ],
+    "pose": {
+     "shR": [
+      -0.6,
+      0,
+      0.35
+     ],
+     "elR": [
+      -1.3,
+      0,
+      0
+     ]
+    },
+    "teinte": "#fff1df"
+   },
+   {
+    "nom": "Inès",
+    "morpho": "adulte",
+    "peau": 11565650,
+    "coiffure": "longs",
+    "cheveux": 1775380,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850
+    },
+    "collants": 2763317,
+    "chaussures": 2761504,
+    "p": [
+     0.5,
+     0,
+     0.45
+    ],
+    "ry": -0.75,
+    "expr": "mefiance",
+    "pose": {
+     "shL": [
+      -0.3,
+      0,
+      -0.1
+     ],
+     "elL": [
+      -1.6,
+      0,
+      0
+     ],
+     "shR": [
+      -0.3,
+      0,
+      0.1
+     ],
+     "elR": [
+      -1.6,
+      0,
+      0
+     ]
+    },
+    "teinte": "#fff1df"
+   }
+  ]
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 6.41,
+     "tete_px": 138,
+     "oeil_px": 55,
+     "contour_px": 6.9,
+     "face": 0.78,
+     "lum_fond": 0.34,
+     "lum_perso": 0.4,
+     "ecart_couleur": 19
+    },
+    {
+     "nom": "Inès",
+     "visible": 1,
+     "distance": 6.46,
+     "tete_px": 137,
+     "oeil_px": 55,
+     "contour_px": 6.9,
+     "face": 0.78,
+     "lum_fond": 0.42,
+     "lum_perso": 0.3,
+     "ecart_couleur": 23
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 1818,
+  "rendu": 8855,
+  "controle": 6236,
+  "total_page": 20448
+ }
+}

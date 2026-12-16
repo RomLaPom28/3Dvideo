@@ -1,0 +1,74 @@
+{
+ "id": "p1_bernard_dos",
+ "phase": 1,
+ "titre": "Bernard (Adulte corpulent) · Dos",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Bernard (Adulte corpulent) · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.022,
+    5.361
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Bernard",
+    "morpho": "corpulent",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 6965810,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "moustache": true,
+    "ry": 3.141592653589793,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "dos",
+  "hauteur_m": 1.9,
+  "tetes": 3.07
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Bernard",
+     "visible": 1,
+     "distance": 5.36,
+     "tete_px": 161,
+     "oeil_px": 64,
+     "contour_px": 8,
+     "face": -1,
+     "lum_fond": 0.81,
+     "lum_perso": 0.3,
+     "ecart_couleur": 55
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 374,
+  "rendu": 10225,
+  "controle": 2527,
+  "total_page": 16073
+ }
+}

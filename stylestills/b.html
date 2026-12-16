@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:700;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-700-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// Banc d'essai des images fixes « 3D simplifiée » : ?t=<id du test> (voir src/b/tests.js)
+import * as THREE from 'three';
+import { TESTS } from '/src/b/tests.js';
+import { renderDA } from '/src/da/etude.js';
+import { controle } from '/src/b/controle.js';
+try {
+  await document.fonts.load('700 40px Fraunces');
+  const q = new URLSearchParams(location.search), T = TESTS[q.get('t')];
+  const W = T.W, H = T.H;
+  document.body.style.width = W + 'px'; document.body.style.height = H + 'px';
+  const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+  const t0 = performance.now();
+  const S = T.build(r);
+  const t1 = performance.now();
+  await renderDA(r, S, W, H);
+  const t2 = performance.now();
+  const qa = q.get('qa') === '0' ? { issues: [], mesures: {} } : controle({ renderer: r, scene: S.scene, camera: S.camera, persos: S.persos, W, H, canvas: r.domElement, attendu: S.attendu });
+  const t3 = performance.now();
+  window.__result = { id: T.id, phase: T.phase, titre: S.params.titre, W, H, params: S.params, qa, temps_ms: { construction: Math.round(t1 - t0), rendu: Math.round(t2 - t1), controle: Math.round(t3 - t2) } };
+} catch (e) { window.__result = { erreur: String(e.stack || e) }; }
+window.__done = true;
+</script></body></html>

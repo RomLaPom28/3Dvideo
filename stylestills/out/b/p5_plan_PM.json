@@ -1,0 +1,73 @@
+{
+ "id": "p5_plan_PM",
+ "phase": 5,
+ "titre": "Plan moyen (rue, jour)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Plan moyen (rue, jour)",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.263,
+    3.495
+   ],
+   "fov": 36
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     0,
+     0.08,
+     0.6
+    ],
+    "ry": 0,
+    "expr": "determination",
+    "teinte": "#ffffff"
+   }
+  ],
+  "plan": "PM"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 2.9,
+     "tete_px": 306,
+     "oeil_px": 122,
+     "contour_px": 15.3,
+     "face": 0.99,
+     "lum_fond": 0.5,
+     "lum_perso": 0.45,
+     "ecart_couleur": 17
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 1606,
+  "rendu": 12189,
+  "controle": 4253,
+  "total_page": 26553
+ }
+}

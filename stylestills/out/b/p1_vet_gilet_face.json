@@ -1,0 +1,66 @@
+{
+ "id": "p1_vet_gilet_face",
+ "phase": 1,
+ "titre": "Vêtement « gilet » · Face",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « gilet » · Face",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "gilet",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "gilet",
+     "couleur": 14711342,
+     "couleur2": 14278112,
+     "manches": 4016732
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": 0,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "gilet",
+  "vue": "face"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "gilet",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": 1,
+     "lum_fond": 0.82,
+     "lum_perso": 0.44,
+     "ecart_couleur": 44
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 3044,
+  "rendu": 9618,
+  "controle": 1315,
+  "total_page": 16416
+ }
+}

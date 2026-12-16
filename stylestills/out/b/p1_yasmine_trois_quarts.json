@@ -1,0 +1,82 @@
+{
+ "id": "p1_yasmine_trois_quarts",
+ "phase": 1,
+ "titre": "Yasmine (Adulte mince) · Trois-quarts",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Yasmine (Adulte mince) · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    0.943,
+    4.954
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Yasmine",
+    "morpho": "mince",
+    "ajuste": {
+     "R": 0.27,
+     "jambe": 2.15,
+     "tronc": 2.2,
+     "taille": 0.5,
+     "poitrine": 0.52,
+     "epaule": 0.52
+    },
+    "peau": 9067068,
+    "coiffure": "boucles",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "pull",
+     "couleur": 14726474,
+     "couleur2": 3108822,
+     "rayures": true
+    },
+    "bas": 3820138,
+    "chaussures": 15328470,
+    "taches": false,
+    "ry": -0.7853981633974483,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "trois_quarts",
+  "hauteur_m": 1.75,
+  "tetes": 3.24
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Yasmine",
+     "visible": 1,
+     "distance": 4.95,
+     "tete_px": 151,
+     "oeil_px": 61,
+     "contour_px": 7.6,
+     "face": 0.7,
+     "lum_fond": 0.83,
+     "lum_perso": 0.37,
+     "ecart_couleur": 48
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 383,
+  "rendu": 6091,
+  "controle": 11159,
+  "total_page": 18266
+ }
+}

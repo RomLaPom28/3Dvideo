@@ -1,0 +1,71 @@
+{
+ "id": "p4_chambre",
+ "phase": 4,
+ "titre": "Décor : Chambre",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Décor : Chambre",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.4,
+    4
+   ],
+   "fov": 46
+  },
+  "personnages": [
+   {
+    "nom": "Inès",
+    "morpho": "adulte",
+    "peau": 11565650,
+    "coiffure": "longs",
+    "cheveux": 1775380,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850
+    },
+    "collants": 2763317,
+    "chaussures": 2761504,
+    "p": [
+     -0.55,
+     0,
+     -0.9000000000000004
+    ],
+    "ry": -0.3,
+    "expr": "sourire",
+    "teinte": "#fff1df"
+   }
+  ],
+  "decor": "chambre",
+  "options": {}
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Inès",
+     "visible": 1,
+     "distance": 4.86,
+     "tete_px": 140,
+     "oeil_px": 56,
+     "contour_px": 7,
+     "face": 0.92,
+     "lum_fond": 0.4,
+     "lum_perso": 0.32,
+     "ecart_couleur": 28
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 4377,
+  "rendu": 8902,
+  "controle": 5216,
+  "total_page": 21756
+ }
+}

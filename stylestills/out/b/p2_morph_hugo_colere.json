@@ -1,0 +1,69 @@
+{
+ "id": "p2_morph_hugo_colere",
+ "phase": 2,
+ "titre": "Hugo · « colere »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Hugo · « colere »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.697,
+    1.976
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Hugo",
+    "morpho": "mince",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 5924984,
+     "cravate": 9316906
+    },
+    "bas": 4871780,
+    "chaussures": 2761504,
+    "expr": "colere",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "colere"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Hugo",
+     "visible": 1,
+     "distance": 1.98,
+     "tete_px": 300,
+     "oeil_px": 120,
+     "contour_px": 15,
+     "face": 1,
+     "lum_fond": 0.74,
+     "lum_perso": 0.44,
+     "ecart_couleur": 29
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 365,
+  "rendu": 12178,
+  "controle": 1480,
+  "total_page": 16925
+ }
+}

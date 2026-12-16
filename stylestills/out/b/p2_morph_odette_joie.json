@@ -1,0 +1,90 @@
+{
+ "id": "p2_morph_odette_joie",
+ "phase": 2,
+ "titre": "Odette · « joie »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Odette · « joie »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.29,
+    2.047
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Odette",
+    "morpho": "age",
+    "peau": 15851471,
+    "coiffure": "chignon",
+    "cheveux": 12170928,
+    "cheveux2": 9064386,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "lunettes": true,
+    "echarpe": {
+     "couleur": 14268490
+    },
+    "objet": {
+     "main": "R",
+     "type": "canne"
+    },
+    "expr": "joie",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "joie"
+ },
+ "qa": {
+  "issues": [
+   {
+    "level": "alerte",
+    "kind": "lisibilité",
+    "msg": "Odette : se détache mal du fond (écart de couleur ΔE 8 entre le vêtement et le décor autour, seuil 15)",
+    "box": [
+     29.12982316774429,
+     119.12982316774429,
+     690.8701768322558,
+     780.8701768322558
+    ]
+   }
+  ],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Odette",
+     "visible": 1,
+     "distance": 1.86,
+     "tete_px": 331,
+     "oeil_px": 132,
+     "contour_px": 16.5,
+     "face": 1,
+     "lum_fond": 0.71,
+     "lum_perso": 0.64,
+     "ecart_couleur": 8
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 391,
+  "rendu": 6953,
+  "controle": 7440,
+  "total_page": 16556
+ }
+}

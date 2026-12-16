@@ -1,0 +1,65 @@
+{
+ "id": "p1_vet_manteau_dos",
+ "phase": 1,
+ "titre": "Vêtement « manteau » · Dos",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « manteau » · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "manteau",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": 3.141592653589793,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "manteau",
+  "vue": "dos"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "manteau",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": -1,
+     "lum_fond": 0.81,
+     "lum_perso": 0.26,
+     "ecart_couleur": 59
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 328,
+  "rendu": 6898,
+  "controle": 3618,
+  "total_page": 16081
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "p1_vet_costume_trois_quarts",
+ "phase": 1,
+ "titre": "Vêtement « costume » · Trois-quarts",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « costume » · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "costume",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 5924984
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": -0.7853981633974483,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "costume",
+  "vue": "trois_quarts"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "costume",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": 0.7,
+     "lum_fond": 0.82,
+     "lum_perso": 0.36,
+     "ecart_couleur": 44
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 387,
+  "rendu": 7488,
+  "controle": 3722,
+  "total_page": 15166
+ }
+}

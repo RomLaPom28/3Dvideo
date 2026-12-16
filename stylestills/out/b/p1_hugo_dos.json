@@ -1,0 +1,72 @@
+{
+ "id": "p1_hugo_dos",
+ "phase": 1,
+ "titre": "Hugo (Adulte mince) · Dos",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Hugo (Adulte mince) · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.109,
+    5.806
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Hugo",
+    "morpho": "mince",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 5924984,
+     "cravate": 9316906
+    },
+    "bas": 4871780,
+    "chaussures": 2761504,
+    "ry": 3.141592653589793,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "dos",
+  "hauteur_m": 2.07,
+  "tetes": 3.7
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Hugo",
+     "visible": 1,
+     "distance": 5.81,
+     "tete_px": 134,
+     "oeil_px": 54,
+     "contour_px": 6.7,
+     "face": -0.99,
+     "lum_fond": 0.83,
+     "lum_perso": 0.29,
+     "ecart_couleur": 54
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 386,
+  "rendu": 6798,
+  "controle": 6225,
+  "total_page": 16533
+ }
+}

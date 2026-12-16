@@ -1,0 +1,65 @@
+{
+ "id": "p1_vet_salopette_trois_quarts",
+ "phase": 1,
+ "titre": "Vêtement « salopette » · Trois-quarts",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « salopette » · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "salopette",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "salopette",
+     "couleur": 15920352,
+     "couleur2": 5205920
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": -0.7853981633974483,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "salopette",
+  "vue": "trois_quarts"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "salopette",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": 0.7,
+     "lum_fond": 0.81,
+     "lum_perso": 0.44,
+     "ecart_couleur": 36
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 2695,
+  "rendu": 9206,
+  "controle": 1232,
+  "total_page": 16600
+ }
+}

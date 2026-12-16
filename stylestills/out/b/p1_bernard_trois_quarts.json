@@ -1,0 +1,74 @@
+{
+ "id": "p1_bernard_trois_quarts",
+ "phase": 1,
+ "titre": "Bernard (Adulte corpulent) · Trois-quarts",
+ "W": 810,
+ "H": 1080,
+ "params": {
+  "titre": "Bernard (Adulte corpulent) · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.022,
+    5.361
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "Bernard",
+    "morpho": "corpulent",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 6965810,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "moustache": true,
+    "ry": -0.7853981633974483,
+    "expr": "neutre",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "vue": "trois_quarts",
+  "hauteur_m": 1.9,
+  "tetes": 3.07
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Bernard",
+     "visible": 1,
+     "distance": 5.36,
+     "tete_px": 161,
+     "oeil_px": 64,
+     "contour_px": 8,
+     "face": 0.7,
+     "lum_fond": 0.81,
+     "lum_perso": 0.35,
+     "ecart_couleur": 50
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 339,
+  "rendu": 6197,
+  "controle": 6760,
+  "total_page": 16046
+ }
+}

@@ -1,0 +1,71 @@
+{
+ "id": "p2_morph_bernard_joie",
+ "phase": 2,
+ "titre": "Bernard · « joie »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Bernard · « joie »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.51,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Bernard",
+    "morpho": "corpulent",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 6965810,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "moustache": true,
+    "expr": "joie",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "joie"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Bernard",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 300,
+     "oeil_px": 120,
+     "contour_px": 15,
+     "face": 1,
+     "lum_fond": 0.73,
+     "lum_perso": 0.42,
+     "ecart_couleur": 34
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 397,
+  "rendu": 6332,
+  "controle": 8065,
+  "total_page": 16931
+ }
+}

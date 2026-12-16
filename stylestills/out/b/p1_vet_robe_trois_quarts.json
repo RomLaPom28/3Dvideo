@@ -1,0 +1,66 @@
+{
+ "id": "p1_vet_robe_trois_quarts",
+ "phase": 1,
+ "titre": "Vêtement « robe » · Trois-quarts",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « robe » · Trois-quarts",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "robe",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850,
+     "pois": true
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": -0.7853981633974483,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "robe",
+  "vue": "trois_quarts"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "robe",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": 0.7,
+     "lum_fond": 0.81,
+     "lum_perso": 0.4,
+     "ecart_couleur": 43
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 2503,
+  "rendu": 8563,
+  "controle": 2741,
+  "total_page": 17022
+ }
+}

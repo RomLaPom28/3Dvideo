@@ -1,0 +1,70 @@
+{
+ "id": "p5_lumiere_interieur",
+ "phase": 5,
+ "titre": "Éclairage intérieur (salon)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Éclairage intérieur (salon)",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0.413,
+    1.123,
+    3.399
+   ],
+   "fov": 36
+  },
+  "personnages": [
+   {
+    "nom": "Inès",
+    "morpho": "adulte",
+    "peau": 11565650,
+    "coiffure": "longs",
+    "cheveux": 1775380,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850
+    },
+    "collants": 2763317,
+    "chaussures": 2761504,
+    "p": [
+     0.4,
+     0,
+     0.7
+    ],
+    "ry": -0.2,
+    "expr": "peur",
+    "teinte": "#fff1df"
+   }
+  ],
+  "eclairage": "interieur"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Inès",
+     "visible": 1,
+     "distance": 2.7,
+     "tete_px": 328,
+     "oeil_px": 131,
+     "contour_px": 16.4,
+     "face": 0.97,
+     "lum_fond": 0.41,
+     "lum_perso": 0.34,
+     "ecart_couleur": 21
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 4564,
+  "rendu": 12619,
+  "controle": 4552,
+  "total_page": 25873
+ }
+}

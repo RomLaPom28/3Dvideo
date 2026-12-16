@@ -1,0 +1,74 @@
+{
+ "id": "p4_rue",
+ "phase": 4,
+ "titre": "Décor : Rue (jour)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Décor : Rue (jour)",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.5,
+    5.2
+   ],
+   "fov": 46
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     0.35,
+     0.08,
+     0.2999999999999998
+    ],
+    "ry": -0.3,
+    "expr": "sourire",
+    "teinte": "#ffffff"
+   }
+  ],
+  "decor": "rue",
+  "options": {}
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 4.89,
+     "tete_px": 139,
+     "oeil_px": 55,
+     "contour_px": 6.9,
+     "face": 0.97,
+     "lum_fond": 0.53,
+     "lum_perso": 0.43,
+     "ecart_couleur": 17
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 9931,
+  "rendu": 8970,
+  "controle": 4382,
+  "total_page": 24566
+ }
+}

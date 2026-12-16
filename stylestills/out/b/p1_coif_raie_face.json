@@ -1,0 +1,64 @@
+{
+ "id": "p1_coif_raie_face",
+ "phase": 1,
+ "titre": "Coiffure « raie » · Face",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Coiffure « raie » · Face",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.543,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "raie",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "raie",
+    "cheveux": 6965810,
+    "cheveux2": 12601146,
+    "haut": {
+     "type": "pull",
+     "couleur": 9407104
+    },
+    "bas": 3816000,
+    "ry": 0,
+    "teinte": "#ffffff"
+   }
+  ],
+  "coiffure": "raie",
+  "vue": "face"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "raie",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 290,
+     "oeil_px": 116,
+     "contour_px": 14.5,
+     "face": 1,
+     "lum_fond": 0.78,
+     "lum_perso": 0.54,
+     "ecart_couleur": 25
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 1663,
+  "rendu": 9170,
+  "controle": 2493,
+  "total_page": 15211
+ }
+}

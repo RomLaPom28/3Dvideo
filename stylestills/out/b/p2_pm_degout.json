@@ -1,0 +1,74 @@
+{
+ "id": "p2_pm_degout",
+ "phase": 2,
+ "titre": "Expression « degout » · plan moyen (salon)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Expression « degout » · plan moyen (salon)",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0.305,
+    1.183,
+    3.496
+   ],
+   "fov": 36
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "expr": "degout",
+    "p": [
+     0.3,
+     0,
+     0.6
+    ],
+    "ry": -0.15,
+    "teinte": "#fff1df"
+   }
+  ],
+  "expression": "degout",
+  "plan": "PM"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 2.9,
+     "tete_px": 306,
+     "oeil_px": 122,
+     "contour_px": 15.3,
+     "face": 0.98,
+     "lum_fond": 0.4,
+     "lum_perso": 0.43,
+     "ecart_couleur": 16
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 7251,
+  "rendu": 8185,
+  "controle": 6678,
+  "total_page": 23332
+ }
+}

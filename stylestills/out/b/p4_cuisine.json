@@ -1,0 +1,71 @@
+{
+ "id": "p4_cuisine",
+ "phase": 4,
+ "titre": "Décor : Cuisine",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Décor : Cuisine",
+  "ambiance": "interieur",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.55,
+    4.6
+   ],
+   "fov": 44
+  },
+  "personnages": [
+   {
+    "nom": "Inès",
+    "morpho": "adulte",
+    "peau": 11565650,
+    "coiffure": "longs",
+    "cheveux": 1775380,
+    "haut": {
+     "type": "robe",
+     "couleur": 2787968,
+     "couleur2": 2058850
+    },
+    "collants": 2763317,
+    "chaussures": 2761504,
+    "p": [
+     0.35,
+     0,
+     -0.3000000000000007
+    ],
+    "ry": -0.3,
+    "expr": "sourire",
+    "teinte": "#fff1df"
+   }
+  ],
+  "decor": "cuisine",
+  "options": {}
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Inès",
+     "visible": 0.84,
+     "distance": 4.87,
+     "tete_px": 146,
+     "oeil_px": 59,
+     "contour_px": 7.3,
+     "face": 0.97,
+     "lum_fond": 0.4,
+     "lum_perso": 0.31,
+     "ecart_couleur": 21
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 6538,
+  "rendu": 9089,
+  "controle": 4352,
+  "total_page": 23390
+ }
+}

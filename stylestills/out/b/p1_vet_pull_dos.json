@@ -1,0 +1,66 @@
+{
+ "id": "p1_vet_pull_dos",
+ "phase": 1,
+ "titre": "Vêtement « pull » · Dos",
+ "W": 720,
+ "H": 1080,
+ "params": {
+  "titre": "Vêtement « pull » · Dos",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.028,
+    5.389
+   ],
+   "fov": 22
+  },
+  "personnages": [
+   {
+    "nom": "pull",
+    "morpho": "adulte",
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 3816000,
+    "collants": 2763317,
+    "ry": 3.141592653589793,
+    "teinte": "#ffffff"
+   }
+  ],
+  "vetement": "pull",
+  "vue": "dos"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "pull",
+     "visible": 1,
+     "distance": 5.39,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": -1,
+     "lum_fond": 0.81,
+     "lum_perso": 0.26,
+     "ecart_couleur": 58
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 890,
+  "rendu": 8019,
+  "controle": 2255,
+  "total_page": 15527
+ }
+}

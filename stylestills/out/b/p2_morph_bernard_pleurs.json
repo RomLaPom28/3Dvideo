@@ -1,0 +1,71 @@
+{
+ "id": "p2_morph_bernard_pleurs",
+ "phase": 2,
+ "titre": "Bernard · « pleurs »",
+ "W": 720,
+ "H": 900,
+ "params": {
+  "titre": "Bernard · « pleurs »",
+  "ambiance": "jour",
+  "triche_visage": 0.35,
+  "camera": {
+   "position": [
+    0,
+    1.51,
+    2.188
+   ],
+   "fov": 24
+  },
+  "personnages": [
+   {
+    "nom": "Bernard",
+    "morpho": "corpulent",
+    "peau": 15321510,
+    "coiffure": "boucles",
+    "cheveux": 6965810,
+    "haut": {
+     "type": "pull",
+     "couleur": 9321275,
+     "couleur2": 15129798,
+     "rayures": true
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "moustache": true,
+    "expr": "pleurs",
+    "p": [
+     0,
+     0,
+     0
+    ],
+    "teinte": "#ffffff"
+   }
+  ],
+  "expression": "pleurs"
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Bernard",
+     "visible": 1,
+     "distance": 2.19,
+     "tete_px": 300,
+     "oeil_px": 120,
+     "contour_px": 15,
+     "face": 1,
+     "lum_fond": 0.73,
+     "lum_perso": 0.44,
+     "ecart_couleur": 32
+    }
+   ]
+  }
+ },
+ "temps_ms": {
+  "construction": 382,
+  "rendu": 6989,
+  "controle": 6283,
+  "total_page": 16012
+ }
+}
