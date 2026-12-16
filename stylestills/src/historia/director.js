@@ -4,12 +4,14 @@ import * as THREE from 'three';
 import { SETS } from './sets.js';
 import { heroActor, zombieActor, civilActor, babyBasket } from './actors.js';
 import { scatter } from '../scenes5.js';
-import { rng } from '../lib.js';
+import { rng, STYLE } from '../lib.js';
+STYLE.litFace = true;  // vidéo HISTORIA : visages éclairés par la scène (+ légère émission)
 
 const V = (a) => new THREE.Vector3(...a);
 const ease = (u) => { const s = u * u * (3 - 2 * u); return 0.55 * u + 0.45 * s; };
 const XZ = (p) => (p.length === 2 ? [p[0], 0, p[1]] : p);
 const faceTo = (from, to) => Math.atan2(to[0] - from[0], to[1] - from[1]);
+const angDiff = (a, b) => { let d = (b - a) % (2 * Math.PI); if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; return d; };
 
 function makeActor(scene, a, i) {
   const p = XZ(a.p || [0, 0]);
@@ -19,15 +21,31 @@ function makeActor(scene, a, i) {
   if (a.lie) r.root.rotation.x = -Math.PI / 2;  // allongé sur le dos, tête vers -z
   return { rig: r, spec: a, p0: p, ry0: ry };
 }
-function stateAt(spec, u) {
-  let st = { ...spec };
-  for (const [k, ov] of spec.keys || []) if (u >= k) st = { ...st, ...ov };
+// État d'un acteur à l'instant u. Les clés pose / mood / gaze ne basculent plus d'un coup : on garde la valeur précédente
+// et le temps écoulé depuis le changement (since, en secondes) pour que l'acteur fonde la transition.
+const TRANS = ['pose', 'mood', 'gaze'];
+const MOOD = { rue: 'nuit', rueZombie: 'nuit', villeCiel: 'nuit', coupe: 'nuit', bus: 'nuit', busInterieur: 'nuit', hopital: 'nuit', couloir: 'nuit', porte100: 'nuit', salle: 'nuit', studio: 'int' };
+function stateAt(spec, u, dur = 1) {
+  let st = { ...spec, since: {} };
+  for (const [k, ov] of spec.keys || []) if (u >= k) {
+    for (const n of TRANS) if (n in ov && JSON.stringify(ov[n]) !== JSON.stringify(st[n])) { st[n + 'Prev'] = st[n] ?? null; st.since[n] = (u - k) * dur; }
+    st = { ...st, ...ov, since: st.since };
+  }
   for (const [k, [a, b, u0 = 0, u1 = 1]] of Object.entries(spec.anim || {})) {  // interpolation douce d'une valeur
     const w = Math.min(1, Math.max(0, (u - u0) / (u1 - u0))), sm = w * w * (3 - 2 * w);
     st[k] = Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * sm) : a + (b - a) * sm;
   }
   return st;
 }
+// Profil de vitesse trapézoïdal : accélère puis ralentit (rampe r), au lieu d'un glissement à vitesse constante.
+function travel(x, r) {
+  x = Math.min(1, Math.max(0, x)); if (!r) return [x, 1];
+  const v = 1 / (1 - r);
+  if (x < r) return [v * x * x / (2 * r), v * x / r];
+  if (x > 1 - r) return [1 - v * (1 - x) * (1 - x) / (2 * r), v * (1 - x) / r];
+  return [v * (x - r / 2), v];
+}
+const sm01 = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
 
 // Allège la géométrie (logiciel sans GPU : le coût suit le nombre de triangles). k = 1 : intacte ; 0,5 : moitié des segments.
 const GEO_CACHE = new Map();
@@ -59,7 +77,8 @@ export function buildShot(shot, { detail = 1 } = {}) {
     const R = rng((c.seed || 1) * 7);
     pts.forEach(([x, z], k) => actors.push(makeActor(scene, { who: c.who || 'zombie', p: [x, z], face: c.face, ry: c.face ? undefined : (c.ry || 0) + (R() - 0.5) * (c.jitter ?? 0.5),
       seed: (c.seed || 1) * 100 + k, eyes: c.eyes ?? 1.6, pose: c.pose, walk: c.walk && { ...c.walk, cadence: c.walk.cadence * (0.85 + R() * 0.3) }, to: c.move && [x + c.move[0], z + c.move[1]],
-      keys: c.keys, headTurn: c.headTurn, scale: 0.94 + R() * 0.12 }, k)));
+      keys: c.keys, headTurn: c.headTurn, go: c.go && [c.go[0] + (R() - 0.5) * (c.goJitter ?? 0.1), c.go[1]], gaze: c.gaze, mood: c.mood, still: c.still,
+      scale: 0.94 + R() * 0.12 }, k)));
   }
   // caméra
   const cs = typeof shot.cam === 'string' ? set.cams[shot.cam] : shot.cam;
@@ -70,6 +89,32 @@ export function buildShot(shot, { detail = 1 } = {}) {
   else { P0 = V(cs[0]); T0 = V(cs[1]); if (cs[3]) camera.up.set(...cs[3]); }
   const mv = shot.move || { type: 'push', k: 0.08 };
   const dur = shot.dur;
+
+  // Position d'un acteur à u (pure) : trajet to (avec rampes), ou accroché à un autre acteur (follow : saisie, traîné).
+  const L = (a, b, w) => a.map((v, i) => v + (b[i] - v) * w);
+  for (const A of actors) if (A.spec.to) { A.to = XZ(A.spec.to); A.win = A.spec.go || [0, 1]; A.stride = 1.74 * A.rig.body?.legLen * (A.spec.walk?.amp ?? 1) * (A.spec.scale || 1) || 0.6; }
+  function posAt(A, u) {
+    u = Math.min(1, Math.max(0, u));
+    let p = A.p0;
+    if (A.to) { const [w0, w1] = A.win, [d] = travel((u - w0) / (w1 - w0), A.spec.ramp ?? 0.18); p = L(A.p0, A.to, d); }
+    const f = A.spec.follow;
+    if (f && u >= f.at - 0.0001) {
+      const lead = posAt(actors[f.actor], u), off = XZ(f.off || [0, 0]), tgt = [lead[0] + off[0], lead[1] + off[1], lead[2] + off[2]];
+      const pAt = A.to ? L(A.p0, A.to, travel((f.at - A.win[0]) / (A.win[1] - A.win[0]), A.spec.ramp ?? 0.18)[0]) : A.p0;
+      p = L(pAt, tgt, sm01((u - f.at) * dur / (f.blend || 0.25)));
+    }
+    return p;
+  }
+  function distAt(A, u) {
+    const [w0, w1] = A.win, [d] = travel((u - w0) / (w1 - w0), A.spec.ramp ?? 0.18);
+    return d * Math.hypot(A.to[0] - A.p0[0], A.to[2] - A.p0[2]);
+  }
+  // Cible du regard : 'cam' (la caméra), un indice d'acteur (sa tête), ou un point [x, z] / [x, y, z].
+  function gazePoint(g, tt) {
+    if (g === 'cam') return camera.position.clone();
+    if (typeof g === 'number') { const B = actors[g], p = posAt(B, tt / dur); return new THREE.Vector3(p[0], p[1] + 1.5 * (B.spec.scale || 1), p[2]); }
+    const q = g.length === 2 ? [g[0], 1.5, g[1]] : g; return new THREE.Vector3(...q);
+  }
 
   function update(t) {
     const u = Math.min(1, Math.max(0, t / dur)), e = ease(u);
@@ -85,6 +130,9 @@ export function buildShot(shot, { detail = 1 } = {}) {
       case 'orbit': { const a = k * (e - 0.5), o = P.clone().sub(T); o.applyAxisAngle(camera.up, a); P.copy(T).add(o); break; }
       case 'tilt': T.y += k * (e - 0.5) * d.length(); break;
       case 'roll': break;
+      case 'follow': { const A = actors[mv.actor ?? 0], a = posAt(A, 0), b = posAt(A, Math.max(0, u - (mv.lag ?? 0.03))), w = mv.k ?? 1;
+        const dlt = new THREE.Vector3(b[0] - a[0], (b[1] - a[1]) * 0.3, b[2] - a[2]).multiplyScalar(w); P.add(dlt); T.add(dlt);
+        if (mv.push) P.addScaledVector(d, mv.push * e); break; }
       default: break;
     }
     if (shot.shake) { const a = shot.shake; P.x += a * Math.sin(t * 13.1) * 0.6; P.y += a * Math.sin(t * 17.3 + 1); T.x += a * Math.sin(t * 11.7 + 2) * 0.5; }
@@ -92,21 +140,89 @@ export function buildShot(shot, { detail = 1 } = {}) {
     if (mv.type === 'roll') camera.rotateZ(k * (e - 0.5));
     if (shot.fov) camera.fov = shot.fov; camera.updateProjectionMatrix();
     for (const A of actors) {
-      const st = stateAt(A.spec, u);
-      if (A.spec.to) { const to = XZ(A.spec.to); const w = A.spec.toEase ? e : u; A.rig.root.position.set(A.p0[0] + (to[0] - A.p0[0]) * w, A.p0[1] + (to[1] - A.p0[1]) * w, A.p0[2] + (to[2] - A.p0[2]) * w); }
-      if (st.turnTo) { const target = st.turnTo, cur = [A.rig.root.position.x, A.rig.root.position.z]; const goal = faceTo(cur, target);
-        const kk = Math.min(1, Math.max(0, (u - (st.turnAt ?? 0)) / 0.25)); A.rig.root.rotation.y = A.ry0 + (goal - A.ry0) * kk * kk * (3 - 2 * kk); }
-      else if (st.ry !== undefined) A.rig.root.rotation.y = st.ry;
+      const st = stateAt(A.spec, u, dur);
+      const p = posAt(A, u), pp = posAt(A, Math.max(0, u - 0.02)), pn = posAt(A, Math.min(1, u + 0.02));
+      A.rig.root.position.set(...p);
+      const vx = pn[0] - pp[0], vz = pn[2] - pp[2], vel = Math.hypot(vx, vz) / (0.04 * dur);
+      if (A.spec.to || A.spec.follow) {  // marche : vitesse et phase tirées du déplacement réel (les pieds ne glissent plus)
+        const vmax = A.vmax || (A.vmax = Math.max(...Array.from({ length: 21 }, (_, i) => { const a = posAt(A, i / 20 - 0.01), b = posAt(A, i / 20 + 0.01); return Math.hypot(b[0] - a[0], b[2] - a[2]) / (0.02 * dur); })) || 1);
+        st.speedK = vel / vmax;
+        if (st.walk && A.spec.to) st.walkPhase = distAt(A, u) / (A.stride || 1) + (A.spec.seed || 0) * 0.37;
+      }
+      if (st.turnTo) { const target = st.turnTo, cur = [p[0], p[2]]; const goal = faceTo(cur, target);
+        const kk = Math.min(1, Math.max(0, (u - (st.turnAt ?? 0)) / 0.25)); A.rig.root.rotation.y = A.ry0 + angDiff(A.ry0, goal) * kk * kk * (3 - 2 * kk); }
+      else if (st.ry !== undefined && !A.spec.to) A.rig.root.rotation.y = st.ry;
+      else if (A.spec.to && A.spec.faceMove !== false) {  // le corps s'oriente dans le sens de la marche, en tournant (pas de pivot instantané)
+        const dir = Math.atan2(A.to[0] - A.p0[0], A.to[2] - A.p0[2]);
+        A.rig.root.rotation.y = A.ry0 + angDiff(A.ry0, dir) * sm01((u - A.win[0]) * dur / 0.45 + 0.15);
+      }
+      if (st.gaze !== undefined && st.gaze !== null) st.gazeAt = (dt) => gazePoint(st.gaze, t + dt);
+      if (st.gazePrev !== undefined && st.gazePrev !== null) st.gazePrevAt = (dt) => gazePoint(st.gazePrev, t + dt);
       A.rig.update(t, st);
     }
     set.update && set.update(t, u, shot);
   }
   simplify(scene, detail);
   update(0);
-  return { scene, camera, post: { ...set.post, ...(shot.post || {}) }, update };
+  // ambiance par décor : cible d'exposition (nuit : sujets lisibles, fond sombre) et liseré de contre-jour
+  const mood = shot.mood || MOOD[shot.set] || 'int';
+  const post = { key: { nuit: 0.2, int: 0.4, jour: 0.45 }[mood], rim: { nuit: 0.28, int: 0.12, jour: 0.08 }[mood], ...set.post, ...(shot.post || {}) };
+  applyRim(actors.map((A) => A.rig.root), post);
+  return { scene, camera, post, update };
 }
 
 // Post-traitement de la charte (repris d'index.html) : AO, bloom, étalonnage, grain, vignette ; « souvenir » = sépia doux.
+// Liseré de contre-jour (rim) sur les personnages : détache les silhouettes du fond, surtout la nuit.
+// Bande nette (style toon) sur les bords tournés à l'opposé de la caméra ; matériaux clonés pour ne pas toucher le décor.
+const RIM = { rimC: { value: new THREE.Color(0xbfd8ff) }, rimK: { value: 0 } };
+const RIM_CACHE = new Map();
+function rimMat(m) {
+  if (!(m.isMeshToonMaterial || m.isMeshStandardMaterial)) return m;
+  if (RIM_CACHE.has(m)) return RIM_CACHE.get(m);
+  const c = m.clone();
+  c.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, RIM);
+    sh.fragmentShader = 'uniform vec3 rimC; uniform float rimK;\n' + sh.fragmentShader.replace('#include <opaque_fragment>',
+      'float fr = 1.0 - clamp(dot(normalize(normal), normalize(vViewPosition)), 0.0, 1.0);\n outgoingLight += rimC * rimK * smoothstep(0.66, 0.8, fr) * (0.35 + 0.65 * diffuseColor.rgb);\n#include <opaque_fragment>');
+  };
+  c.customProgramCacheKey = () => 'rim';
+  RIM_CACHE.set(m, c); return c;
+}
+export function applyRim(roots, post) {
+  RIM.rimK.value = post.rim ?? 0.12; if (post.rimColor) RIM.rimC.value.set(post.rimColor);
+  if (!RIM.rimK.value) return;
+  for (const r of roots) r.traverse((o) => { if (o.isMesh && o.material && !o.userData.noRim && o.material.side !== THREE.BackSide) o.material = rimMat(o.material); });
+}
+
+// Exposition mesurée, fixée une fois par plan (pas de pompage). On rend une image test et on lit l'histogramme :
+// - jour / intérieur (post.key ≥ 0,3) : la médiane vise post.key ;
+// - nuit (post.key < 0,3) : on règle sur les sujets (90e centile ≈ 0,62), le fond reste sombre ;
+// - partout : moins de 1,5 % de pixels brûlés. Bornée à [0,6 ; 1,45] × l'exposition du décor : la mesure corrige, elle ne réinvente pas l'ambiance.
+export function meterExposure(renderer, comp, gl, post, render) {
+  if (post.meter === false) return { exposure: renderer.toneMappingExposure };
+  const key = post.key ?? 0.4, night = key < 0.3, W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(W * H * 4);
+  const measure = () => {
+    render(); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    const h = new Uint32Array(256); let n = 0;
+    for (let i = 0; i < px.length; i += 4 * 7) { h[Math.round(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2])]++; n++; }
+    const pc = (q) => { let acc = 0; for (let v = 0; v < 256; v++) { acc += h[v]; if (acc >= q * n) return v / 255; } return 1; };
+    let clip = 0; for (let v = 247; v < 256; v++) clip += h[v];
+    return { med: pc(0.5), p90: pc(0.9), clip: clip / n };
+  };
+  const base = renderer.toneMappingExposure, lo = base * (post.meterMin ?? 0.6), hi = base * (post.meterMax ?? 1.45);
+  let e = base, M; const log = [];
+  for (let it = 0; it < 5; it++) {
+    M = measure(); log.push([+e.toFixed(3), +M.med.toFixed(3), +M.p90.toFixed(3), +M.clip.toFixed(4)]);
+    const [cur, tgt] = night ? [M.p90, 0.62] : [M.med, key];
+    let f = Math.abs(Math.log(cur / tgt)) > 0.1 ? Math.pow(tgt / Math.max(cur, 0.01), 0.85) : 1;
+    if (M.clip > 0.015) f = Math.min(f, 0.88);
+    const e2 = Math.min(hi, Math.max(lo, e * Math.min(1.8, Math.max(0.55, f))));
+    if (Math.abs(e2 - e) < 0.01) break;
+    e = e2; renderer.toneMappingExposure = e;
+  }
+  return { exposure: e, ...M, log };
+}
+
 export async function makePost(renderer, scene, camera, post, W, H) {
   const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
   const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
@@ -118,7 +234,8 @@ export async function makePost(renderer, scene, camera, post, W, H) {
   const c = new EffectComposer(renderer, rt);
   c.addPass(new RenderPass(scene, camera));
   if (post.ao) { const ao = new GTAOPass(scene, camera, W, H); ao.updateGtaoMaterial({ radius: 0.6, distanceExponent: 1.5, thickness: 1.5, scale: 1, samples: 12 }); ao.blendIntensity = post.ao; c.addPass(ao); }
-  if (post.bloom) c.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), post.bloom, 0.5, 1.2));
+  // seuil haut : seules les vraies sources (yeux, lampes, écrans) diffusent ; les murs très éclairés ne « bavent » plus
+  if (post.bloom) c.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), post.bloom * 0.8, 0.35, post.bloomT ?? 1.6));
   c.addPass(new OutputPass());
   c.addPass(new ShaderPass({
     uniforms: { tDiffuse: { value: null }, grain: { value: post.grain || 0 }, sepia: { value: post.grade === 'souvenir' ? 1 : 0 }, res: { value: new THREE.Vector2(W, H) } },

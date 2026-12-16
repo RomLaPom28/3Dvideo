@@ -63,6 +63,22 @@ function screenTexture() {
   return t;
 }
 
+// ---------- Studio de contrôle (planches personnages : neutre / nuit / rouge) ----------
+export function studio({ light = 'neutre' } = {}) {
+  setShading('flat');
+  const s = new THREE.Scene();
+  const bg = { neutre: 0x9aa3ad, nuit: 0x0c1220, rouge: 0x2a0a0c }[light];
+  s.background = new THREE.Color(bg);
+  const fl = new THREE.Mesh(PLANE(40, 40), soft(new THREE.Color(bg).multiplyScalar(light === 'neutre' ? 1.1 : 1.6).getHex())); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; s.add(fl);
+  if (light === 'neutre') lights(s, { key: 0xfff2e0, ki: 2.2, kp: [5, 9, 8], kt: [0, 1, 0], hemi: [0xdfe8ff, 0x6a5a4a, 1.2] });
+  if (light === 'nuit') { lights(s, { key: 0x8fa6ff, ki: 0.9, kp: [-6, 10, -6], kt: [0, 1, 0], hemi: [0x2a3a6a, 0x0a0a10, 0.6] });
+    const L = new THREE.PointLight(0xffc27a, 6, 9, 1.6); L.position.set(2.5, 3.2, 3); s.add(L); }
+  if (light === 'rouge') { lights(s, { key: 0xff4a3a, ki: 1.6, kp: [4, 6, 6], kt: [0, 1, 0], hemi: [0x5a1010, 0x100404, 0.7] }); }
+  const night = light !== 'neutre';
+  return { scene: s, post: { ...POST(0.5), key: night ? 0.2 : 0.42, rim: night ? 0.3 : 0.1, rimColor: light === 'rouge' ? 0xffb0a0 : 0xbfd8ff }, cams: {
+    rang: [[0, 1.35, 7.2], [0, 1.05, 0], 40], face: [[0, 1.62, 1.9], [0, 1.55, 0], 32], buste: [[0.3, 1.5, 2.8], [0, 1.35, 0], 38] } };
+}
+
 // ---------- Rue (nuit) ----------
 function noticeBoard(s, p) {
   const g = new THREE.Group(); g.position.set(...p); s.add(g);
@@ -274,11 +290,29 @@ export function hopital({ flashback = false } = {}) {
   const s = new THREE.Scene(); s.background = skyTex('#05070f', '#1c2340', '#0b1024'); s.fog = new THREE.FogExp2(0x121830, 0.03);
   const ground = new THREE.Mesh(PLANE(80, 80), soft(0x2a2c32)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
   const F = new THREE.Group(); F.position.set(0, 0, -5); s.add(F);
-  part(F, rbox(12, 8, 3, 0.05), soft(0xd8d6cc), { p: [0, 4, -1.5], o: 0 });
+  // façade : panneaux, bandeaux d'étage, coulures sous les fenêtres (texture), aile latérale en retrait et toit équipé
+  const fac = canvasTex(1024, 683, (g, W, Hh) => {
+    const Rf = rng(77); g.fillStyle = flashback ? '#e2ddd0' : '#cfcbbf'; g.fillRect(0, 0, W, Hh);
+    for (let i = 0; i < 500; i++) { g.fillStyle = Rf() < 0.6 ? `rgba(0,0,0,${0.02 + Rf() * 0.04})` : `rgba(255,255,255,${0.03 + Rf() * 0.04})`; g.beginPath(); g.arc(Rf() * W, Rf() * Hh, 3 + Rf() * 30, 0, 7); g.fill(); }
+    for (let fl = 0; fl < 4; fl++) { const y = Hh * (1 - (0.75 + fl * 1.85) / 8); g.fillStyle = 'rgba(0,0,0,0.16)'; g.fillRect(0, y, W, 10); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(0, y - 4, W, 4);
+      for (let i = 0; i < 8; i++) { const x = W * (0.5 + (-4.9 + i * 1.4) / 12); const gr = g.createLinearGradient(0, y + 10, 0, y + 10 + 60 + Rf() * 60);
+        gr.addColorStop(0, 'rgba(40,30,20,0.28)'); gr.addColorStop(1, 'rgba(40,30,20,0)'); g.fillStyle = gr; g.fillRect(x - 30 + Rf() * 40, y + 10, 6 + Rf() * 10, 120); } }
+    for (let x = 0; x < W; x += W / 12) { g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(x, 0, 2, Hh); }
+    const gb = g.createLinearGradient(0, Hh * 0.8, 0, Hh); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(1, 'rgba(0,0,0,0.35)'); g.fillStyle = gb; g.fillRect(0, Hh * 0.8, W, Hh * 0.2);
+  });
+  part(F, rbox(12, 8, 3, 0.05), new THREE.MeshStandardMaterial({ map: fac, roughness: 0.95 }), { p: [0, 4, -1.5], o: 0.03 });
+  part(F, rbox(5, 5.5, 3, 0.05), soft(flashback ? 0xd2cdbf : 0xb9b5aa), { p: [8.4, 2.75, -2.2], o: 0.03 });
+  part(F, rbox(12.4, 0.35, 3.3, 0.03), soft(0x8a877e), { p: [0, 8.1, -1.5], o: 0.02 });
+  for (const [x, z] of [[-3.5, -2], [2.6, -1.4], [4.4, -2.3]]) part(F, rbox(1.0, 0.6, 0.8, 0.04), soft(0x9a9a94), { p: [x, 8.55, z], o: 0.015 });
+  limb(F, [-4.6, 8.2, -1.2], [-4.6, 10.2, -1.2], 0.03, soft(0x5a5a5a), 0.01);
+  // auvent d'entrée sur poteaux
+  part(F, rbox(4.2, 0.22, 2.2, 0.03), soft(0xe8e4d8), { p: [0, 2.55, 1.1], o: 0.025 });
+  for (const sx of [-1, 1]) part(F, new THREE.CylinderGeometry(0.08, 0.08, 2.5, 14), soft(0x8a8a86), { p: [sx * 1.9, 1.27, 2.0], o: 0.015 });
+  const glass = canvasTex(64, 128, (g, W, Hh) => { const gr = g.createLinearGradient(0, 0, W, Hh); gr.addColorStop(0, flashback ? '#4a5a6e' : '#1a2230'); gr.addColorStop(0.45, flashback ? '#6a7a8e' : '#2a3648'); gr.addColorStop(0.5, flashback ? '#3b4656' : '#141a24'); gr.addColorStop(1, flashback ? '#2e3846' : '#0c1016'); g.fillStyle = gr; g.fillRect(0, 0, W, Hh); });
   const R = rng(flashback ? 2 : 7);
   for (let fl = 0; fl < 4; fl++) for (let i = 0; i < 8; i++) { if (fl === 0 && (i === 3 || i === 4)) continue;
     const lit = flashback ? R() < 0.6 : R() < 0.08;
-    part(F, PLANE(0.8, 1.0), lit ? flat(0xffe0a0) : soft(flashback ? 0x3b4656 : 0x15181e), { p: [-4.9 + i * 1.4, 1.3 + fl * 1.85, 0.01], o: 0, shadow: false });
+    part(F, PLANE(0.8, 1.0), lit ? flat(0xffe0a0) : new THREE.MeshStandardMaterial({ map: glass, roughness: 0.4 }), { p: [-4.9 + i * 1.4, 1.3 + fl * 1.85, 0.01], o: 0, shadow: false });
     part(F, rbox(0.9, 1.1, 0.04, 0.01), soft(0xb8b6ac), { p: [-4.9 + i * 1.4, 1.3 + fl * 1.85, 0.0], o: 0 }); }
   part(F, rbox(2.4, 2.3, 0.1, 0.02), soft(0x8fb8c8, { emissive: flashback ? 0x55606a : 0x0 }), { p: [0, 1.15, 0.02], o: 0.02 });
   const sign = canvasTex(1024, 180, (g, W, H) => { g.fillStyle = '#e9e6dc'; g.fillRect(0, 0, W, H); g.fillStyle = '#c8312a'; g.font = '150px Anton'; g.textAlign = 'center'; g.fillText('HÔPITAL', W / 2, 155); });
@@ -298,7 +332,7 @@ export function hopital({ flashback = false } = {}) {
 export function couloir() {
   setShading('flat');
   const s = new THREE.Scene(); s.background = new THREE.Color(0x07080a); s.fog = new THREE.FogExp2(0x0c0e12, 0.06);
-  bunkerRoom(s, { w: 3.4, d: 26, h: 3.0, wall: '#5a5e64', floor: '#3a3c40', ceil: '#2a2c30', seed: 55, z: -9 });
+  bunkerRoom(s, { w: 3.4, d: 26, h: 3.0, wall: '#5a5e64', floor: '#3a3c40', ceil: '#2a2c30', seed: 55, z: -9, paint: '#3a5246' });
   for (let i = 0; i < 8; i++) { part(s, rbox(0.12, 0.05, 1.2, 0.01), glow(0xdff0ff, 2.6), { p: [0, 2.96, 2 - i * 3.2], o: 0, shadow: false });
     const L = new THREE.PointLight(0xcfe0ff, 5, 5, 1.6); L.position.set(0, 2.7, 2 - i * 3.2); s.add(L); }
   for (const sx of [-1, 1]) tube(s, [[sx * 1.6, 2.6, 4], [sx * 1.6, 2.6, -22]], 0.06, soft(0x6a5a48), 0, false);
@@ -310,4 +344,5 @@ export function couloir() {
   return { scene: s, post: POST(0.55), cams: { dos: [[-0.4, 2.2, 3.6], [0.2, 1.3, -18], 50], bas: [[0.6, 0.5, 2.5], [0, 1.6, -18], 56] } };
 }
 
-export const SETS = { rue, rueZombie, villeCiel, coupe, bunker03, bunker03Glace, bunker09, bunker13, bunker47, porte100, salle, bus, busInterieur, hopital, couloir };
+export const SETS = {
+  studio, rue, rueZombie, villeCiel, coupe, bunker03, bunker03Glace, bunker09, bunker13, bunker47, porte100, salle, bus, busInterieur, hopital, couloir };

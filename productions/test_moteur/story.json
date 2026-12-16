@@ -1,0 +1,712 @@
+{
+ "id": "test_moteur",
+ "start": 39.8,
+ "end": 57.5,
+ "voice": "../bunker/voice.mp3",
+ "music": "../bunker/music.mp3",
+ "music_db": -17,
+ "keywords": [
+  "zombies",
+  "touché",
+  "hôpital",
+  "100",
+  "blindée"
+ ],
+ "shots": [
+  {
+   "t": 39.8,
+   "set": "rue",
+   "cam": [
+    [
+     0.6,
+     1.65,
+     3.4
+    ],
+    [
+     0,
+     1.3,
+     -3
+    ],
+    48
+   ],
+   "move": {
+    "type": "follow",
+    "actor": 0,
+    "k": 0.85
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      0.1,
+      -4.2
+     ],
+     "to": [
+      0.1,
+      -1.3
+     ],
+     "walk": {
+      "amp": 1.0
+     },
+     "mood": "blase",
+     "gaze": [
+      0,
+      1.5,
+      6
+     ],
+     "keys": [
+      [
+       0.55,
+       {
+        "gaze": 2
+       }
+      ]
+     ]
+    },
+    {
+     "who": "zombie",
+     "p": [
+      -1.25,
+      -2.6
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "pose": "neutre",
+     "gaze": 0,
+     "seed": 11
+    },
+    {
+     "who": "zombie",
+     "p": [
+      1.35,
+      -2.0
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "pose": "neutre",
+     "gaze": 0,
+     "seed": 12
+    },
+    {
+     "who": "zombie",
+     "p": [
+      -1.5,
+      -5.2
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "pose": "neutre",
+     "gaze": 0,
+     "seed": 13
+    },
+    {
+     "who": "zombie",
+     "p": [
+      1.6,
+      -4.6
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "pose": "bras_zombie",
+     "gaze": 0,
+     "seed": 14
+    }
+   ],
+   "ref": "Et les zombies ne m'ont jamais touché.",
+   "id": 1
+  },
+  {
+   "t": 41.7,
+   "set": "rue",
+   "cam": [
+    [
+     0.1,
+     1.5,
+     4.6
+    ],
+    [
+     -0.1,
+     1.1,
+     -1.8
+    ],
+    44
+   ],
+   "move": {
+    "type": "push",
+    "k": 0.08
+   },
+   "actors": [
+    {
+     "who": "civil",
+     "seed": 2,
+     "p": [
+      -2.6,
+      -0.9
+     ],
+     "to": [
+      -0.55,
+      -1.6
+     ],
+     "go": [
+      0,
+      0.42
+     ],
+     "pose": "fuite",
+     "walk": {
+      "amp": 1.2
+     },
+     "mood": "scared",
+     "gaze": [
+      1.5,
+      1.5,
+      -1
+     ],
+     "keys": [
+      [
+       0.4,
+       {
+        "pose": "agrippe",
+        "gaze": 1
+       }
+      ]
+     ],
+     "follow": {
+      "actor": 1,
+      "off": [
+       -1.2,
+       0.2
+      ],
+      "at": 0.5,
+      "blend": 0.3
+     },
+     "anim": {
+      "headTurn": [
+       [
+        0,
+        0,
+        0
+       ],
+       [
+        0,
+        0.35,
+        0.15
+       ],
+       0.5,
+       0.9
+      ]
+     }
+    },
+    {
+     "who": "zombie",
+     "p": [
+      1.1,
+      -2.4
+     ],
+     "face": [
+      -2,
+      -1
+     ],
+     "seed": 21,
+     "pose": "neutre",
+     "gaze": 0,
+     "to": [
+      0.45,
+      -1.75
+     ],
+     "go": [
+      0.28,
+      0.5
+     ],
+     "walk": {
+      "amp": 0.7
+     },
+     "keys": [
+      [
+       0.3,
+       {
+        "pose": "saisie"
+       }
+      ]
+     ]
+    },
+    {
+     "who": "hero",
+     "p": [
+      -1.3,
+      -4.0
+     ],
+     "face": [
+      0,
+      -1.5
+     ],
+     "mood": "blase",
+     "gaze": 0
+    },
+    {
+     "who": "zombie",
+     "p": [
+      1.9,
+      -5.5
+     ],
+     "face": [
+      -2,
+      -1
+     ],
+     "seed": 22,
+     "to": [
+      0.6,
+      -3.5
+     ],
+     "walk": {
+      "amp": 0.6
+     },
+     "gaze": 0
+    }
+   ],
+   "ref": "Ils attaquaient tout le monde autour de moi.",
+   "id": 2
+  },
+  {
+   "t": 43.6,
+   "set": "rue",
+   "cam": [
+    [
+     0.2,
+     1.62,
+     3.7
+    ],
+    [
+     0,
+     1.5,
+     0
+    ],
+    32
+   ],
+   "move": {
+    "type": "push",
+    "k": 0.12
+   },
+   "actors": [
+    {
+     "who": "zombie",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0,
+     "pose": "neutre",
+     "seed": 31,
+     "anim": {
+      "gaze": [
+       [
+        -3,
+        1.55,
+        2.4
+       ],
+       [
+        3,
+        1.55,
+        2.4
+       ],
+       0.05,
+       0.95
+      ]
+     }
+    },
+    {
+     "who": "zombie",
+     "p": [
+      -1.1,
+      -2.6
+     ],
+     "ry": 0.3,
+     "pose": "neutre",
+     "seed": 32,
+     "anim": {
+      "gaze": [
+       [
+        -3,
+        1.55,
+        2.4
+       ],
+       [
+        3,
+        1.55,
+        2.4
+       ],
+       0.15,
+       1
+      ]
+     }
+    }
+   ],
+   "ref": "Moi, ils me regardaient passer,",
+   "id": 3
+  },
+  {
+   "t": 45.5,
+   "set": "rue",
+   "cam": [
+    [
+     -0.25,
+     1.62,
+     3.6
+    ],
+    [
+     0,
+     1.52,
+     0
+    ],
+    32
+   ],
+   "move": {
+    "type": "push",
+    "k": 0.1
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0.15,
+     "mood": "blase",
+     "gaze": "cam",
+     "keys": [
+      [
+       0.25,
+       {
+        "gaze": [
+         -2.5,
+         1.6,
+         1.2
+        ]
+       }
+      ],
+      [
+       0.55,
+       {
+        "mood": "mefiant",
+        "gaze": [
+         2.2,
+         1.6,
+         1.4
+        ]
+       }
+      ],
+      [
+       0.82,
+       {
+        "gaze": "cam"
+       }
+      ]
+     ]
+    },
+    {
+     "who": "zombie",
+     "p": [
+      -1.6,
+      -3.2
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "pose": "neutre",
+     "gaze": 0,
+     "seed": 41
+    },
+    {
+     "who": "zombie",
+     "p": [
+      1.4,
+      -3.6
+     ],
+     "face": [
+      0,
+      0
+     ],
+     "pose": "neutre",
+     "gaze": 0,
+     "seed": 42
+    }
+   ],
+   "ref": "comme s'ils me reconnaissaient.",
+   "id": 4
+  },
+  {
+   "t": 47.1,
+   "set": "rue",
+   "cam": [
+    [
+     2.2,
+     2.6,
+     5.6
+    ],
+    [
+     -0.4,
+     1.0,
+     -4
+    ],
+    50
+   ],
+   "move": {
+    "type": "rise",
+    "k": 0.4
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      0.2,
+      1.4
+     ],
+     "ry": 3.14159,
+     "mood": "surprised",
+     "gaze": [
+      0,
+      1.2,
+      -6
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "n": 16,
+     "seed": 6,
+     "x": [
+      -3.1,
+      3.1
+     ],
+     "z": [
+      -8,
+      -1.2
+     ],
+     "face": [
+      0,
+      6
+     ],
+     "pose": "neutre",
+     "walk": {
+      "cadence": 0.8,
+      "amp": 0.6
+     },
+     "move": [
+      0,
+      -5
+     ],
+     "go": [
+      0.3,
+      1
+     ],
+     "goJitter": 0.25
+    }
+   ],
+   "ref": "Un soir, ils sont tous partis dans la même direction.",
+   "id": 5
+  },
+  {
+   "t": 49.7,
+   "set": "hopital",
+   "cam": [
+    [
+     3.4,
+     2.6,
+     10.2
+    ],
+    [
+     -0.6,
+     1.8,
+     0
+    ],
+    48
+   ],
+   "move": {
+    "type": "follow",
+    "actor": 0,
+    "k": 0.7
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      0.6,
+      4.6
+     ],
+     "to": [
+      0.4,
+      1.6
+     ],
+     "walk": {
+      "amp": 1.0
+     },
+     "mood": "blase",
+     "gaze": [
+      0,
+      2.8,
+      -5
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "n": 10,
+     "seed": 8,
+     "x": [
+      -2.2,
+      2.2
+     ],
+     "z": [
+      -1.8,
+      1.2
+     ],
+     "walk": {
+      "cadence": 0.8,
+      "amp": 0.6
+     },
+     "move": [
+      0,
+      -2.6
+     ]
+    }
+   ],
+   "ref": "Je les ai suivis jusqu'à l'hôpital, celui où on m'avait trouvé.",
+   "id": 6
+  },
+  {
+   "t": 52.9,
+   "set": "couloir",
+   "cam": [
+    [
+     1.2,
+     2.5,
+     4.4
+    ],
+    [
+     -0.4,
+     0.9,
+     -6
+    ],
+    50
+   ],
+   "move": {
+    "type": "follow",
+    "actor": 0,
+    "k": 0.8
+   },
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      -0.4,
+      0.2
+     ],
+     "to": [
+      -0.4,
+      -3.4
+     ],
+     "walk": {
+      "amp": 1.0
+     },
+     "mood": "blase",
+     "gaze": [
+      0,
+      1.5,
+      -20
+     ]
+    }
+   ],
+   "crowds": [
+    {
+     "n": 5,
+     "seed": 9,
+     "x": [
+      -1.0,
+      1.0
+     ],
+     "z": [
+      -9,
+      -4.5
+     ],
+     "walk": {
+      "cadence": 0.8,
+      "amp": 0.6
+     },
+     "move": [
+      0,
+      -3
+     ]
+    }
+   ],
+   "ref": "Au sous-sol, une porte blindée,",
+   "id": 7
+  },
+  {
+   "t": 55.0,
+   "set": "porte100",
+   "cam": [
+    [
+     -1.0,
+     1.2,
+     5.0
+    ],
+    [
+     0.4,
+     2.6,
+     -3.8
+    ],
+    56
+   ],
+   "move": {
+    "type": "push",
+    "k": 0.18
+   },
+   "tag": "BUNKER 100",
+   "sfx": [
+    "boom"
+   ],
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      0.35,
+      1.5
+     ],
+     "face": [
+      0,
+      -3.8
+     ],
+     "mood": "surprised",
+     "gaze": [
+      0,
+      3.5,
+      -3.7
+     ],
+     "keys": [
+      [
+       0.6,
+       {
+        "gaze": [
+         0,
+         4.3,
+         -3.7
+        ]
+       }
+      ]
+     ]
+    }
+   ],
+   "ref": "bunker 100. Il n'existe sur aucune carte.",
+   "id": 8
+  }
+ ]
+}

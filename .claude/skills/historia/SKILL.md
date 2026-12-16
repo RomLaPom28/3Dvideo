@@ -50,3 +50,14 @@ Acteurs : hero (gilet orange), zombie, civil, bebe. Écrans de la salle : `opts.
 - Caméra dans un mur, un bâtiment ou une foule → image noire ou unie : vérifier les plans unis sur la planche ; ajouter `avoid` autour de la caméra.
 - Gros plan visage : garder ≥ 1,3 m entre la caméra et le visage (la tête fait 1 m de diamètre).
 - Coût du rendu sans GPU : ≈ 0,5 s fixe par image (appels de dessin) + le reste proportionnel aux pixels ; l'occlusion ambiante double le temps. Un navigateur par tâche.
+
+## Moteur v2 : champs d'acteur et de plan (story.json)
+- `gaze` : `'cam'`, indice d'acteur (sa tête), `[x, z]` ou `[x, y, z]` ; animable (`anim.gaze`) ou par `keys` (les yeux précèdent la tête).
+- `to` + `go: [u0, u1]` (fenêtre de déplacement) + `ramp` (0,18 par défaut) ; le corps s'oriente seul vers la marche (`faceMove: false` pour l'empêcher).
+- `follow: { actor, off: [x, z], at, blend }` : accroché à un autre acteur (saisie, traîné). Poses : `saisie`, `agrippe`, `surprise`.
+- `pose` et `mood` dans `keys` sont fondus ; clignements et micro-mouvements sont automatiques (`still: true`, `noBlink`, `noSaccade` pour les couper).
+- Caméra : `move: { type: 'follow', actor, k, lag }`.
+- `post` : `key` (exposition visée), `rim`, `meter: false`, `faceGlow` via `STYLE`. L'ambiance par défaut vient du décor (`MOOD` dans `director.js`).
+- Extrait de voix : `start` (s) dans story.json ; les plans gardent des `t` absolus.
+- Contrôle : `node tools/render_shots.mjs <id> --strip=5` avant tout rendu vidéo ; `cache/*/meter.json` donne l'exposition retenue par plan.
+- Têtes de ~1 m de diamètre : gros plan à ≥ 3,5 m avec fov 32 ; deux personnages en contact à ≥ 1,1 m d'axe.

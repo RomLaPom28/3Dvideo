@@ -1,0 +1,589 @@
+{
+ "id": "_test_perso",
+ "end": 32.0,
+ "shots": [
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 4
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 1,
+   "t": 0.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "nuit"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 4
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 2,
+   "t": 2.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "rouge"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 4
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 3,
+   "t": 4.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0.7
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0.7,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0.7,
+     "seed": 4
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 4,
+   "t": 6.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 1.5708
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 1.5708,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 1.5708,
+     "seed": 4
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 5,
+   "t": 8.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 3.1416
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 3.1416,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 3.1416,
+     "seed": 4
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 6,
+   "t": 10.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "civil",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0,
+     "seed": 2
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 2
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 7,
+   "t": 12.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "nuit"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "civil",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0,
+     "seed": 2
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 2
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 8,
+   "t": 14.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "rouge"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "civil",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0,
+     "seed": 2
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0,
+     "seed": 2
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 9,
+   "t": 16.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "civil",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 0.7,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 0.7,
+     "seed": 2
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 0.7,
+     "seed": 2
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 10,
+   "t": 18.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "civil",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 1.5708,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 1.5708,
+     "seed": 2
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 1.5708,
+     "seed": 2
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 11,
+   "t": 20.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "rang",
+   "actors": [
+    {
+     "who": "civil",
+     "p": [
+      -0.95,
+      0
+     ],
+     "ry": 3.1416,
+     "seed": 1
+    },
+    {
+     "who": "civil",
+     "p": [
+      0,
+      0
+     ],
+     "ry": 3.1416,
+     "seed": 2
+    },
+    {
+     "who": "zombie",
+     "p": [
+      0.95,
+      0
+     ],
+     "ry": 3.1416,
+     "seed": 2
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 12,
+   "t": 22.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "face",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      0,
+      0
+     ],
+     "gaze": "cam"
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 13,
+   "t": 24.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "nuit"
+   },
+   "cam": "face",
+   "actors": [
+    {
+     "who": "hero",
+     "p": [
+      0,
+      0
+     ],
+     "gaze": "cam"
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 14,
+   "t": 26.0
+  },
+  {
+   "set": "studio",
+   "opts": {
+    "light": "neutre"
+   },
+   "cam": "buste",
+   "actors": [
+    {
+     "who": "civil",
+     "seed": 1,
+     "p": [
+      0,
+      0
+     ],
+     "mood": "scared",
+     "gaze": [
+      1.5,
+      1.6,
+      2
+     ]
+    }
+   ],
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 15,
+   "t": 28.0
+  },
+  {
+   "set": "bunker09",
+   "cam": "roi",
+   "move": {
+    "type": "push",
+    "k": 0
+   },
+   "id": 16,
+   "t": 30.0
+  }
+ ]
+}

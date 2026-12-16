@@ -63,8 +63,8 @@ def ingest(pid, src, voice=None):
 
 # ---------- Sous-titres (style de la référence : un mot à la fois, gras, mots clés en jaune) ----------
 def ass_time(t): t = max(0, t); return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
-def words_for_subs(d):
-    vw = json.load(open(os.path.join(d, 'voice_words.json')))
+def words_for_subs(d, story=None):
+    vw = json.load(open(os.path.join(d, (story or {}).get('words', 'voice_words.json'))))
     out = []
     for w, a, b in [w for s in vw['segments'] for w in s['words']]:
         if out and (w.startswith("'") or w.startswith('-') or out[-1][0].endswith("'")): out[-1][0] += w; out[-1][2] = b; continue
@@ -72,7 +72,8 @@ def words_for_subs(d):
     return out
 def make_ass(d, story):
     kw = [k.lower() for k in story.get('keywords', [])]
-    W = words_for_subs(d)
+    S0 = story.get('start', 0)  # extrait : la vidéo commence à S0 secondes de la voix
+    W = [[w, a - S0, b - S0] for w, a, b in words_for_subs(d, story) if S0 - 0.05 <= a < story['end']]
     hdr = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -99,16 +100,18 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     shots = story['shots']
     for i, s in enumerate(shots):
         if s.get('tag'):
-            t1 = shots[i + 1]['t'] if i + 1 < len(shots) else story['end']
-            ev.append(f"Dialogue: 2,{ass_time(s['t'] + 0.05)},{ass_time(t1)},Tag,,0,0,0,,{{\\fad(120,0)}}{s['tag']}")
+            t1 = (shots[i + 1]['t'] if i + 1 < len(shots) else story['end']) - S0
+            ev.append(f"Dialogue: 2,{ass_time(s['t'] - S0 + 0.05)},{ass_time(t1)},Tag,,0,0,0,,{{\\fad(120,0)}}{s['tag']}")
     open(os.path.join(d, 'subs.ass'), 'w').write(hdr + '\n'.join(ev) + '\n')
 
 # ---------- Bruitages légers synthétisés (aucune alarme, aucun son reconnaissable) ----------
 def make_sfx(d, story, sr=48000):
     import numpy as np
-    T = story['end']; out = np.zeros(int(T * sr) + sr); rng = np.random.default_rng(7)
+    S0 = story.get('start', 0); T = story['end'] - S0; out = np.zeros(int(T * sr) + sr); rng = np.random.default_rng(7)
     def add(t, x, g):
-        i = int(t * sr); n = min(len(x), len(out) - i); out[i:i + n] += g * x[:n]
+        i = int((t - S0) * sr)
+        if i < 0: return
+        n = min(len(x), len(out) - i); out[i:i + n] += g * x[:n]
     def whoosh(dur=0.45):
         n = int(dur * sr); x = rng.standard_normal(n); env = np.sin(np.linspace(0, np.pi, n)) ** 2
         k = np.ones(40) / 40; x = np.convolve(x, k, 'same') - np.convolve(x, np.ones(400) / 400, 'same')
@@ -136,12 +139,12 @@ def assemble(pid, mode='preview'):
     d = os.path.join(ROOT, 'productions', pid); story = json.load(open(os.path.join(d, 'story.json')))
     make_ass(d, story); make_sfx(d, story)
     lst = os.path.join(d, 'cache', mode, 'list.txt'); out = os.path.join(d, 'out'); os.makedirs(out, exist_ok=True)
-    dst = os.path.join(out, f'{pid}_{mode}.mp4'); T = story['end']
+    dst = os.path.join(out, f'{pid}_{mode}.mp4'); S0 = story.get('start', 0); T = story['end'] - S0
     fonts = os.path.join(ROOT, 'library', 'fonts'); ass = os.path.join(d, 'subs.ass')
     mus_db = story.get('music_db', -17)
     # 1. mixage audio (voix + musique sous la voix + bruitages), puis loudness en deux passes : −14 LUFS exacts
     mix = os.path.join(out, f'{pid}_mix.wav')
-    fa = (f"[0:a]aresample=48000,volume=1.0[vo];[1:a]aresample=48000,volume={mus_db}dB,afade=t=in:d=0.6,afade=t=out:st={T-2.5}:d=2.5[mu];[2:a]aresample=48000[fx];"
+    fa = (f"[0:a]atrim=start={S0},asetpts=PTS-STARTPTS,aresample=48000,volume=1.0[vo];[1:a]aresample=48000,volume={mus_db}dB,afade=t=in:d=0.6,afade=t=out:st={T-2.5}:d=2.5[mu];[2:a]aresample=48000[fx];"
           f"[vo][mu][fx]amix=inputs=3:normalize=0:duration=longest,atrim=0:{T}")
     sh('ffmpeg', '-v', 'error', '-y', '-i', os.path.join(d, story['voice']), '-i', os.path.join(d, story['music']), '-i', os.path.join(d, 'sfx.wav'), '-filter_complex', fa, '-ac', '2', mix)
     m = subprocess.run(['ffmpeg', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr

@@ -1,1 +1,5 @@
 __pycache__/
+productions/*/cache/
+productions/*/out/
+productions/*/sfx.wav
+productions/*/subs.ass

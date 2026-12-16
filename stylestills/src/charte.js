@@ -1,6 +1,6 @@
 // CHARTE : visages, expressions, coiffures, accessoires. Tout personnage passe par ici.
 import * as THREE from 'three';
-import { part, limb, tube, toon, eye, rng, setFace, INK } from './lib.js';
+import { part, limb, tube, toon, eye, rng, setFace, INK, STYLE } from './lib.js';
 
 export const PALETTE = {
   skins: ['#f3dcc8', '#e9c9a6', '#d9a77e', '#b07a52', '#7a4e32', '#ffffff'],
@@ -30,6 +30,7 @@ export const EXPR = {
   surprised: { eyeR: 0.2, pupil: 0.42, browIn: 0.06, browOut: 0.06, browBend: 0.06, mouthY: -0.31, mouthW: 0.055, smile: 0, mouthOpen: 0.07, round: 1 },
   blase: { lid: 0.5, browIn: -0.03, browOut: -0.02, browBend: 0, mouthX: 0.01, mouthY: -0.295, smile: 0, skew: 0.01 },
   shy: { lookX: 0.7, lookY: -0.5, browIn: 0.03, browOut: -0.01, browBend: 0, mouthY: -0.28, mouthW: 0.075, smile: 0, wave: 0.01, blush: 0.13 },
+  mefiant: { lid: 0.32, browIn: -0.05, browOut: -0.01, browInR: 0.04, browOutR: 0.08, browBendR: 0.07, mouthW: 0.07, smile: -0.012, mouthX: 0.03 },
   smug: { lookX: 0.5, lookY: 0, lid: 0.4, browIn: -0.02, browOut: -0.02, browBend: 0, browInR: 0.05, browOutR: 0.05, browBendR: 0.06,
     mouthX: 0.025, mouthY: -0.29, mouthW: 0.105, smile: 0.02, skew: 0.05 },
 };
@@ -113,6 +114,28 @@ export function drawFace(f, P, { skin = '#e9c9a6', glasses = false, mustache = f
   }
 }
 
+// Accessoires ancrés sur les paramètres du visage (jamais de coordonnées fixes : elles cassent dès que la grille du visage change).
+// Pansement sur la joue droite, sous l'œil, hors de la bouche.
+export function bandage(f, P) {
+  const [x, y] = f.P(P.eyeX + 0.11, P.eyeY - P.eyeR - 0.11), k = f.K, g = f.g;
+  g.save(); g.translate(x, y); g.rotate(-0.4);
+  g.fillStyle = '#f1dcc0'; g.strokeStyle = INK; g.lineWidth = 0.018 * k;
+  g.beginPath(); g.roundRect(-0.085 * k, -0.04 * k, 0.17 * k, 0.08 * k, 0.035 * k); g.fill(); g.stroke();
+  g.fillStyle = '#d9b48e'; g.fillRect(-0.028 * k, -0.026 * k, 0.056 * k, 0.052 * k);
+  g.restore();
+}
+// Lunettes de soleil : deux verres autour des yeux, monture or, reflets ; les sourcils restent visibles au-dessus.
+export function sunglasses(f, P, { frame = '#d4a02a', lens = '#1d1726' } = {}) {
+  const { eyeX: ex, eyeY: ey, eyeR: er } = P, rx = er + 0.075, ry = er + 0.045;
+  for (const sx of [-1, 1]) {
+    f.ell(sx * ex, ey - 0.01, rx, ry, lens, frame, 0.026);
+    f.path([[sx * ex - 0.09, ey + 0.07], [sx * ex - 0.02, ey + 0.1]], { stroke: 'rgba(255,255,255,0.8)', lw: 0.024 });
+    f.path([[sx * ex + 0.03, ey - 0.08], [sx * ex + 0.08, ey - 0.06]], { stroke: 'rgba(255,255,255,0.45)', lw: 0.016 });
+    f.path([[sx * (ex + rx), ey + 0.02], [sx * (ex + rx + 0.2), ey + 0.05]], { stroke: frame, lw: 0.022 });
+  }
+  f.arc([-ex + rx, ey + 0.02], [0, ey + 0.06], [ex - rx, ey + 0.02], { stroke: frame, lw: 0.024 });
+}
+
 // API historique : face({ mood, look, skin, glasses, mustache, freckles, ...paramètres }) → fonction de dessin pour head().
 export function face({ mood = 'calm', skin = '#e9c9a6', glasses = false, mustache = false, freckles = false, ...over } = {}) {
   const P = expr(mood, over);
@@ -125,11 +148,41 @@ export function updateFace(hd, P, opts = {}) {
 }
 
 // Coiffures (toutes), posées sur un groupe tête de rayon r : curly, spiky, bowl, bun, ponytail, afro, bald, cap, bob ; autre valeur = aucune.
+// Les coiffures sont des VOLUMES FERMÉS (jamais de calotte ouverte : avec le contour en coque inversée, l'intérieur d'une
+// coque ouverte apparaît en noir). Base = sphère légèrement aplatie, décalée vers le haut et l'arrière : la ligne des cheveux
+// naît de l'intersection avec la tête, courbe, au-dessus des sourcils (≥ 0,5 rad au front, nuque à −0,65 rad).
+// HAIRLINE : latitude minimale de la frange (contrôlée par qa.js).
+export const HAIRLINE = 0.5;
+// Matière des cheveux : mèches peintes (traits sombres le long des méridiens) + reflet clair en couronne.
+// Sans elle, une chevelure sombre vue de dos ou de profil se lit comme une boule noire sans volume.
+const HAIR_CACHE = new Map();
+export function hairMat(color) {
+  if (HAIR_CACHE.has(color)) return HAIR_CACHE.get(color);
+  const c = new THREE.Color(color), lum = c.r * 0.3 + c.g * 0.59 + c.b * 0.11;
+  const hi = c.clone().lerp(new THREE.Color(0xffffff), lum < 0.15 ? 0.3 : 0.22), lo = c.clone().multiplyScalar(0.62);
+  const base = lum < 0.1 ? c.clone().lerp(new THREE.Color(0x4a3a30), 0.25) : c;  // un noir pur ne prend aucune lumière
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 256; const g = cv.getContext('2d'), R = rng(Math.round(lum * 1000) + 3);
+  g.fillStyle = '#' + base.getHexString(); g.fillRect(0, 0, 512, 256);
+  // reflet : bande claire dentelée vers 35-45° sous le sommet
+  g.fillStyle = '#' + hi.getHexString(); g.beginPath(); g.moveTo(0, 52);
+  for (let x = 0; x <= 512; x += 16) g.lineTo(x, 50 + R() * 8 + ((x / 16) % 2) * 10);
+  for (let x = 512; x >= 0; x -= 16) g.lineTo(x, 66 + R() * 10 + ((x / 16) % 2) * 14);
+  g.closePath(); g.globalAlpha = 0.85; g.fill(); g.globalAlpha = 1;
+  // mèches : traits sombres du sommet vers la nuque
+  g.strokeStyle = '#' + lo.getHexString(); g.lineCap = 'round';
+  for (let i = 0; i < 70; i++) { const x = R() * 512, y0 = 8 + R() * 40, y1 = y0 + 40 + R() * 110; g.lineWidth = 1.5 + R() * 2.5; g.globalAlpha = 0.35 + R() * 0.4;
+    g.beginPath(); g.moveTo(x, y0); g.quadraticCurveTo(x + (R() - 0.5) * 20, (y0 + y1) / 2, x + (R() - 0.5) * 14, y1); g.stroke(); }
+  g.globalAlpha = 1;
+  const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4;
+  const m = new THREE.MeshToonMaterial({ color: 0xffffff, map: t, gradientMap: STYLE.grad }); m.userData.hair = true;
+  HAIR_CACHE.set(color, m); return m;
+}
 export function hair(hd, style, color, r = 0.52, seed = 1) {
-  const m = toon(color), R = rng(seed);
-  const cap = (rx = -0.25, ext = 0.42) => part(hd, new THREE.SphereGeometry(r * 1.05, 48, 24, 0, Math.PI * 2, 0, Math.PI * ext), m, { r: [rx, 0, 0], o: 0.03 });
+  const m = toon(color), R = rng(seed), mh = hairMat(color);
+  const shell = (a = 0.12, b = 0.12, sx = 1.05) => part(hd, new THREE.SphereGeometry(r, 48, 32), mh, { p: [0, a * r, -b * r], s: [sx, 1, sx], o: 0.03 });
+  const cap = () => shell();
   if (style === 'curly') {
-    part(hd, new THREE.SphereGeometry(r * 1.05, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.4), m, { r: [-0.3, 0, 0], o: 0.03 });
+    shell();
     for (let i = 0; i < 14; i++) {
       const th = R() * Math.PI * 2, ph = 0.1 + R() * 0.6;
       const dir = new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
@@ -139,10 +192,10 @@ export function hair(hd, style, color, r = 0.52, seed = 1) {
     }
   } else if (style === 'spiky') {
     // mèches : cônes aplatis qui partent du crâne et retombent (frange, côtés, nuque)
-    part(hd, new THREE.SphereGeometry(r * 1.04, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.45), m, { r: [-0.2, 0, 0], o: 0.025 });
+    shell();
     const locks = [];
     for (let i = 0; i < 7; i++) locks.push([-0.75 + i * 0.25, 0.82, 0.32]);         // frange courte, au-dessus des sourcils
-    for (let i = 0; i < 9; i++) locks.push([Math.PI * (0.45 + i * 0.14), 0.3, 1.0]);  // côtés et nuque
+    for (let i = 0; i < 7; i++) locks.push([Math.PI * (0.64 + i * 0.12), 0.32, 0.8]);  // nuque seulement (sur les côtés, une mèche pendante se lit comme une tache noire près de l'oreille)
     for (const [a, el, len] of locks) {
       const dir = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
       const base = dir.clone().multiplyScalar(r * 0.78).add(new THREE.Vector3(0, r * el, 0));
@@ -153,15 +206,16 @@ export function hair(hd, style, color, r = 0.52, seed = 1) {
       lk.rotateY(a);
     }
   } else if (style === 'bowl') {
-    part(hd, new THREE.SphereGeometry(r * 1.05, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.42), m, { r: [-0.35, 0, 0], o: 0.03 });
+    shell(0.14, 0.1, 1.04);
   } else if (style === 'bun') {
-    part(hd, new THREE.SphereGeometry(r * 1.04, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.4), m, { r: [-0.3, 0, 0], o: 0.03 });
-    part(hd, new THREE.SphereGeometry(r * 0.32, 24, 16), m, { p: [0, r * 1.02, -r * 0.25] });
+    shell();
+    part(hd, new THREE.SphereGeometry(r * 0.32, 24, 16), m, { p: [0, r * 1.06, -r * 0.3] });
   } else if (style === 'ponytail') {
-    cap(-0.2, 0.45);
+    cap();
     tube(hd, [[0, r * 0.55, -r * 0.85], [0, r * 0.2, -r * 1.25], [0, -r * 0.4, -r * 1.2], [0, -r * 0.85, -r * 0.95]], 0.13, m, 0.025);
     part(hd, new THREE.TorusGeometry(0.08, 0.035, 10, 20), toon(0xe8384f), { p: [0, r * 0.45, -r * 1.0], r: [0.9, 0, 0], o: 0.015 });
   } else if (style === 'afro') {
+    shell(0.16, 0.14, 1.08);
     for (let i = 0; i < 22; i++) {
       const th = R() * Math.PI * 2, ph = R() * 1.4;
       const d = new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
@@ -171,11 +225,11 @@ export function hair(hd, style, color, r = 0.52, seed = 1) {
   } else if (style === 'bald') {
     for (const sx of [-1, 1]) part(hd, new THREE.SphereGeometry(r * 0.3, 16, 12), m, { p: [sx * r * 0.88, r * 0.15, -r * 0.25], s: [0.6, 0.9, 1.2], o: 0.02 });
   } else if (style === 'cap') {
-    cap(-0.2, 0.36);
-    part(hd, new THREE.SphereGeometry(r * 1.07, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.3), toon(0xc0473a), { r: [-0.25, 0, 0], o: 0.03 });
+    cap();
+    part(hd, new THREE.SphereGeometry(r * 1.02, 48, 32), toon(0xc0473a), { p: [0, r * 0.2, -r * 0.08], s: [1.05, 0.95, 1.05], o: 0.03 });
     part(hd, new THREE.CylinderGeometry(r * 0.6, r * 0.6, 0.04, 32, 1, false, -Math.PI / 2, Math.PI), toon(0xc0473a), { p: [0, r * 0.62, r * 0.55], r: [0.25, 0, 0], o: 0.02 });
   } else if (style === 'bob') {
-    cap(-0.15, 0.48);
+    shell(0.14, 0.1, 1.04);
     for (const sx of [-1, 1]) part(hd, new THREE.SphereGeometry(r * 0.42, 24, 16), m, { p: [sx * r * 0.82, -r * 0.05, -r * 0.15], s: [0.55, 1.35, 1.1], o: 0.025 });
     part(hd, new THREE.SphereGeometry(r * 0.9, 32, 16), m, { p: [0, 0, -r * 0.3], s: [1.15, 1, 0.9], o: 0.025 });
   }

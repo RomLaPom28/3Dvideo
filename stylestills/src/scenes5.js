@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { part, limb, tube, toon, soft, flat, rng, setShading, makeGrad, faceTexture, glow, mat as regMat } from './lib.js';
 import { human, canvasTex, rbox, skyTex, INK, shade } from './build.js';
 import { townHouse, softLight, checker, mat } from './scenes2.js';
-import { face, hair } from './charte.js';
+import { face, hair, expr, drawFace, bandage, sunglasses } from './charte.js';
 
 export const hard = (c, o = {}) => regMat(c, 'menace', o);
 export const cam = (pos, look, fov, up) => { const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, 0.05, 400); if (up) c.up.set(...up); c.position.set(...pos); c.lookAt(...look); return c; };
@@ -13,21 +13,12 @@ export const POST = (bloom = 0.5) => ({ ao: 0.9, bloom, grain: 0.04 });
 
 // ---------- Le héros (« moi ») : gilet orange à bandes, pansement sur la joue ----------
 export function heroFace(o) {
-  const base = face(o);
-  return (f) => {
-    base(f);
-    const [x, y] = f.P(0.44, -0.08), k = f.K, g = f.g;
-    g.save(); g.translate(x, y); g.rotate(-0.35);
-    g.fillStyle = '#f1dcc0'; g.strokeStyle = INK; g.lineWidth = 0.02 * k;
-    g.beginPath(); g.roundRect(-0.11 * k, -0.06 * k, 0.22 * k, 0.12 * k, 0.04 * k); g.fill(); g.stroke();
-    g.fillStyle = '#d9b48e'; g.fillRect(-0.035 * k, -0.04 * k, 0.07 * k, 0.08 * k);
-    g.restore();
-  };
+  const { mood = 'calm', skin = '#e9c9a6', ...over } = o, P = expr(mood, over);
+  return (f) => { drawFace(f, P, { skin }); bandage(f, P); };
 }
 export function hero(s, { p = [0, 0, 0], ry = 0, scale = 1, mood = 'blase', look = [0, 0], armL, armR } = {}) {
   const r = human(s, { p, ry, scale, coat: 0xec7426, pants: 0x26324f, shoes: 0x2a2320, hair: 0x1b1714, hairStyle: 'spiky', seed: 5, buttons: false,
     armL, armR, face: heroFace({ mood, look }) });
-  part(r.head, new THREE.SphereGeometry(0.52 * 1.035, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), toon(0x1b1714), { r: [-0.55, 0, 0], o: 0.025 });
   for (const [y, rad] of [[0.55, 0.385], [0.8, 0.345]]) part(r.g, new THREE.TorusGeometry(rad, 0.028, 8, 48), soft(0xd9dde0), { p: [0, y, 0], r: [Math.PI / 2, 0, 0], o: 0 });
   return r;
 }
@@ -41,7 +32,8 @@ export const OUTFITS = [
   { shirt: 0x9a3a32 },                  // chemise rouge
   { shirt: 0x4a4038 },                  // manteau
 ];
-export const ZSKINS = [0x8fa67a, 0x9aae84, 0x7f9a74, 0xa3ad86];
+// verts saturés : restent verts sous les lampes sodium (les verts grisés viraient au beige)
+export const ZSKINS = [0x6fa85a, 0x7cb463, 0x5f9a58, 0x88b466];
 export function zombieFace(f) {
   for (const sx of [-1, 1]) {
     f.ell(sx * 0.27, 0.0, 0.2, 0.17, 'rgba(38,50,32,0.7)');
@@ -174,11 +166,63 @@ export function concrete(base, w, h, seed = 1, { frost = 0, seams = true } = {})
     if (seams) { g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(0, H / 2, W, 3); g.fillRect(W / 2, 0, 3, H); g.fillRect(0, 0, W, 3); g.fillRect(0, 0, 3, H); }
   }, [w / 2.5, h / 2.5]);
 }
-export function bunkerRoom(s, { w = 7, d = 10, h = 3.4, wall = '#8f949a', floor = '#6e7074', ceil = '#7a7e84', seed = 1, frost = 0, z = 0 }) {
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(concrete(floor, w, d, seed, { frost }))); fl.rotation.x = -Math.PI / 2; fl.position.z = z; fl.receiveShadow = true; s.add(fl);
+// Mur de béton coffré : une texture couvre toute la hauteur (dégradé de salissure, coulures sous les joints, trous de banches,
+// soubassement peint en option), répétée en largeur seulement. Un mur se lit comme une matière, pas comme un aplat.
+export function wallTex(base, w, h, seed = 1, { frost = 0, paint = null, paintH = 1.1 } = {}) {
+  return canvasTex(512, 512, (g, W, H) => {
+    const R = rng(seed * 31 + 3), y = (m) => H * (1 - m / h);
+    g.fillStyle = base; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 420; i++) { g.fillStyle = R() < 0.5 ? `rgba(0,0,0,${0.03 + R() * 0.04})` : `rgba(255,255,255,${0.02 + R() * 0.04})`; g.beginPath(); g.arc(R() * W, R() * H, 3 + R() * 26, 0, 7); g.fill(); }
+    // banches : joints horizontaux tous les ~1,2 m, joint vertical, trous de tiges
+    g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(0, 0, 3, H); g.fillRect(W / 2, 0, 2, H);
+    for (let m = 1.2; m < h; m += 1.2) { g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(0, y(m), W, 2);
+      for (const x of [W * 0.25, W * 0.75]) { g.fillStyle = 'rgba(0,0,0,0.45)'; g.beginPath(); g.arc(x, y(m) + 22, 5, 0, 7); g.fill(); } }
+    // coulures sous les joints (eau, rouille)
+    for (let i = 0; i < 26; i++) { const x = R() * W, y0 = y(1.2 * (1 + Math.floor(R() * Math.max(1, h / 1.2 - 1)))), len = 30 + R() * 160;
+      const gr = g.createLinearGradient(0, y0, 0, y0 + len); const c = R() < 0.3 ? '120,70,30' : '0,0,0';
+      gr.addColorStop(0, `rgba(${c},0.22)`); gr.addColorStop(1, `rgba(${c},0)`); g.fillStyle = gr; g.fillRect(x, y0, 2 + R() * 7, len); }
+    // fissures
+    g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 1.5;
+    for (let i = 0; i < 3; i++) { let cx = R() * W, cy = R() * H; g.beginPath(); g.moveTo(cx, cy); for (let k = 0; k < 7; k++) { cx += (R() - 0.5) * 40; cy += 10 + R() * 25; g.lineTo(cx, cy); } g.stroke(); }
+    if (paint) {  // soubassement peint, écaillé, filet sombre
+      const py = y(paintH); g.fillStyle = paint; g.fillRect(0, py, W, H - py);
+      for (let i = 0; i < 40; i++) { g.fillStyle = base; g.globalAlpha = 0.85; g.beginPath(); g.ellipse(R() * W, py + R() * (H - py), 3 + R() * 14, 2 + R() * 8, R() * 3, 0, 7); g.fill(); }
+      g.globalAlpha = 1; g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, py - 4, W, 6);
+    }
+    // salissure en pied de mur (occlusion « peinte ») et plinthe de crasse
+    const gb = g.createLinearGradient(0, y(0.9), 0, H); gb.addColorStop(0, 'rgba(0,0,0,0)'); gb.addColorStop(1, 'rgba(0,0,0,0.38)'); g.fillStyle = gb; g.fillRect(0, y(0.9), W, H);
+    const gt = g.createLinearGradient(0, 0, 0, y(h - 0.5)); gt.addColorStop(0, 'rgba(0,0,0,0.25)'); gt.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gt; g.fillRect(0, 0, W, y(h - 0.5));
+    for (let i = 0; i < frost * 70; i++) { g.fillStyle = 'rgba(240,250,255,0.22)'; g.beginPath(); g.arc(R() * W, R() * H, 10 + R() * 50, 0, 7); g.fill(); }
+  }, [Math.max(1, Math.round(w / h)), 1]);
+}
+// Sol : dalles, usure claire au centre (passage), taches, bords sombres.
+export function floorTex(base, w, d, seed = 1, { frost = 0 } = {}) {
+  return canvasTex(512, 512, (g, W, H) => {
+    const R = rng(seed * 17 + 1);
+    g.fillStyle = base; g.fillRect(0, 0, W, H);
+    for (let i = 0; i < 380; i++) { g.fillStyle = R() < 0.55 ? `rgba(0,0,0,${0.03 + R() * 0.05})` : `rgba(255,255,255,${0.02 + R() * 0.04})`; g.beginPath(); g.arc(R() * W, R() * H, 2 + R() * 30, 0, 7); g.fill(); }
+    for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(20,14,8,0.12)'; g.beginPath(); g.ellipse(R() * W, R() * H, 20 + R() * 60, 10 + R() * 40, R() * 3, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(0, 0, W, 3); g.fillRect(0, 0, 3, H); g.fillRect(0, H / 2, W, 2); g.fillRect(W / 2, 0, 2, H);
+    for (let i = 0; i < frost * 60; i++) { g.fillStyle = 'rgba(240,250,255,0.22)'; g.beginPath(); g.arc(R() * W, R() * H, 10 + R() * 50, 0, 7); g.fill(); }
+  }, [w / 2.5, d / 2.5]);
+}
+// Pièce de bunker : sol, plafond, murs texturés + structure (poutres, gaines, plinthe sombre) pour casser la « boîte ».
+export function bunkerRoom(s, { w = 7, d = 10, h = 3.4, wall = '#8f949a', floor = '#6e7074', ceil = '#7a7e84', seed = 1, frost = 0, z = 0, paint = null, beams = true }) {
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(floorTex(floor, w, d, seed, { frost }))); fl.rotation.x = -Math.PI / 2; fl.position.z = z; fl.receiveShadow = true; s.add(fl);
   const ce = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(concrete(ceil, w, d, seed + 1, { frost }))); ce.rotation.x = Math.PI / 2; ce.position.set(0, h, z); s.add(ce);
-  const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(concrete(wall, w, h, seed + 2, { frost }))); back.position.set(0, h / 2, z - d / 2); back.receiveShadow = true; s.add(back);
-  for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(d, h), mat(concrete(wall, d, h, seed + 3, { frost }))); m.position.set(sx * w / 2, h / 2, z); m.rotation.y = -sx * Math.PI / 2; m.receiveShadow = true; s.add(m); }
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(wallTex(wall, w, h, seed + 2, { frost, paint }))); back.position.set(0, h / 2, z - d / 2); back.receiveShadow = true; s.add(back);
+  for (const sx of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(d, h), mat(wallTex(wall, d, h, seed + 3, { frost, paint }))); m.position.set(sx * w / 2, h / 2, z); m.rotation.y = -sx * Math.PI / 2; m.receiveShadow = true; s.add(m); }
+  if (!beams) return;
+  const bc = soft(new THREE.Color(ceil).multiplyScalar(0.85).getHex());
+  for (let zz = z + d / 2 - 1.2; zz > z - d / 2 + 0.5; zz -= 2.6) {
+    part(s, rbox(w, 0.28, 0.32, 0.03), bc, { p: [0, h - 0.14, zz], o: 0.012 });
+    for (const sx of [-1, 1]) part(s, rbox(0.22, h, 0.32, 0.03), bc, { p: [sx * (w / 2 - 0.11), h / 2, zz], o: 0.012 });
+  }
+  const pipe = soft(0x6a5a48, { roughness: 0.6, metalness: 0.2 });
+  for (const [x, y, r] of [[-w / 2 + 0.35, h - 0.45, 0.07], [-w / 2 + 0.6, h - 0.38, 0.045]]) {
+    const c = part(s, new THREE.CylinderGeometry(r, r, d, 14), pipe, { p: [x, y, z], r: [Math.PI / 2, 0, 0], o: 0.012 });
+    for (let zz = z + d / 2 - 0.6; zz > z - d / 2; zz -= 1.6) part(s, new THREE.TorusGeometry(r + 0.012, 0.014, 6, 16), soft(0x3a3a3a), { p: [x, y, zz], o: 0 });
+  }
 }
 function breath(s, at, R) { for (let i = 0; i < 4; i++) part(s, new THREE.SphereGeometry(0.06 + i * 0.025, 12, 8), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.5 - i * 0.1, roughness: 1 }), { p: [at[0] + i * 0.07 + (R() - 0.5) * 0.04, at[1] + i * 0.05, at[2] + i * 0.09], o: 0, shadow: false }); }
 
@@ -218,13 +262,8 @@ export function zBunker03() {
 
 // 4. Bunker 09 : la piscine du roi
 function kingFace() {
-  const base = face({ mood: 'smug' });
-  return (f) => {
-    base(f);
-    f.path([[-0.52, 0.12], [0.52, 0.12], [0.48, -0.06], [0.08, -0.08], [0, -0.03], [-0.08, -0.08], [-0.48, -0.06]], { fill: '#121014', lw: 0.02, close: true });
-    f.path([[-0.4, 0.07], [-0.22, 0.07]], { stroke: 'rgba(255,255,255,0.75)', lw: 0.022 });
-    f.path([[0.2, 0.07], [0.32, 0.07]], { stroke: 'rgba(255,255,255,0.75)', lw: 0.022 });
-  };
+  const P = expr('smug');
+  return (f) => { drawFace(f, P, { skin: '#e9c9a6' }); sunglasses(f, P); };
 }
 function palm(s, p, seed) {
   const R = rng(seed);
@@ -287,7 +326,7 @@ export function zBunker13() {
   setShading('flat');
   const s = new THREE.Scene(); s.background = new THREE.Color(0xf4f4f2);
   s.fog = new THREE.Fog(0xf0f0ee, 12, 30);
-  bunkerRoom(s, { w: 6, d: 7, h: 3.3, wall: '#e4e6e3', floor: '#b9bcbc', ceil: '#f2f2f0', seed: 13, z: -2 });
+  bunkerRoom(s, { w: 6, d: 7, h: 3.3, wall: '#e4e6e3', floor: '#b9bcbc', ceil: '#f2f2f0', seed: 13, z: -2, paint: '#c3c9c4' });
   for (let x = -2; x <= 2; x++) for (let z = 1; z >= -4; z--) part(s, new THREE.PlaneGeometry(0.85, 0.85), glow(0xffffff, 2.4), { p: [x * 1.15, 3.29, z * 1.1], r: [Math.PI / 2, 0, 0], o: 0, shadow: false });
   const sign = canvasTex(1024, 300, (g, W, Hh) => { g.fillStyle = '#d42a2a'; g.font = '128px Anton'; g.textAlign = 'center'; g.fillText('NE JAMAIS', W / 2, 128); g.fillText('ÉTEINDRE', W / 2, 270); });
   part(s, new THREE.PlaneGeometry(3.0, 0.88), new THREE.MeshStandardMaterial({ map: sign, transparent: true, roughness: 1 }), { p: [-0.55, 2.45, -5.48], o: 0 });
@@ -339,7 +378,7 @@ export function zBunker100({ withHero = true } = {}) {
   setShading('flat');
   const s = new THREE.Scene(); s.background = new THREE.Color(0x0c0a08);
   s.fog = new THREE.FogExp2(0x1a140e, 0.05);
-  bunkerRoom(s, { w: 8, d: 10, h: 6.5, wall: '#5e5a54', floor: '#4a4743', ceil: '#3a3834', seed: 100, z: 1 });
+  bunkerRoom(s, { w: 8, d: 10, h: 6.5, wall: '#5e5a54', floor: '#4a4743', ceil: '#3a3834', seed: 100, z: 1, paint: '#3e4a3c', paintH: 1.4 });
   const D = new THREE.Group(); D.position.set(0, 3.0, -3.9); s.add(D);
   const steel = soft(0x7a7c7e, { metalness: 0.35, roughness: 0.55 });
   part(D, new THREE.TorusGeometry(2.85, 0.28, 16, 72), soft(0x4a4c4e, { metalness: 0.3, roughness: 0.6 }), { o: 0.05 });
@@ -350,8 +389,17 @@ export function zBunker100({ withHero = true } = {}) {
   part(D, new THREE.TorusGeometry(0.75, 0.085, 12, 48), red, { p: [0, 0, 0.42], o: 0.03 });
   for (let i = 0; i < 3; i++) part(D, rbox(1.5, 0.09, 0.09, 0.03), red, { p: [0, 0, 0.42], r: [0, 0, (i * Math.PI) / 3], o: 0.02 });
   part(D, new THREE.CylinderGeometry(0.17, 0.17, 0.3, 24), red, { p: [0, 0, 0.35], r: [Math.PI / 2, 0, 0], o: 0.025 });
-  const num = canvasTex(512, 256, (g, W, Hh) => { g.fillStyle = 'rgba(0,0,0,0)'; g.fillRect(0, 0, W, Hh); g.fillStyle = '#e3b93a'; g.font = '220px Anton'; g.textAlign = 'center'; g.fillText('100', W / 2, 225); });
-  part(D, new THREE.PlaneGeometry(1.5, 0.75), new THREE.MeshStandardMaterial({ map: num, transparent: true, roughness: 0.8 }), { p: [0, 1.3, 0.205], o: 0 });
+  // numéro peint au pochoir sur une plaque sombre (lisible même sous le projecteur : contraste par la valeur, pas par la couleur)
+  const num = canvasTex(512, 256, (g, W, Hh) => {
+    g.fillStyle = '#2a2622'; g.fillRect(0, 0, W, Hh); g.strokeStyle = '#15110f'; g.lineWidth = 10; g.strokeRect(5, 5, W - 10, Hh - 10);
+    const R = rng(7); for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(255,255,255,${R() * 0.05})`; g.beginPath(); g.arc(R() * W, R() * Hh, 2 + R() * 14, 0, 7); g.fill(); }
+    g.font = '210px Anton'; g.textAlign = 'center'; g.lineJoin = 'round';
+    g.lineWidth = 14; g.strokeStyle = '#0d0b09'; g.strokeText('100', W / 2, 220); g.fillStyle = '#e8b52a'; g.fillText('100', W / 2, 220);
+    g.fillStyle = '#2a2622'; for (const x of [W / 2 - 118, W / 2 - 8, W / 2 + 100]) g.fillRect(x, 120, 16, 14);  // ponts du pochoir
+    for (let i = 0; i < 90; i++) { g.fillStyle = 'rgba(42,38,34,0.7)'; g.beginPath(); g.arc(R() * W, 40 + R() * 190, 1 + R() * 5, 0, 7); g.fill(); }  // peinture écaillée
+  });
+  part(D, rbox(1.62, 0.84, 0.04, 0.02), soft(0x2a2622), { p: [0, 1.3, 0.2], o: 0.012 });
+  part(D, new THREE.PlaneGeometry(1.56, 0.78), new THREE.MeshStandardMaterial({ map: num, roughness: 0.9 }), { p: [0, 1.3, 0.222], o: 0 });
   // bandes de danger et gravats
   const hz = canvasTex(512, 64, (g, W, Hh) => { g.fillStyle = '#d9a81e'; g.fillRect(0, 0, W, Hh); g.fillStyle = '#16130f'; for (let x = -64; x < W; x += 64) { g.beginPath(); g.moveTo(x, Hh); g.lineTo(x + 32, 0); g.lineTo(x + 64, 0); g.lineTo(x + 32, Hh); g.fill(); } });
   part(s, new THREE.PlaneGeometry(6, 0.5), mat(hz), { p: [0, 0.006, -2.6], r: [-Math.PI / 2, 0, 0], o: 0 });
@@ -359,7 +407,7 @@ export function zBunker100({ withHero = true } = {}) {
   for (let i = 0; i < 26; i++) { const sz = 0.06 + R() * 0.16; part(s, rbox(sz, sz * 0.7, sz, 0.01), soft(0x6a645c), { p: [(R() - 0.5) * 6, sz * 0.35, -3.3 + R() * 4], r: [0, R() * 3, 0], o: 0 }); }
   // lampe-cage au-dessus de la porte
   part(s, new THREE.SphereGeometry(0.18, 16, 12), glow(0xffd08a, 3.5), { p: [0, 6.25, -3.6], o: 0, shadow: false });
-  const lamp = new THREE.SpotLight(0xffc27a, 90, 14, 0.75, 0.6, 1.4); lamp.position.set(0, 6.1, -3.0); lamp.target.position.set(0, 1.5, -3.8); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 4; s.add(lamp, lamp.target);
+  const lamp = new THREE.SpotLight(0xffc27a, 45, 14, 0.75, 0.6, 1.4); lamp.position.set(0, 6.1, -3.0); lamp.target.position.set(0, 1.5, -3.8); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 4; s.add(lamp, lamp.target);
   const fill = new THREE.PointLight(0x6f8fb0, 6, 9, 1.6); fill.position.set(-2.5, 2, 3); s.add(fill);
   if (withHero) hero(s, { p: [0.95, 0, -0.6], ry: Math.PI + 0.25, scale: 0.95 });
   s.userData.door = D;
@@ -382,7 +430,7 @@ export function zRegistre({ withHero = true } = {}) {
   setShading('flat');
   const s = new THREE.Scene(); s.background = new THREE.Color(0x05080c);
   s.fog = new THREE.FogExp2(0x070b10, 0.04);
-  bunkerRoom(s, { w: 8, d: 9, h: 3.8, wall: '#2a3038', floor: '#20242a', ceil: '#1a1e24', seed: 8, z: 0.5 });
+  bunkerRoom(s, { w: 8, d: 9, h: 3.8, wall: '#2a3038', floor: '#20242a', ceil: '#1a1e24', seed: 8, z: 0.5, beams: false });
   const reg = canvasTex(1024, 620, (g, W, Hh) => {
     g.fillStyle = '#0a1a2a'; g.fillRect(0, 0, W, Hh);
     g.fillStyle = '#7fd8ff'; g.font = 'bold 44px monospace'; g.fillText('REGISTRE DES HABITANTS', 48, 70);

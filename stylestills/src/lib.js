@@ -24,7 +24,8 @@ export function makeGrad(levels, smooth = false) {
 }
 // Rampe d'ombrage des personnages. 'toon' = 3 aplats nets ; 'flat' = quasi plat, ombre très douce (style @novembreville).
 // outlineRef > 0 : contour d'épaisseur constante à l'écran, calibré à cette distance caméra (m) ; 0 = unités monde (historique).
-export const STYLE = { grad: makeGrad([165, 220, 255]), outlineRef: 0 };
+// litFace : le calque du visage reçoit la lumière de la scène comme la peau (vidéo HISTORIA) ; false = calque non éclairé (images fixes historiques).
+export const STYLE = { grad: makeGrad([165, 220, 255]), outlineRef: 0, litFace: false, faceGlow: 0.22 };
 export function setShading(mode) {
   STYLE.grad = mode === 'flat' ? makeGrad([205, 228, 246, 255, 255], true) : makeGrad([165, 220, 255]);
   for (const k of [...cache.keys()]) if (k[0] === 't') cache.delete(k);
@@ -206,8 +207,12 @@ export function head(parent, { r = 0.5, skin = 0xe9c9a6, p = [0, 0, 0], face, ea
   parent.add(g);
   part(g, new THREE.SphereGeometry(r, 64, 48), toon(skin), { o }).children[0].receiveShadow = false; // peau propre, sans ombres de mèches
   if (face) {
-    const m = new THREE.Mesh(new THREE.SphereGeometry(r * 1.004, 96, 64),
-      new THREE.MeshBasicMaterial({ map: faceTexture(face), transparent: true, toneMapped: false, depthWrite: false }));
+    const map = faceTexture(face);
+    // visage éclairé : même rampe que la peau + légère émission (les yeux restent lisibles de nuit sans « flotter » sur la tête)
+    const fmat = STYLE.litFace
+      ? new THREE.MeshToonMaterial({ map, gradientMap: STYLE.grad, transparent: true, depthWrite: false, emissive: 0xffffff, emissiveMap: map, emissiveIntensity: STYLE.faceGlow })
+      : new THREE.MeshBasicMaterial({ map, transparent: true, toneMapped: false, depthWrite: false });
+    const m = new THREE.Mesh(new THREE.SphereGeometry(r * 1.004, 96, 64), fmat);
     m.renderOrder = 2;
     g.add(m);
     g.userData.faceMesh = m;
