@@ -52,6 +52,15 @@ Planche de contrôle : `out/charte_visages_mix.png` (indice 25).
 On varie en priorité la coiffure (`curly`, `bowl`, `bun`, `spiky`, `ponytail`, `afro`, `bald`, `cap`, `bob`), puis la couleur de peau (`PALETTE.skins`), la taille (`scale` de 0,85 pour un enfant à 1,08 pour un adulte), les accessoires et la couleur du manteau.
 **Deux personnages d'une même scène ne partagent jamais la même coiffure et la même couleur de manteau.**
 
+**Moteur (phase B, `src/rig.js`)** : `character(parent, fiche)` construit un personnage articulé. La diversité vient des **proportions**, pas des couleurs.
+- Fiche : `{ body, register, skin, top, bottom, shoes, hairStyle, hairColor, face, traits }`. `body` = nom (`enfant`, `mince`, `corpulent`, `age`, `renard`, `creature`, `base`) ou objet de proportions : `headR`, `neck`, `torsoH`, rayons du tronc `hip` / `belly` / `chest` / `shoulder`, `depth`, `legLen`, `legR`, `footL`, `armLen`, `armR`, `handR`, `hunch` (dos voûté), `crouch` (genoux fléchis).
+- `traits` (animaux, créatures) : `ears` (`human`, `pointy`, `round`, `long`, `none`), `snout`, `horns`, `tail`, `spikes`, `claws`, `teeth`.
+- Articulations (groupes pivots) : `hips`, `spine`, `neck`, `head`, `shL/elL/haL`, `shR/elR/haR`, `hipL/knL/ftL`, `hipR/knR/ftR`, `tail`. `haL`/`haR` servent de points d'ancrage aux accessoires.
+- Animation : `setPose(rig, P)` (angles ajoutés à la pose de repos ; pieds à plat et bassin posé au sol automatiquement), `mixPose(a, b, t)`, `walk(phase)`, `POSES` (`salut`, `joie`, `poings`, `course`, `attaque`). Pas de cinématique inverse.
+- `human()` (build.js) reste inchangé pour les scènes existantes.
+- Limite connue : avec une tête de 0,5, un geste de bras d'enfant au-dessus ou devant la tête n'est pas lisible de face. Montrer ses gestes de profil ou de trois-quarts, ou jouer la tête et le corps.
+Planches : `out/b_silhouettes.png` (repos et action, tout en noir), `out/b_rotation_1.png`, `out/b_rotation_2.png` (face, trois-quarts, profil).
+
 ## 5. Lumière par genre
 | Genre | Ciel / fond | Lumière principale | Effets |
 |---|---|---|---|
