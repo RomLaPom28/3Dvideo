@@ -120,3 +120,15 @@ Vidéo test : la même (« ton ombre meurt »), limitée d'abord aux 30 premièr
 | P4 | `setTime(t)`, clés, capture, mix ; banc de mesure cloud vs PC | vidéo 30 s complète ; temps par image mesuré |
 | P5 | boucle de correction avec cache | « plan 7 plus sombre » ne refait que le plan 7 |
 | P6 | vidéo complète 2:46 | tokens comptés et comparés au tableau du §7 |
+
+## 9. Premier essai réel : « bunker » (16/12/2026)
+Référence US de 2:08 (53 plans), voix française de 1:45 fournie, musique fournie. Mode fidèle : l'audio dicte, la mise en scène suit la référence.
+| Étape | Mesure (cloud, 4 CPU, sans GPU) |
+|---|---|
+| `ingest` (copie, 2 transcriptions, coupes, planche) | ≈ 1 min 40, 0 token |
+| `story.json` | 58 plans calés au mot, écrits par Claude (script `mkstory.py` dans la session) |
+| Images clés (58) | 2 min 20 par tour ; 3 tours de correction de cadrage |
+| Aperçu animé 540×960 à 15 i/s (1 599 images) | 4 min 14 (≈ 0,6 s/image/cœur), montage 20 s |
+| Décors ajoutés à la bibliothèque | ville vue du ciel, coupe du sol, bus renversé (dehors, dedans), hôpital (souvenir, présent), couloir, salle de contrôle à écrans animés et alarme |
+Constat de performance : sans GPU, chaque image coûte ≈ 0,5 s de frais fixes (milliers d'appels de dessin) plus un coût proportionnel aux pixels ; l'occlusion ambiante double le temps. D'où un navigateur par cœur et deux profils (aperçu léger, final complet).
+Procédure réutilisable : `.claude/skills/historia/SKILL.md`. Code : `tools/historia.py`, `tools/render_shots.mjs`, `stylestills/src/historia/`.

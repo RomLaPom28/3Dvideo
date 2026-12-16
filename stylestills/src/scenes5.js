@@ -6,13 +6,13 @@ import { human, canvasTex, rbox, skyTex, INK, shade } from './build.js';
 import { townHouse, softLight, checker, mat } from './scenes2.js';
 import { face, hair } from './charte.js';
 
-const hard = (c, o = {}) => regMat(c, 'menace', o);
-const cam = (pos, look, fov, up) => { const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, 0.05, 400); if (up) c.up.set(...up); c.position.set(...pos); c.lookAt(...look); return c; };
-const onSphere = (r, lon, lat, k = 1) => [r * k * Math.sin(lon) * Math.cos(lat), r * k * Math.sin(lat), r * k * Math.cos(lon) * Math.cos(lat)];
-const POST = (bloom = 0.5) => ({ ao: 0.9, bloom, grain: 0.04 });
+export const hard = (c, o = {}) => regMat(c, 'menace', o);
+export const cam = (pos, look, fov, up) => { const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, 0.05, 400); if (up) c.up.set(...up); c.position.set(...pos); c.lookAt(...look); return c; };
+export const onSphere = (r, lon, lat, k = 1) => [r * k * Math.sin(lon) * Math.cos(lat), r * k * Math.sin(lat), r * k * Math.cos(lon) * Math.cos(lat)];
+export const POST = (bloom = 0.5) => ({ ao: 0.9, bloom, grain: 0.04 });
 
 // ---------- Le héros (« moi ») : gilet orange à bandes, pansement sur la joue ----------
-function heroFace(o) {
+export function heroFace(o) {
   const base = face(o);
   return (f) => {
     base(f);
@@ -24,7 +24,7 @@ function heroFace(o) {
     g.restore();
   };
 }
-function hero(s, { p = [0, 0, 0], ry = 0, scale = 1, mood = 'blase', look = [0, 0], armL, armR } = {}) {
+export function hero(s, { p = [0, 0, 0], ry = 0, scale = 1, mood = 'blase', look = [0, 0], armL, armR } = {}) {
   const r = human(s, { p, ry, scale, coat: 0xec7426, pants: 0x26324f, shoes: 0x2a2320, hair: 0x1b1714, hairStyle: 'spiky', seed: 5, buttons: false,
     armL, armR, face: heroFace({ mood, look }) });
   part(r.head, new THREE.SphereGeometry(0.52 * 1.035, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.5), toon(0x1b1714), { r: [-0.55, 0, 0], o: 0.025 });
@@ -33,7 +33,7 @@ function hero(s, { p = [0, 0, 0], ry = 0, scale = 1, mood = 'blase', look = [0, 
 }
 
 // ---------- Les zombies (registre menace) ----------
-const OUTFITS = [
+export const OUTFITS = [
   { shirt: 0x6f7680, tie: 0x3a2f6a },  // employé de bureau
   { shirt: 0xd4dc4a, band: 0x9aa0a6 },  // gilet de chantier
   { shirt: 0x2f5f8f },                  // sweat
@@ -41,8 +41,8 @@ const OUTFITS = [
   { shirt: 0x9a3a32 },                  // chemise rouge
   { shirt: 0x4a4038 },                  // manteau
 ];
-const ZSKINS = [0x8fa67a, 0x9aae84, 0x7f9a74, 0xa3ad86];
-function zombieFace(f) {
+export const ZSKINS = [0x8fa67a, 0x9aae84, 0x7f9a74, 0xa3ad86];
+export function zombieFace(f) {
   for (const sx of [-1, 1]) {
     f.ell(sx * 0.27, 0.0, 0.2, 0.17, 'rgba(38,50,32,0.7)');
     f.ell(sx * 0.27, 0.0, 0.135, 0.115, '#e6e2c4', INK, 0.035);
@@ -54,7 +54,7 @@ function zombieFace(f) {
   f.ell(-0.52, 0.32, 0.07, 0.05, 'rgba(70,92,52,0.55)');
   f.ell(0.15, 0.42, 0.05, 0.04, 'rgba(70,92,52,0.5)');
 }
-function zombie(parent, { p, ry = 0, scale = 1, seed = 1, outfit, skin, reach = true, eyes = 3 }) {
+export function zombie(parent, { p, ry = 0, scale = 1, seed = 1, outfit, skin, reach = true, eyes = 3 }) {
   const R = rng(seed);
   const o = outfit || OUTFITS[seed % OUTFITS.length];
   const sk = skin || ZSKINS[seed % ZSKINS.length];
@@ -106,7 +106,7 @@ function zombie(parent, { p, ry = 0, scale = 1, seed = 1, outfit, skin, reach = 
 }
 
 // Placement de figurants : tirage à graine avec distance minimale (jamais deux personnages imbriqués).
-function scatter(seed, n, { x = [-3, 3], z = [-14, -1], minD = 0.95, avoid = [] } = {}) {
+export function scatter(seed, n, { x = [-3, 3], z = [-14, -1], minD = 0.95, avoid = [] } = {}) {
   const R = rng(seed), pts = [];
   for (let t = 0; t < n * 40 && pts.length < n; t++) {
     const q = [x[0] + R() * (x[1] - x[0]), z[0] + R() * (z[1] - z[0])];
@@ -117,7 +117,7 @@ function scatter(seed, n, { x = [-3, 3], z = [-14, -1], minD = 0.95, avoid = [] 
 }
 
 // ---------- Rue de nuit ----------
-function street(s, { seed = 1 } = {}) {
+export function street(s, { seed = 1 } = {}) {
   s.background = skyTex('#05070f', '#1c2340', '#0b1024');
   s.fog = new THREE.FogExp2(0x121830, 0.038);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), soft(0x23252c)); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; s.add(ground);
@@ -165,7 +165,7 @@ export function zCloseup() {
 }
 
 // ---------- Bunkers ----------
-function concrete(base, w, h, seed = 1, { frost = 0, seams = true } = {}) {
+export function concrete(base, w, h, seed = 1, { frost = 0, seams = true } = {}) {
   return canvasTex(512, 512, (g, W, H) => {
     const R = rng(seed);
     g.fillStyle = base; g.fillRect(0, 0, W, H);
@@ -174,7 +174,7 @@ function concrete(base, w, h, seed = 1, { frost = 0, seams = true } = {}) {
     if (seams) { g.fillStyle = 'rgba(0,0,0,0.22)'; g.fillRect(0, H / 2, W, 3); g.fillRect(W / 2, 0, 3, H); g.fillRect(0, 0, W, 3); g.fillRect(0, 0, 3, H); }
   }, [w / 2.5, h / 2.5]);
 }
-function bunkerRoom(s, { w = 7, d = 10, h = 3.4, wall = '#8f949a', floor = '#6e7074', ceil = '#7a7e84', seed = 1, frost = 0, z = 0 }) {
+export function bunkerRoom(s, { w = 7, d = 10, h = 3.4, wall = '#8f949a', floor = '#6e7074', ceil = '#7a7e84', seed = 1, frost = 0, z = 0 }) {
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(concrete(floor, w, d, seed, { frost }))); fl.rotation.x = -Math.PI / 2; fl.position.z = z; fl.receiveShadow = true; s.add(fl);
   const ce = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat(concrete(ceil, w, d, seed + 1, { frost }))); ce.rotation.x = Math.PI / 2; ce.position.set(0, h, z); s.add(ce);
   const back = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat(concrete(wall, w, h, seed + 2, { frost }))); back.position.set(0, h / 2, z - d / 2); back.receiveShadow = true; s.add(back);
@@ -307,7 +307,7 @@ export function zBunker13() {
 }
 
 // 6. Bunker 47 : l'escalier sans fond (plongée verticale)
-export function zBunker47() {
+export function zBunker47({ withHero = true } = {}) {
   setShading('flat');
   const s = new THREE.Scene(); s.background = new THREE.Color(0x050403);
   s.fog = new THREE.FogExp2(0x0a0705, 0.055);
@@ -326,8 +326,8 @@ export function zBunker47() {
   for (let i = 0; i < 7; i++) { const a = i * 25 * da, L = new THREE.PointLight(0xffb870, 8, 7, 1.6); L.position.set(Math.cos(a) * 2.2, -i * 25 * dy + 1.6, Math.sin(a) * 2.2); s.add(L); }
   // le héros, quelques marches plus bas, qui regarde le vide
   const iH = 48, aH = iH * da, rH = 1.75;
-  const hh = hero(s, { p: [Math.cos(aH) * rH, -iH * dy + 0.06, Math.sin(aH) * rH], ry: Math.atan2(-Math.cos(aH), -Math.sin(aH)), mood: 'scared', look: [0, 0.8] });
-  hh.head.rotation.x = -0.75;
+  const hh = withHero && hero(s, { p: [Math.cos(aH) * rH, -iH * dy + 0.06, Math.sin(aH) * rH], ry: Math.atan2(-Math.cos(aH), -Math.sin(aH)), mood: 'scared', look: [0, 0.8] });
+  if (hh) hh.head.rotation.x = -0.75;
   const hl = new THREE.PointLight(0xffe2c0, 2.5, 5, 1.6); hl.position.set(Math.cos(aH) * 0.6, -iH * dy + 3.0, Math.sin(aH) * 0.6); s.add(hl);
   s.add(new THREE.HemisphereLight(0xffe2b0, 0x1a1208, 0.6));
   const top = new THREE.PointLight(0xfff0d8, 10, 8, 1.4); top.position.set(0.5, 2.5, 0.3); s.add(top);
@@ -335,7 +335,7 @@ export function zBunker47() {
 }
 
 // 7. Bunker 100 : la porte que personne n'a ouverte
-export function zBunker100() {
+export function zBunker100({ withHero = true } = {}) {
   setShading('flat');
   const s = new THREE.Scene(); s.background = new THREE.Color(0x0c0a08);
   s.fog = new THREE.FogExp2(0x1a140e, 0.05);
@@ -361,13 +361,14 @@ export function zBunker100() {
   part(s, new THREE.SphereGeometry(0.18, 16, 12), glow(0xffd08a, 3.5), { p: [0, 6.25, -3.6], o: 0, shadow: false });
   const lamp = new THREE.SpotLight(0xffc27a, 90, 14, 0.75, 0.6, 1.4); lamp.position.set(0, 6.1, -3.0); lamp.target.position.set(0, 1.5, -3.8); lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.radius = 4; s.add(lamp, lamp.target);
   const fill = new THREE.PointLight(0x6f8fb0, 6, 9, 1.6); fill.position.set(-2.5, 2, 3); s.add(fill);
-  hero(s, { p: [0.95, 0, -0.6], ry: Math.PI + 0.25, scale: 0.95 });
+  if (withHero) hero(s, { p: [0.95, 0, -0.6], ry: Math.PI + 0.25, scale: 0.95 });
+  s.userData.door = D;
   s.add(new THREE.HemisphereLight(0x8a7a6a, 0x1a1410, 0.6));
   return { scene: s, camera: cam([1.2, 0.7, 4.4], [0.1, 2.7, -3.5], 60), tag: 'Bunker 100', sub: 'Le <b>100</b>, personne ne l’a ouvert.', post: POST(0.6) };
 }
 
 // 8. La salle des écrans : le registre
-function camFeed(seed) {
+export function camFeed(seed) {
   return canvasTex(256, 172, (g, W, Hh) => {
     const R = rng(seed);
     const gr = g.createLinearGradient(0, 0, 0, Hh); gr.addColorStop(0, '#2a5a6a'); gr.addColorStop(1, '#0e2630'); g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
@@ -377,7 +378,7 @@ function camFeed(seed) {
     g.fillStyle = '#ff4a4a'; g.beginPath(); g.arc(W - 16, 16, 5, 0, 7); g.fill();
   });
 }
-export function zRegistre() {
+export function zRegistre({ withHero = true } = {}) {
   setShading('flat');
   const s = new THREE.Scene(); s.background = new THREE.Color(0x05080c);
   s.fog = new THREE.FogExp2(0x070b10, 0.04);
@@ -393,7 +394,7 @@ export function zRegistre() {
     g.fillStyle = '#ff6a6a'; g.fillText('BUNKER 100 ???       ? HAB.', 60, 140 + 9 * 46);
   });
   part(s, rbox(2.9, 1.85, 0.12, 0.03), soft(0x15181c), { p: [0, 2.2, -3.93], o: 0 });
-  part(s, new THREE.PlaneGeometry(2.75, 1.68), new THREE.MeshBasicMaterial({ map: reg, color: new THREE.Color(1.1, 1.1, 1.1) }), { p: [0, 2.2, -3.86], o: 0, shadow: false });
+  s.userData.screen = part(s, new THREE.PlaneGeometry(2.75, 1.68), new THREE.MeshBasicMaterial({ map: reg, color: new THREE.Color(1.1, 1.1, 1.1) }), { p: [0, 2.2, -3.86], o: 0, shadow: false });
   let k = 0;
   for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) {
     const x = -2.85 + c * 0.95, y = 0.95 + r * 0.62;
@@ -404,7 +405,7 @@ export function zRegistre() {
   part(s, rbox(5.6, 0.85, 0.9, 0.05), soft(0x2c323a), { p: [0, 0.43, -2.95], o: 0 });
   const R = rng(81), cols = [0x3aff8a, 0xff4a4a, 0xffd24a, 0x4ac8ff];
   for (let i = 0; i < 40; i++) part(s, rbox(0.07, 0.03, 0.05, 0.01), glow(cols[i % 4], 2.5), { p: [-2.6 + R() * 5.2, 0.87, -3.3 + R() * 0.6], o: 0, shadow: false });
-  hero(s, { p: [0.95, 0, -1.7], ry: Math.PI - 0.3 });
+  if (withHero) hero(s, { p: [0.95, 0, -1.7], ry: Math.PI - 0.3 });
   const scr = new THREE.PointLight(0x6fcfff, 14, 8, 1.5); scr.position.set(0, 2.2, -3.2); s.add(scr);
   const rim = new THREE.PointLight(0xff7a3a, 5, 6, 1.8); rim.position.set(2.5, 2.6, 0.5); s.add(rim);
   s.add(new THREE.HemisphereLight(0x3a5a7a, 0x0a0a0a, 0.7));

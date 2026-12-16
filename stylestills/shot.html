@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Anton;src:url(/stylestills/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2)}
+html,body{margin:0;background:#000;overflow:hidden}
+</style>
+<script type="importmap">{"imports":{"three":"/stylestills/node_modules/three/build/three.module.js","three/addons/":"/stylestills/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// Page de rendu d'un plan : ?prod=<id>&shot=<n>&w=1080. API pour tools/render_shots.mjs : __frame(t) → JPEG base64.
+import * as THREE from 'three';
+import { buildShot, makePost } from '/stylestills/src/historia/director.js';
+const q = new URLSearchParams(location.search);
+const W = +(q.get('w') || 1080), H = Math.round(W * 16 / 9);
+await document.fonts.load('40px Anton');
+const story = await (await fetch(`/productions/${q.get('prod')}/story.json`)).json();
+const shots = story.shots;
+const idx = shots.findIndex((s) => String(s.id) === q.get('shot'));
+const shot = shots[idx];
+shot.dur = (shots[idx + 1]?.t ?? story.end) - shot.t;
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H);
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
+r.shadowMap.enabled = true; r.shadowMap.type = THREE.VSMShadowMap;
+const S = buildShot(shot, { detail: +(q.get('detail') || 1) });
+if (S.post.exposure) r.toneMappingExposure = S.post.exposure;
+if (q.has('noao')) S.post.ao = 0; if (q.get('msaa')) S.post.msaa = +q.get('msaa'); if (q.get('shadow')) r.shadowMap.type = THREE.PCFSoftShadowMap; if (q.has('noshadow')) r.shadowMap.enabled = false;
+const comp = await makePost(r, S.scene, S.camera, S.post, W, H);
+const c = document.getElementById('c');
+window.__dur = shot.dur;
+window.__frame = (t, q = 0.9) => { S.update(t); comp.render(); return c.toDataURL('image/jpeg', q).slice(23); };
+window.__render = (t) => { S.update(t); comp.render(); }; window.__gl = r.getContext(); window.__info = () => { r.info.autoReset = false; r.info.reset(); comp.render(); return JSON.stringify(r.info.render); }; window.__ready = true;
+</script></body></html>
