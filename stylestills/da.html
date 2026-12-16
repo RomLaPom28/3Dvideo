@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Fraunces;font-weight:800;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-800-normal.woff2)}
+@font-face{font-family:Fraunces;font-weight:900;src:url(/node_modules/@fontsource/fraunces/files/fraunces-latin-900-normal.woff2)}
+html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
+</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><canvas id="c"></canvas>
+<script type="module">
+// Étude de direction artistique : ?sit=gros_plan|table|dehors&mode=A|B|C
+import * as THREE from 'three';
+import { buildDA, renderDA } from '/src/da/etude.js';
+await document.fonts.load('900 40px Fraunces'); await document.fonts.load('800 40px Fraunces');
+const q = new URLSearchParams(location.search);
+const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(1080, 1920);
+r.shadowMap.enabled = true; r.shadowMap.type = q.get('mode') === 'A' ? THREE.PCFSoftShadowMap : THREE.VSMShadowMap;
+const S = buildDA(q.get('sit'), q.get('mode'));
+await renderDA(r, S, 1080, 1920);
+window.__done = true;
+</script></body></html>
