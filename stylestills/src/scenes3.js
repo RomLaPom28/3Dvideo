@@ -147,7 +147,7 @@ export function scenePets() {
 }
 
 // ============ Scène : la vague, le bateau et le requin ============
-function boat(parent, p, ry = 0) {
+export function boat(parent, p, ry = 0) {
   const g = new THREE.Group(); g.position.set(...p); g.rotation.y = ry; parent.add(g);
   const sh = new THREE.Shape();
   sh.moveTo(-1.5, 0.75); sh.lineTo(1.7, 0.95); sh.quadraticCurveTo(1.3, 0.1, 0.6, 0.0); sh.lineTo(-1.2, 0.05); sh.quadraticCurveTo(-1.5, 0.2, -1.5, 0.75);

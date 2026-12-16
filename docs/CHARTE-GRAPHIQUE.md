@@ -7,6 +7,19 @@ Le genre (drame, joie, horreur, magie, SF) se règle **uniquement par la lumièr
 Code : `stylestills/src/` (`charte.js` pour les visages et les coiffures, `lib.js` et `build.js` pour les briques, `scenes2.js` et `scenes3.js` pour les exemples).
 Planches de référence : `stylestills/out/charte_expressions.png`, `charte_personnages.png`.
 
+## 0. Trois registres de dessin, une seule grammaire
+La v1 dessinait tout ce qui vit avec les mêmes yeux ronds : un dragon ou un requin y perdaient toute menace. Erreur corrigée.
+**Ce qui ne change jamais** : contour noir, étalonnage, lumière de cinéma, textes. **Ce qui change** : le dessin, selon le rôle dans l'histoire.
+
+| Registre | Pour | Yeux | Bouche | Silhouette | Ombrage | Lumière |
+|---|---|---|---|---|---|---|
+| **Doux** | humains, animaux familiers, alliés | grands, ronds, reflets | dessinée, petite | rondes, en boules | quasi plat (`flat`) | de face, douce |
+| **Merveilleux** | créatures magiques, esprits | en amande, lumineux, sans pupille ronde | discrète ou absente | élancée, courbes | doux + halo (bloom) | contre-jour coloré |
+| **Menace** | monstres, prédateurs, zombies | petits, fendus ou noirs, ou lumineux ; jamais de joues roses | dents en 3D, gueule ouverte, gencives | pointue : cornes, épines, griffes, membres trop longs | dur (`HARD`, 3 aplats contrastés) | par en dessous ou en contre-jour, couleurs opposées (feu / nuit) |
+
+Règle d'or : **la menace est toujours plus grande que l'humain dans le cadre**. Caméra basse, grand angle, l'humain mignon au premier plan. C'est le contraste entre le mignon et l'effrayant qui fait peur (même principe que @horrorchoice5).
+Exemples : `13_dragon_menace.png`, `14_requin_menace.png` (code dans `src/scenes4.js`).
+
 ## 1. Les « acteurs » : contour noir, ombrage quasi plat
 Sont des acteurs : les personnages, les animaux, les créatures, et les véhicules ou objets héros (bateau, fusée, astéroïde, planète).
 - `setShading('flat')` : l'ombre est à peine visible, la couleur reste franche.

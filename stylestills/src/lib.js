@@ -13,7 +13,7 @@ export function rng(seed) {
   };
 }
 
-function makeGrad(levels, smooth = false) {
+export function makeGrad(levels, smooth = false) {
   const d = new Uint8Array(levels.flatMap((v) => [v, v, v, 255]));
   const t = new THREE.DataTexture(d, levels.length, 1, THREE.RGBAFormat);
   t.minFilter = t.magFilter = smooth ? THREE.LinearFilter : THREE.NearestFilter;
