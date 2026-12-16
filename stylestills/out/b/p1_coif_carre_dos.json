@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « carre » · Dos",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": -1,
-     "lum_fond": 0.77,
-     "lum_perso": 0.36,
-     "ecart_couleur": 63
+     "lum_fond": 0.75,
+     "lum_perso": 0.47,
+     "ecart_couleur": 27
     }
-   ]
+   ],
+   "vide_haut": 0.16,
+   "vide_bas": 0,
+   "couverture": 0.6
   }
  },
  "temps_ms": {
-  "construction": 1621,
-  "rendu": 3664,
-  "controle": 5829,
-  "total_page": 13147
+  "construction": 2808,
+  "rendu": 14446,
+  "controle": 1615,
+  "total_page": 22995
  }
 }

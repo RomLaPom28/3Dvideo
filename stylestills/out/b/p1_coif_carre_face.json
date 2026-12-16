@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « carre » · Face",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 1,
-     "lum_fond": 0.8,
-     "lum_perso": 0.54,
-     "ecart_couleur": 30
+     "lum_fond": 0.7,
+     "lum_perso": 0.49,
+     "ecart_couleur": 20
     }
-   ]
+   ],
+   "vide_haut": 0.16,
+   "vide_bas": 0,
+   "couverture": 0.59
   }
  },
  "temps_ms": {
-  "construction": 315,
-  "rendu": 6045,
-  "controle": 6704,
-  "total_page": 15295
+  "construction": 3506,
+  "rendu": 5781,
+  "controle": 7838,
+  "total_page": 21576
  }
 }

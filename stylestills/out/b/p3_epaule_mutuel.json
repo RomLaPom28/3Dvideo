@@ -1,20 +1,24 @@
 {
- "id": "p3_epaule_pres",
+ "id": "p3_epaule_mutuel",
  "phase": 3,
- "titre": "Se tenir par les épaules, main sur l’épaule proche (rue)",
+ "titre": "Main sur l’épaule proche, les deux (rue)",
  "W": 1080,
  "H": 1920,
  "params": {
-  "titre": "Se tenir par les épaules, main sur l’épaule proche (rue)",
+  "titre": "Main sur l’épaule proche, les deux (rue)",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
-    -0.02,
-    1.679,
-    4.658
+    -0.012,
+    1.431,
+    5.11
    ],
-   "fov": 36
+   "fov": 32
   },
   "personnages": [
    {
@@ -34,33 +38,38 @@
      "couleur": 13214287
     },
     "p": [
-     -0.32,
+     -0.33,
      0.08,
      0.4
     ],
-    "ry": 0.12,
+    "ry": 0.15,
     "expr": "rire",
     "teinte": "#ffffff"
    },
    {
     "nom": "Hugo",
     "morpho": "mince",
+    "ajuste": {
+     "jambe": 1.95,
+     "tronc": 2.25,
+     "bras": 2.05
+    },
     "peau": 14264190,
     "coiffure": "raie",
     "cheveux": 2760216,
     "haut": {
      "type": "costume",
-     "couleur": 5924984,
-     "cravate": 9316906
+     "couleur": 4150905,
+     "cravate": 12073259
     },
-    "bas": 4871780,
+    "bas": 3095116,
     "chaussures": 2761504,
     "p": [
-     0.3,
+     0.33,
      0.08,
-     0.4
+     0.35
     ],
-    "ry": -0.12,
+    "ry": -0.15,
     "expr": "joie",
     "teinte": "#ffffff"
    }
@@ -76,35 +85,38 @@
    "personnages": [
     {
      "nom": "Malo",
-     "visible": 0.99,
-     "distance": 4.26,
-     "tete_px": 208,
-     "oeil_px": 83,
-     "contour_px": 10.4,
+     "visible": 1,
+     "distance": 4.67,
+     "tete_px": 215,
+     "oeil_px": 86,
+     "contour_px": 10.8,
      "face": 1,
-     "lum_fond": 0.51,
-     "lum_perso": 0.45,
-     "ecart_couleur": 16
+     "lum_fond": 0.54,
+     "lum_perso": 0.37,
+     "ecart_couleur": 28
     },
     {
      "nom": "Hugo",
-     "visible": 0.96,
-     "distance": 4.26,
-     "tete_px": 194,
-     "oeil_px": 78,
-     "contour_px": 9.7,
+     "visible": 0.99,
+     "distance": 4.73,
+     "tete_px": 198,
+     "oeil_px": 79,
+     "contour_px": 9.9,
      "face": 1,
      "lum_fond": 0.58,
-     "lum_perso": 0.4,
-     "ecart_couleur": 19
+     "lum_perso": 0.28,
+     "ecart_couleur": 39
     }
-   ]
+   ],
+   "vide_haut": 0.1,
+   "vide_bas": 0.18,
+   "couverture": 0.35
   }
  },
  "temps_ms": {
-  "construction": 2731,
-  "rendu": 17641,
-  "controle": 4075,
-  "total_page": 27216
+  "construction": 14207,
+  "rendu": 15574,
+  "controle": 5444,
+  "total_page": 44167
  }
 }

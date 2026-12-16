@@ -208,10 +208,12 @@ def main():
     VT = ['manteau', 'pull', 'robe', 'gilet', 'costume', 'salopette']
     sheets.append(grid('1c_vetements', 'Phase 1 · Vêtements', 'Même morphologie adulte ; détails (boutons, bandes, col, cravate, bretelles) peints sur le tronc.',
                        [[f'p1_vet_{c}_{v}' for v in ['face', 'trois_quarts', 'dos']] for c in VT], 3, ['Face', 'Trois-quarts', 'Dos'], VT))
-    sheets.append(grid('1d_visage_profil', 'Phase 1 · Visage de trois-quarts et de profil',
-                       'Gauche : visage collé à la tête (projection plane). Droite : le visage glisse de 35 % vers la caméra (triche de dessin animé).',
-                       [['p1_profil_sans_trois_quarts', 'p1_profil_triche_trois_quarts'], ['p1_profil_sans_profil', 'p1_profil_triche_profil']], 2,
-                       ['Visage fixe', 'Visage qui suit la caméra'], ['Trois-quarts', 'Profil'], tile_w=560))
+    RA = [0, 30, 45, 60, 90, 135]
+    sheets.append(grid('1d_visage_rotation', 'Phase 1 · Visage tourné vers la caméra, 6 angles',
+                       'Corps de face (0°) à trois-quarts dos (135°). Ligne 1 : rien. Ligne 2 : ancien calque qui glisse de 35 % (le visage se décolle '
+                       'de la coiffure). Ligne 3 : la tête entière tourne de 50 % de l’écart, 34° au plus, pupilles compensées (méthode retenue).',
+                       [[f'p1_rot_{m}_{a}' for a in RA] for m in ['fixe', 'glisse', 'tete']], 6, [f'{a}°' for a in RA],
+                       ['Fixe', 'Glisse\n(ancien)', 'Tête\n(retenu)']))
     E = ['neutre', 'joie', 'tristesse', 'colere', 'peur', 'surprise', 'degout', 'rire', 'pleurs', 'mefiance', 'determination', 'panique']
     EL = ['Neutre', 'Joie', 'Tristesse', 'Colère', 'Peur', 'Surprise', 'Dégoût', 'Rire', 'Pleurs', 'Méfiance', 'Détermination', 'Panique']
     lab = lambda i, r: EL[E.index(i.split('_')[-1])] if i.split('_')[-1] in E else r['titre']
@@ -221,12 +223,13 @@ def main():
                        [[f'p2_pm_{e}' for e in E[k:k + 4]] for k in range(0, 12, 4)], 4, label_fn=lab))
     sheets.append(grid('2c_expressions_morphologies', 'Phase 2 · Mêmes expressions sur 5 morphologies', 'Joie, colère, pleurs : le visage garde ses proportions quelle que soit la taille de tête.',
                        [[f'p2_morph_{m}_{e}' for e in ['joie', 'colere', 'pleurs']] for m in M], 3, ['Joie', 'Colère', 'Pleurs'], M))
-    S3 = ['p3_discussion', 'p3_table', 'p3_cinq', 'p3_epaule_loin', 'p3_epaule_pres', 'p3_objet', 'p3_assis']
+    S3 = ['p3_discussion', 'p3_table', 'p3_cinq', 'p3_epaule_face', 'p3_epaule_trois_quarts', 'p3_epaule_mutuel', 'p3_objet', 'p3_assis', 'p3_assis_profil']
     tl = lambda i, r: r['titre'].split(' (')[0]
     L3 = {'p3_discussion': '2 qui discutent', 'p3_table': '3 autour d’une table', 'p3_cinq': '5 dans une pièce',
-          'p3_epaule_loin': 'Épaules (main loin)', 'p3_epaule_pres': 'Épaules (main près)', 'p3_objet': 'Tenir un objet', 'p3_assis': 'Assise sur une chaise'}
+          'p3_epaule_face': 'Épaule proche, face', 'p3_epaule_trois_quarts': 'Épaule proche, 3/4', 'p3_epaule_mutuel': 'Épaule proche, les deux',
+          'p3_objet': 'Tenir un objet', 'p3_assis': 'Assise, trois-quarts', 'p3_assis_profil': 'Assise, presque profil'}
     sheets.append(grid('3_scenes', 'Phase 3 · Scènes à plusieurs personnages', 'Chevauchements, proportions entre morphologies, accessoires, poses assises et contacts (épaules, objets).',
-                       [S3[:4], S3[4:]], 4, label_fn=lambda i, r: L3[i]))
+                       [S3[:3], S3[3:6], S3[6:]], 3, label_fn=lambda i, r: L3[i] + (f" · vide {round(100 * (r['qa']['mesures'].get('vide_haut', 0) + r['qa']['mesures'].get('vide_bas', 0)))} %" if len(r['params']['personnages']) > 1 else '')))
     sheets.append(grid('4a_decors', 'Phase 4 · Décors', 'Cuisine, salon, rue, chambre, rue de nuit, chambre de nuit. Un personnage pour l’échelle.',
                        [['p4_cuisine', 'p4_salon', 'p4_rue'], ['p4_chambre', 'p4_nuit', 'p4_chambre_nuit']], 3, label_fn=tl))
     sheets.append(grid('4b_matieres', 'Phase 4 · Matières sous trois lumières', 'Bois, métal, tissu, verre, béton, plastique : rendu mat et doux, volumes chanfreinés.',

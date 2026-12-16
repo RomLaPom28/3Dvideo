@@ -1,20 +1,24 @@
 {
  "id": "p3_discussion",
  "phase": 3,
- "titre": "Deux personnages qui discutent (salon)",
+ "titre": "Deux personnages qui discutent, étagés, plan américain (salon)",
  "W": 1080,
  "H": 1920,
  "params": {
-  "titre": "Deux personnages qui discutent (salon)",
+  "titre": "Deux personnages qui discutent, étagés, plan américain (salon)",
   "ambiance": "interieur",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
-    0,
-    2.257,
-    6.91
+    0.011,
+    2.335,
+    4.641
    ],
-   "fov": 36
+   "fov": 34
   },
   "personnages": [
    {
@@ -34,14 +38,14 @@
      "couleur": 13214287
     },
     "p": [
-     -0.5,
+     -0.2,
      0,
-     0.5
+     0.95
     ],
-    "ry": 0.75,
+    "ry": 0.7,
     "expr": "parle",
     "regard": [
-     0.7,
+     0.6,
      0
     ],
     "pose": {
@@ -72,11 +76,11 @@
     "collants": 2763317,
     "chaussures": 2761504,
     "p": [
-     0.5,
+     0.24,
      0,
-     0.45
+     -0.55
     ],
-    "ry": -0.75,
+    "ry": -0.45,
     "expr": "mefiance",
     "pose": {
      "shL": [
@@ -111,34 +115,37 @@
     {
      "nom": "Malo",
      "visible": 1,
-     "distance": 6.41,
-     "tete_px": 138,
-     "oeil_px": 55,
-     "contour_px": 6.9,
-     "face": 0.78,
-     "lum_fond": 0.34,
-     "lum_perso": 0.4,
-     "ecart_couleur": 19
+     "distance": 3.75,
+     "tete_px": 251,
+     "oeil_px": 100,
+     "contour_px": 12.6,
+     "face": 0.93,
+     "lum_fond": 0.21,
+     "lum_perso": 0.34,
+     "ecart_couleur": 40
     },
     {
      "nom": "Inès",
-     "visible": 1,
-     "distance": 6.46,
-     "tete_px": 137,
-     "oeil_px": 55,
-     "contour_px": 6.9,
-     "face": 0.78,
-     "lum_fond": 0.42,
-     "lum_perso": 0.3,
-     "ecart_couleur": 23
+     "visible": 0.77,
+     "distance": 5.16,
+     "tete_px": 183,
+     "oeil_px": 73,
+     "contour_px": 9.1,
+     "face": 0.97,
+     "lum_fond": 0.15,
+     "lum_perso": 0.34,
+     "ecart_couleur": 41
     }
-   ]
+   ],
+   "vide_haut": 0.07,
+   "vide_bas": 0.11,
+   "couverture": 0.38
   }
  },
  "temps_ms": {
-  "construction": 1818,
-  "rendu": 8855,
-  "controle": 6236,
-  "total_page": 20448
+  "construction": 12282,
+  "rendu": 16305,
+  "controle": 7990,
+  "total_page": 39174
  }
 }

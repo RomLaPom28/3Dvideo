@@ -7,12 +7,12 @@
  "params": {
   "titre": "Hugo (Adulte mince) · Dos",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
-    1.109,
-    5.806
+    0.956,
+    5.023
    ],
    "fov": 22
   },
@@ -20,15 +20,20 @@
    {
     "nom": "Hugo",
     "morpho": "mince",
+    "ajuste": {
+     "jambe": 1.95,
+     "tronc": 2.25,
+     "bras": 2.05
+    },
     "peau": 14264190,
     "coiffure": "raie",
     "cheveux": 2760216,
     "haut": {
      "type": "costume",
-     "couleur": 5924984,
-     "cravate": 9316906
+     "couleur": 4150905,
+     "cravate": 12073259
     },
-    "bas": 4871780,
+    "bas": 3095116,
     "chaussures": 2761504,
     "ry": 3.141592653589793,
     "expr": "neutre",
@@ -41,8 +46,8 @@
    }
   ],
   "vue": "dos",
-  "hauteur_m": 2.07,
-  "tetes": 3.7
+  "hauteur_m": 1.77,
+  "tetes": 3.17
  },
  "qa": {
   "issues": [],
@@ -51,22 +56,25 @@
     {
      "nom": "Hugo",
      "visible": 1,
-     "distance": 5.81,
-     "tete_px": 134,
-     "oeil_px": 54,
-     "contour_px": 6.7,
-     "face": -0.99,
-     "lum_fond": 0.83,
-     "lum_perso": 0.29,
-     "ecart_couleur": 54
+     "distance": 5.02,
+     "tete_px": 155,
+     "oeil_px": 62,
+     "contour_px": 7.7,
+     "face": -1,
+     "lum_fond": 0.76,
+     "lum_perso": 0.24,
+     "ecart_couleur": 61
     }
-   ]
+   ],
+   "vide_haut": 0.1,
+   "vide_bas": 0.01,
+   "couverture": 0.21
   }
  },
  "temps_ms": {
-  "construction": 386,
-  "rendu": 6798,
-  "controle": 6225,
-  "total_page": 16533
+  "construction": 640,
+  "rendu": 11178,
+  "controle": 11158,
+  "total_page": 23777
  }
 }

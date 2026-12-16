@@ -1,0 +1,122 @@
+{
+ "id": "p3_epaule_trois_quarts",
+ "phase": 3,
+ "titre": "Main sur l’épaule proche, vue de trois-quarts (rue)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Main sur l’épaule proche, vue de trois-quarts (rue)",
+  "ambiance": "jour",
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
+  "camera": {
+   "position": [
+    -2.566,
+    1.45,
+    4.542
+   ],
+   "fov": 32
+  },
+  "personnages": [
+   {
+    "nom": "Malo",
+    "morpho": "adulte",
+    "peau": 15321510,
+    "coiffure": "piques",
+    "cheveux": 2365972,
+    "haut": {
+     "type": "manteau",
+     "couleur": 6126170,
+     "boutons": "#2b2420"
+    },
+    "bas": 3025450,
+    "chaussures": 3811874,
+    "echarpe": {
+     "couleur": 13214287
+    },
+    "p": [
+     -0.33,
+     0.08,
+     0.4
+    ],
+    "ry": 0.15,
+    "expr": "rire",
+    "teinte": "#ffffff"
+   },
+   {
+    "nom": "Hugo",
+    "morpho": "mince",
+    "ajuste": {
+     "jambe": 1.95,
+     "tronc": 2.25,
+     "bras": 2.05
+    },
+    "peau": 14264190,
+    "coiffure": "raie",
+    "cheveux": 2760216,
+    "haut": {
+     "type": "costume",
+     "couleur": 4150905,
+     "cravate": 12073259
+    },
+    "bas": 3095116,
+    "chaussures": 2761504,
+    "p": [
+     0.33,
+     0.08,
+     0.35
+    ],
+    "ry": -0.15,
+    "expr": "joie",
+    "teinte": "#ffffff"
+   }
+  ],
+  "portee": {
+   "malo": true,
+   "hugo": null
+  }
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Malo",
+     "visible": 1,
+     "distance": 4.66,
+     "tete_px": 216,
+     "oeil_px": 86,
+     "contour_px": 10.8,
+     "face": 0.95,
+     "lum_fond": 0.51,
+     "lum_perso": 0.37,
+     "ecart_couleur": 18
+    },
+    {
+     "nom": "Hugo",
+     "visible": 0.98,
+     "distance": 5.06,
+     "tete_px": 185,
+     "oeil_px": 74,
+     "contour_px": 9.3,
+     "face": 0.97,
+     "lum_fond": 0.56,
+     "lum_perso": 0.28,
+     "ecart_couleur": 39
+    }
+   ],
+   "vide_haut": 0.1,
+   "vide_bas": 0.17,
+   "couverture": 0.31
+  }
+ },
+ "temps_ms": {
+  "construction": 10386,
+  "rendu": 13920,
+  "controle": 8304,
+  "total_page": 46048
+ }
+}

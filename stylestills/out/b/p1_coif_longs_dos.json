@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « longs » · Dos",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -50,15 +50,18 @@
      "face": -1,
      "lum_fond": 0.8,
      "lum_perso": 0.08,
-     "ecart_couleur": 75
+     "ecart_couleur": 76
     }
-   ]
+   ],
+   "vide_haut": 0.16,
+   "vide_bas": 0,
+   "couverture": 0.73
   }
  },
  "temps_ms": {
-  "construction": 1418,
-  "rendu": 9335,
-  "controle": 2377,
-  "total_page": 14997
+  "construction": 5067,
+  "rendu": 16033,
+  "controle": 3253,
+  "total_page": 26623
  }
 }

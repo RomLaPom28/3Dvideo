@@ -7,12 +7,12 @@
  "params": {
   "titre": "Léa (Enfant) · Trois-quarts",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
-    0.665,
-    3.522
+    0.662,
+    3.51
    ],
    "fov": 22
   },
@@ -43,8 +43,8 @@
    }
   ],
   "vue": "trois_quarts",
-  "hauteur_m": 1.21,
-  "tetes": 2.42
+  "hauteur_m": 1.2,
+  "tetes": 2.41
  },
  "qa": {
   "issues": [],
@@ -53,22 +53,25 @@
     {
      "nom": "Léa",
      "visible": 1,
-     "distance": 3.52,
-     "tete_px": 197,
+     "distance": 3.51,
+     "tete_px": 198,
      "oeil_px": 79,
      "contour_px": 9.9,
      "face": 0.71,
-     "lum_fond": 0.8,
-     "lum_perso": 0.57,
-     "ecart_couleur": 23
+     "lum_fond": 0.73,
+     "lum_perso": 0.55,
+     "ecart_couleur": 28
     }
-   ]
+   ],
+   "vide_haut": 0.1,
+   "vide_bas": 0,
+   "couverture": 0.28
   }
  },
  "temps_ms": {
-  "construction": 293,
-  "rendu": 4809,
-  "controle": 9262,
-  "total_page": 15067
+  "construction": 541,
+  "rendu": 12133,
+  "controle": 12563,
+  "total_page": 25934
  }
 }

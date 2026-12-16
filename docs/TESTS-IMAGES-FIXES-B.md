@@ -89,3 +89,22 @@ Le poste dominant est le contexte relu (1,75 M), qui dépend de la longueur de l
 Hors de ce cas simple, une coiffure ou un vêtement nouveau demande du code (estimé 30 à 60 min de travail assisté et 20 à 50 k jetons de sortie, confiance faible).
 
 Coût total de cette phase de tests (de votre message à la livraison, ≈ 1 h) : 78 appels, 181 k jetons de sortie, 348 k écrits en cache, 19,4 M relus en cache.
+
+## 6. Corrections après validation de la direction B (2e passe, 16/12/2026)
+
+Planche de synthèse : `deliveries/tests_images_fixes/planche_validation_corrections.jpg` (`python3 stylestills/tests/planche_validation_b.py`, images « avant » lues dans git au commit 5acdc47).
+Planches régénérées : 1a, 1b (×2), 1d (remplacée par `1d_visage_rotation`), 2a, 2b, 3, 5b. Les planches 1c, 2c, 4a, 4b, 5a et 6 n'ont **pas** été régénérées : elles montrent encore les anciennes coiffures et l'ancien visage glissant.
+Contrôle automatique sur les 114 images refaites : 0 erreur ; alertes restantes : table et salon à 5 (vide 39 et 40 %), corps latéraux coupés à table, nuit et distances (inchangées).
+
+| # | Correction | Code | Résultat mesuré |
+|---|---|---|---|
+| 1 | Groupes 9:16 : étagement en profondeur, plongée, plan américain (`cadrerGroupe` : `coupe`, `cotes: 'tete'`, têtes calées en haut) ; règle de contrôle « sol + plafond vides ≤ 35 % » | tests.js, controle.js | vide : discussion 18 %, objet 27 %, foule 26 %, épaules 28 %, table 39 %, salon à 5 : 40 % |
+| 2 | Contact : `mainSurEpaule` (épaule proche, main hors de la sphère de la tête) ; épaule opposée abandonnée | perso.js | 3 variantes (face, 3/4, les deux) sans défaut |
+| 3 | Assise : chaise libre, vue 3/4 côté ouvert ou presque profil ; contrôle par rayon caméra → bassin/genoux (meuble = alerte, sauf à table) | tests.js, controle.js | 2/2 sans défaut |
+| 4 | Coiffures : calotte modelée (épaisseur effilée vers une ligne d'implantation : front, pattes, oreille, nuque), frange découpée en mèches, raie en sillon ; chauve = couronne continue festonnée | perso.js | 36 vues sans défaut |
+| 5 | Dégoût : yeux plissés détournés, nez froncé, rictus asymétrique sur dents serrées, teint verdâtre | perso.js | — (jugement visuel) |
+| 6 | Contraste : mesure restreinte aux pixels de vêtement ; `assurerContraste` éclaircit/assombrit le vêtement et refait le rendu tant que ΔE < 16 ; costume de Hugo bleu ardoise | controle.js, b.html, tests.js | ΔE min salon à 5 : 7 → 19 ; foule : 9 → 31 ; aucune correction automatique n'a été nécessaire après le changement de palette |
+| 7 | Hugo : `ajuste { jambe 1,95, tronc 2,25, bras 2,05 }` | tests.js | 2,07 m / 3,7 têtes → 1,77 m / 3,17 têtes |
+| 8 | Visage vers la caméra : la tête entière tourne (50 % de l'écart, 0,6 rad max), pupilles compensées ; l'ancien glissement du calque reste disponible (`methode: 'glisse'`) | perso.js | grille 3 méthodes × 6 angles (planche 1d) |
+
+Limite géométrique (point 1) : en 9:16, le recul est fixé par la largeur des têtes. Le cadre ne se remplit que si la largeur des têtes reste sous ≈ 0,56 × la hauteur utile (des têtes à la coupe). Trois personnes assises à une table ou cinq sur un canapé dépassent ce rapport ; la plongée forte (testée à 44°) rapproche du seuil mais écrase la scène en vue de dessus. Options restantes : couper partiellement une tête en bord de cadre, ou découper la scène en deux plans.

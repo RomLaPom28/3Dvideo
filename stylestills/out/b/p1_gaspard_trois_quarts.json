@@ -7,7 +7,7 @@
  "params": {
   "titre": "Gaspard (Colosse (morphologie originale)) · Trois-quarts",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -58,17 +58,20 @@
      "oeil_px": 56,
      "contour_px": 7,
      "face": 0.7,
-     "lum_fond": 0.83,
-     "lum_perso": 0.45,
-     "ecart_couleur": 59
+     "lum_fond": 0.78,
+     "lum_perso": 0.51,
+     "ecart_couleur": 62
     }
-   ]
+   ],
+   "vide_haut": 0.08,
+   "vide_bas": 0,
+   "couverture": 0.31
   }
  },
  "temps_ms": {
-  "construction": 368,
-  "rendu": 10912,
-  "controle": 1721,
-  "total_page": 16040
+  "construction": 506,
+  "rendu": 12508,
+  "controle": 10002,
+  "total_page": 28753
  }
 }

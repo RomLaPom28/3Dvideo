@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « longs » · Trois-quarts",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -34,7 +34,15 @@
    }
   ],
   "coiffure": "longs",
-  "vue": "trois_quarts"
+  "vue": "trois_quarts",
+  "contraste": [
+   {
+    "nom": "longs",
+    "ecart_initial": 10,
+    "valeur_vetement": 0.7,
+    "ecart_final": 20
+   }
+  ]
  },
  "qa": {
   "issues": [],
@@ -48,17 +56,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 0.71,
-     "lum_fond": 0.81,
+     "lum_fond": 0.6,
      "lum_perso": 0.4,
-     "ecart_couleur": 40
+     "ecart_couleur": 20
     }
-   ]
+   ],
+   "vide_haut": 0.16,
+   "vide_bas": 0,
+   "couverture": 0.63
   }
  },
  "temps_ms": {
-  "construction": 428,
-  "rendu": 10341,
-  "controle": 1192,
-  "total_page": 15407
+  "construction": 1744,
+  "rendu": 6856,
+  "controle": 11808,
+  "total_page": 23050
  }
 }

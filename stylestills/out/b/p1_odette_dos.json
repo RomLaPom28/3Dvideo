@@ -7,12 +7,12 @@
  "params": {
   "titre": "Odette (Personne âgée) · Dos",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
-    0.937,
-    4.922
+    0.94,
+    4.938
    ],
    "fov": 22
   },
@@ -51,7 +51,7 @@
   ],
   "vue": "dos",
   "hauteur_m": 1.74,
-  "tetes": 2.99
+  "tetes": 3
  },
  "qa": {
   "issues": [],
@@ -60,22 +60,25 @@
     {
      "nom": "Odette",
      "visible": 1,
-     "distance": 5.11,
-     "tete_px": 158,
+     "distance": 5.13,
+     "tete_px": 157,
      "oeil_px": 63,
      "contour_px": 7.9,
      "face": -0.99,
-     "lum_fond": 0.79,
-     "lum_perso": 0.46,
-     "ecart_couleur": 36
+     "lum_fond": 0.73,
+     "lum_perso": 0.27,
+     "ecart_couleur": 60
     }
-   ]
+   ],
+   "vide_haut": 0.1,
+   "vide_bas": 0.01,
+   "couverture": 0.26
   }
  },
  "temps_ms": {
-  "construction": 443,
-  "rendu": 6155,
-  "controle": 7363,
-  "total_page": 15631
+  "construction": 4662,
+  "rendu": 14733,
+  "controle": 1177,
+  "total_page": 24165
  }
 }

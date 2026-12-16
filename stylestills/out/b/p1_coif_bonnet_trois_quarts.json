@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « bonnet » · Trois-quarts",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 0.71,
-     "lum_fond": 0.78,
-     "lum_perso": 0.48,
-     "ecart_couleur": 39
+     "lum_fond": 0.75,
+     "lum_perso": 0.49,
+     "ecart_couleur": 25
     }
-   ]
+   ],
+   "vide_haut": 0.05,
+   "vide_bas": 0,
+   "couverture": 0.59
   }
  },
  "temps_ms": {
-  "construction": 322,
-  "rendu": 8146,
-  "controle": 4481,
-  "total_page": 17786
+  "construction": 2136,
+  "rendu": 9056,
+  "controle": 4538,
+  "total_page": 21588
  }
 }

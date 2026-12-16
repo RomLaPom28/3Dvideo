@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « queue » · Trois-quarts",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 0.71,
-     "lum_fond": 0.79,
-     "lum_perso": 0.64,
-     "ecart_couleur": 24
+     "lum_fond": 0.75,
+     "lum_perso": 0.49,
+     "ecart_couleur": 25
     }
-   ]
+   ],
+   "vide_haut": 0.17,
+   "vide_bas": 0,
+   "couverture": 0.53
   }
  },
  "temps_ms": {
-  "construction": 1500,
-  "rendu": 8242,
-  "controle": 3980,
-  "total_page": 17538
+  "construction": 3624,
+  "rendu": 8143,
+  "controle": 5461,
+  "total_page": 21855
  }
 }

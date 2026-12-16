@@ -1,20 +1,24 @@
 {
  "id": "p3_table",
  "phase": 3,
- "titre": "Trois personnages autour d’une table (cuisine)",
+ "titre": "Trois personnages autour d’une table, plongée (cuisine)",
  "W": 1080,
  "H": 1920,
  "params": {
-  "titre": "Trois personnages autour d’une table (cuisine)",
+  "titre": "Trois personnages autour d’une table, plongée (cuisine)",
   "ambiance": "interieur",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
-    0.088,
-    2.589,
-    7.934
+    0.092,
+    4.238,
+    6.88
    ],
-   "fov": 40
+   "fov": 24
   },
   "personnages": [
    {
@@ -36,11 +40,11 @@
      "couleur": 14268490
     },
     "p": [
-     -0.823170580303842,
+     -0.48711564625524617,
      0,
-     0.2808060461173628
+     0.5852968437456897
     ],
-    "ry": 1,
+    "ry": 0.7,
     "expr": "sourire",
     "regard": [
      0.5599999999999999,
@@ -94,11 +98,11 @@
     "chaussures": 3811874,
     "moustache": true,
     "p": [
-     0.823170580303842,
+     0.48711564625524617,
      0,
-     0.2808060461173628
+     0.5852968437456897
     ],
-    "ry": -1,
+    "ry": -0.7,
     "expr": "parle",
     "regard": [
      -0.5599999999999999,
@@ -113,13 +117,30 @@
   "issues": [
    {
     "level": "alerte",
-    "kind": "lisibilité",
-    "msg": "Odette : se détache mal du fond (écart de couleur ΔE 14 entre le vêtement et le décor autour, seuil 15)",
+    "kind": "cadrage",
+    "msg": "groupe en 9:16 : 39 % de la hauteur sans personnage (haut 8 %, bas 31 %, seuil 35 %)",
+    "box": null
+   },
+   {
+    "level": "alerte",
+    "kind": "cadrage",
+    "msg": "Odette : corps coupé par le bord de l'image (23 % hors cadre)",
     "box": [
-     182.3437420110425,
-     789.0935716790248,
-     381.67642031565276,
-     988.426249983635
+     46.972565379405154,
+     399.21301566425745,
+     430.11023947172896,
+     782.3506897565812
+    ]
+   },
+   {
+    "level": "alerte",
+    "kind": "cadrage",
+    "msg": "Bernard : corps coupé par le bord de l'image (19 % hors cadre)",
+    "box": [
+     595.9092012652167,
+     221.65476288955196,
+     1004.3341355665444,
+     630.0796971908796
     ]
    }
   ],
@@ -127,47 +148,50 @@
    "personnages": [
     {
      "nom": "Odette",
-     "visible": 0.95,
-     "distance": 7.67,
-     "tete_px": 100,
-     "oeil_px": 40,
-     "contour_px": 5,
-     "face": 0.6,
-     "lum_fond": 0.42,
-     "lum_perso": 0.5,
-     "ecart_couleur": 14
+     "visible": 0.99,
+     "distance": 6.84,
+     "tete_px": 192,
+     "oeil_px": 77,
+     "contour_px": 9.6,
+     "face": 0.83,
+     "lum_fond": 0.23,
+     "lum_perso": 0.22,
+     "ecart_couleur": 40
     },
     {
      "nom": "Léa",
-     "visible": 0.76,
-     "distance": 8.6,
-     "tete_px": 77,
-     "oeil_px": 31,
-     "contour_px": 3.8,
-     "face": 0.98,
-     "lum_fond": 0.42,
-     "lum_perso": 0.59,
-     "ecart_couleur": 21
+     "visible": 0.61,
+     "distance": 8.02,
+     "tete_px": 141,
+     "oeil_px": 56,
+     "contour_px": 7,
+     "face": 0.91,
+     "lum_fond": 0.3,
+     "lum_perso": 0.55,
+     "ecart_couleur": 43
     },
     {
      "nom": "Bernard",
-     "visible": 0.96,
-     "distance": 7.73,
-     "tete_px": 106,
-     "oeil_px": 42,
-     "contour_px": 5.3,
-     "face": 0.61,
-     "lum_fond": 0.42,
-     "lum_perso": 0.34,
-     "ecart_couleur": 18
+     "visible": 1,
+     "distance": 6.86,
+     "tete_px": 204,
+     "oeil_px": 82,
+     "contour_px": 10.2,
+     "face": 0.87,
+     "lum_fond": 0.28,
+     "lum_perso": 0.28,
+     "ecart_couleur": 16
     }
-   ]
+   ],
+   "vide_haut": 0.08,
+   "vide_bas": 0.31,
+   "couverture": 0.37
   }
  },
  "temps_ms": {
-  "construction": 2576,
-  "rendu": 14670,
-  "controle": 5378,
-  "total_page": 25295
+  "construction": 1809,
+  "rendu": 24316,
+  "controle": 4799,
+  "total_page": 38263
  }
 }

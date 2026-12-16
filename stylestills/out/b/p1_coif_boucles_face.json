@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « boucles » · Face",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 1,
-     "lum_fond": 0.78,
-     "lum_perso": 0.48,
-     "ecart_couleur": 29
+     "lum_fond": 0.7,
+     "lum_perso": 0.49,
+     "ecart_couleur": 20
     }
-   ]
+   ],
+   "vide_haut": 0.11,
+   "vide_bas": 0,
+   "couverture": 0.62
   }
  },
  "temps_ms": {
-  "construction": 3255,
-  "rendu": 10552,
-  "controle": 1729,
-  "total_page": 16013
+  "construction": 799,
+  "rendu": 11407,
+  "controle": 14153,
+  "total_page": 28992
  }
 }

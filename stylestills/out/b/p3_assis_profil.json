@@ -1,0 +1,83 @@
+{
+ "id": "p3_assis_profil",
+ "phase": 3,
+ "titre": "Assise sur une chaise libre, vue presque de profil (cuisine)",
+ "W": 1080,
+ "H": 1920,
+ "params": {
+  "titre": "Assise sur une chaise libre, vue presque de profil (cuisine)",
+  "ambiance": "interieur",
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
+  "camera": {
+   "position": [
+    3.228,
+    1.148,
+    1.472
+   ],
+   "fov": 32
+  },
+  "personnages": [
+   {
+    "nom": "Odette",
+    "morpho": "age",
+    "peau": 15851471,
+    "coiffure": "chignon",
+    "cheveux": 12170928,
+    "cheveux2": 9064386,
+    "haut": {
+     "type": "manteau",
+     "couleur": 8015738,
+     "boutons": "#e6dcc6"
+    },
+    "bas": 4866104,
+    "chaussures": 3811874,
+    "lunettes": true,
+    "echarpe": {
+     "couleur": 14268490
+    },
+    "objet": null,
+    "p": [
+     -0.543142043850891,
+     0,
+     1.4687874542569475
+    ],
+    "ry": 0.35,
+    "expr": "tristesse",
+    "assis": true,
+    "teinte": "#fff1df"
+   }
+  ]
+ },
+ "qa": {
+  "issues": [],
+  "mesures": {
+   "personnages": [
+    {
+     "nom": "Odette",
+     "visible": 0.97,
+     "distance": 3.69,
+     "tete_px": 263,
+     "oeil_px": 105,
+     "contour_px": 13.2,
+     "face": 0.78,
+     "lum_fond": 0.27,
+     "lum_perso": 0.23,
+     "ecart_couleur": 39
+    }
+   ],
+   "vide_haut": 0.11,
+   "vide_bas": 0.1,
+   "couverture": 0.25
+  }
+ },
+ "temps_ms": {
+  "construction": 7913,
+  "rendu": 12466,
+  "controle": 7063,
+  "total_page": 28456
+ }
+}

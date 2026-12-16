@@ -11,7 +11,7 @@ html,body{margin:0;background:#000;overflow:hidden}
 import * as THREE from 'three';
 import { TESTS } from '/src/b/tests.js';
 import { renderDA } from '/src/da/etude.js';
-import { controle } from '/src/b/controle.js';
+import { controle, assurerContraste } from '/src/b/controle.js';
 try {
   await document.fonts.load('700 40px Fraunces');
   const q = new URLSearchParams(location.search), T = TESTS[q.get('t')];
@@ -24,7 +24,11 @@ try {
   const t1 = performance.now();
   await renderDA(r, S, W, H);
   const t2 = performance.now();
-  const qa = q.get('qa') === '0' ? { issues: [], mesures: {} } : controle({ renderer: r, scene: S.scene, camera: S.camera, persos: S.persos, W, H, canvas: r.domElement, attendu: S.attendu });
+  const mesurer = () => controle({ renderer: r, scene: S.scene, camera: S.camera, persos: S.persos, W, H, canvas: r.domElement, attendu: S.attendu });
+  let qa;
+  if (q.get('qa') === '0') qa = { issues: [], mesures: {} };
+  else if (S.persos?.length && S.contraste !== false) { const g = await assurerContraste({ S, rendre: () => renderDA(r, S, W, H), mesurer }); qa = g.qa; if (g.journal.length) S.params.contraste = g.journal; }
+  else qa = mesurer();
   const t3 = performance.now();
   window.__result = { id: T.id, phase: T.phase, titre: S.params.titre, W, H, params: S.params, qa, temps_ms: { construction: Math.round(t1 - t0), rendu: Math.round(t2 - t1), controle: Math.round(t3 - t2) } };
 } catch (e) { window.__result = { erreur: String(e.stack || e) }; }

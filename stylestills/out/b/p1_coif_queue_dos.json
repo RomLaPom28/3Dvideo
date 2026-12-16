@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « queue » · Dos",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": -1,
-     "lum_fond": 0.77,
-     "lum_perso": 0.61,
-     "ecart_couleur": 39
+     "lum_fond": 0.71,
+     "lum_perso": 0.49,
+     "ecart_couleur": 21
     }
-   ]
+   ],
+   "vide_haut": 0.17,
+   "vide_bas": 0,
+   "couverture": 0.55
   }
  },
  "temps_ms": {
-  "construction": 2295,
-  "rendu": 11126,
-  "controle": 3110,
-  "total_page": 19326
+  "construction": 1053,
+  "rendu": 10869,
+  "controle": 1835,
+  "total_page": 21239
  }
 }

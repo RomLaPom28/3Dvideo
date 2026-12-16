@@ -7,7 +7,11 @@
  "params": {
   "titre": "Expression « mefiance » · gros plan",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
     0,
@@ -57,17 +61,20 @@
      "oeil_px": 124,
      "contour_px": 15.5,
      "face": 1,
-     "lum_fond": 0.7,
-     "lum_perso": 0.51,
-     "ecart_couleur": 22
+     "lum_fond": 0.48,
+     "lum_perso": 0.32,
+     "ecart_couleur": 25
     }
-   ]
+   ],
+   "vide_haut": 0,
+   "vide_bas": 0,
+   "couverture": 0.7
   }
  },
  "temps_ms": {
-  "construction": 654,
-  "rendu": 11631,
-  "controle": 7618,
-  "total_page": 21245
+  "construction": 3730,
+  "rendu": 17191,
+  "controle": 6089,
+  "total_page": 27687
  }
 }

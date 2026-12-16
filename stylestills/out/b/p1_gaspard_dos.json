@@ -7,7 +7,7 @@
  "params": {
   "titre": "Gaspard (Colosse (morphologie originale)) · Dos",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -59,16 +59,19 @@
      "contour_px": 6.8,
      "face": -1,
      "lum_fond": 0.81,
-     "lum_perso": 0.45,
-     "ecart_couleur": 60
+     "lum_perso": 0.52,
+     "ecart_couleur": 63
     }
-   ]
+   ],
+   "vide_haut": 0.08,
+   "vide_bas": 0.01,
+   "couverture": 0.34
   }
  },
  "temps_ms": {
-  "construction": 387,
-  "rendu": 6367,
-  "controle": 7235,
-  "total_page": 15850
+  "construction": 740,
+  "rendu": 18506,
+  "controle": 1527,
+  "total_page": 25582
  }
 }

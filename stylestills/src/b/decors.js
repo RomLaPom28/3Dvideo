@@ -127,7 +127,7 @@ function cadreTableau(par, p, w, h, draw) {
   obj(par, rb(w + 0.08, h + 0.08, 0.04, 0.015), MAT.bois(0x4a3424), { p, nom: 'tableau' });
   obj(par, new THREE.PlaneGeometry(w, h), MAT.texte(tex(256, Math.round(256 * h / w), draw)), { p: [p[0], p[1], p[2] + 0.022], ombre: false });
 }
-function chaise(par, p, ry, bois) {
+export function chaise(par, p, ry, bois) {
   const c = grp(par, p, ry), A = ECHELLE.assise;
   obj(c, rb(0.42, 0.05, 0.42, 0.015), bois, { p: [0, A, 0], nom: 'assise' });
   obj(c, rb(0.42, 0.5, 0.045, 0.015), bois, { p: [0, A + 0.27, -0.19], nom: 'dossier' });
@@ -175,7 +175,7 @@ export function studio(s, { fond = 0xd9d4c8 } = {}) {
   return { ambiance: 'jour' };
 }
 
-export function cuisine(s, { ciel = 'jour' } = {}) {
+export function cuisine(s, { ciel = 'jour', places = null } = {}) {
   s.background = C(0x1d1812);
   const W = 6, D = 11, H = 2.8, zb = -2.4; const r = grp(s, [0, 0, zb + D / 2]);
   piece3(r, { w: W, d: D, h: H, mur: papierPeint('#d9cfae', '#cbbf98', W, H, 'losanges'), sol: carrelage('#b9673f', '#a85a36', W, D, 0.3) });
@@ -207,7 +207,7 @@ export function cuisine(s, { ciel = 'jour' } = {}) {
   const bois = MAT.bois(0x9a7048), tz = 0.15;
   // places de côté tournées de 35° vers la caméra (mise en scène de face, comme la référence)
   table(s, [0, 0, tz], 1.25, 0.9, bois);
-  const PL = [[-0.84, tz + 0.12, 1.0], [0, tz - 0.68, 0], [0.84, tz + 0.12, -1.0]];
+  const PL = places ? places.map(([x, z, ry]) => [x, tz + z, ry]) : [[-0.84, tz + 0.12, 1.0], [0, tz - 0.68, 0], [0.84, tz + 0.12, -1.0]];
   const ch = PL.map(([x, z, ry]) => chaise(s, [x, 0, z], ry, bois));
   for (const [x, z] of [[-0.38, tz + 0.05], [0, tz - 0.22], [0.38, tz + 0.05]]) { obj(s, new THREE.SphereGeometry(0.12, 24, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xe8e0d0, roughness: 0.6, side: THREE.DoubleSide }), { p: [x, ECHELLE.table + 0.12, z], nom: 'bol' });
     obj(s, new THREE.CircleGeometry(0.1, 24), MAT.mat(0xd98a3c), { p: [x, ECHELLE.table + 0.09, z], r: [-Math.PI / 2, 0, 0], ombre: false }); }

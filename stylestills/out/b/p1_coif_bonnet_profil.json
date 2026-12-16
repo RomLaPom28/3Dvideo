@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « bonnet » · Profil",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 0,
-     "lum_fond": 0.79,
-     "lum_perso": 0.47,
-     "ecart_couleur": 42
+     "lum_fond": 0.75,
+     "lum_perso": 0.49,
+     "ecart_couleur": 25
     }
-   ]
+   ],
+   "vide_haut": 0.04,
+   "vide_bas": 0,
+   "couverture": 0.59
   }
  },
  "temps_ms": {
-  "construction": 442,
-  "rendu": 10758,
-  "controle": 1210,
-  "total_page": 14836
+  "construction": 2439,
+  "rendu": 12473,
+  "controle": 1697,
+  "total_page": 18804
  }
 }

@@ -1,18 +1,18 @@
 {
- "id": "p1_profil_triche_trois_quarts",
+ "id": "p1_rot_glisse_45",
  "phase": 1,
- "titre": "Malo · Trois-quarts · visage qui suit la caméra (35 %)",
- "W": 720,
- "H": 900,
+ "titre": "Malo à 45° · Calque qui glisse (ancien)",
+ "W": 600,
+ "H": 750,
  "params": {
-  "titre": "Malo · Trois-quarts · visage qui suit la caméra (35 %)",
+  "titre": "Malo à 45° · Calque qui glisse (ancien)",
   "ambiance": "jour",
   "triche_visage": 0,
   "camera": {
    "position": [
     0,
-    1.543,
-    2.188
+    1.378,
+    2.964
    ],
    "fov": 24
   },
@@ -35,6 +35,10 @@
     },
     "ry": -0.7853981633974483,
     "expr": "sourire",
+    "regard": [
+     0,
+     0
+    ],
     "p": [
      0,
      0,
@@ -43,8 +47,9 @@
     "teinte": "#ffffff"
    }
   ],
-  "triche": 0.35,
-  "vue": "trois_quarts"
+  "methode": "glisse",
+  "angle_corps": 45,
+  "rotation_tete_deg": 0
  },
  "qa": {
   "issues": [],
@@ -53,22 +58,25 @@
     {
      "nom": "Malo",
      "visible": 1,
-     "distance": 2.19,
-     "tete_px": 290,
-     "oeil_px": 116,
-     "contour_px": 14.5,
+     "distance": 2.96,
+     "tete_px": 179,
+     "oeil_px": 71,
+     "contour_px": 8.9,
      "face": 0.71,
-     "lum_fond": 0.77,
-     "lum_perso": 0.48,
-     "ecart_couleur": 31
+     "lum_fond": 0.79,
+     "lum_perso": 0.36,
+     "ecart_couleur": 46
     }
-   ]
+   ],
+   "vide_haut": 0.04,
+   "vide_bas": 0,
+   "couverture": 0.42
   }
  },
  "temps_ms": {
-  "construction": 337,
-  "rendu": 7099,
-  "controle": 3776,
-  "total_page": 17585
+  "construction": 4772,
+  "rendu": 10450,
+  "controle": 3038,
+  "total_page": 21624
  }
 }

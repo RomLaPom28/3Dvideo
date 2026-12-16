@@ -1,18 +1,18 @@
 {
- "id": "p1_profil_sans_profil",
+ "id": "p1_rot_fixe_135",
  "phase": 1,
- "titre": "Malo · Profil · visage fixe",
- "W": 720,
- "H": 900,
+ "titre": "Malo à 135° · Visage fixe",
+ "W": 600,
+ "H": 750,
  "params": {
-  "titre": "Malo · Profil · visage fixe",
+  "titre": "Malo à 135° · Visage fixe",
   "ambiance": "jour",
   "triche_visage": 0,
   "camera": {
    "position": [
     0,
-    1.543,
-    2.188
+    1.378,
+    2.964
    ],
    "fov": 24
   },
@@ -33,8 +33,12 @@
     "echarpe": {
      "couleur": 13214287
     },
-    "ry": -1.5707963267948966,
+    "ry": -2.356194490192345,
     "expr": "sourire",
+    "regard": [
+     0,
+     0
+    ],
     "p": [
      0,
      0,
@@ -43,8 +47,9 @@
     "teinte": "#ffffff"
    }
   ],
-  "triche": 0,
-  "vue": "profil"
+  "methode": "fixe",
+  "angle_corps": 135,
+  "rotation_tete_deg": 0
  },
  "qa": {
   "issues": [],
@@ -53,22 +58,25 @@
     {
      "nom": "Malo",
      "visible": 1,
-     "distance": 2.19,
-     "tete_px": 290,
-     "oeil_px": 116,
-     "contour_px": 14.5,
-     "face": 0,
-     "lum_fond": 0.77,
-     "lum_perso": 0.42,
-     "ecart_couleur": 36
+     "distance": 2.96,
+     "tete_px": 179,
+     "oeil_px": 71,
+     "contour_px": 8.9,
+     "face": -0.71,
+     "lum_fond": 0.74,
+     "lum_perso": 0.36,
+     "ecart_couleur": 43
     }
-   ]
+   ],
+   "vide_haut": 0.03,
+   "vide_bas": 0,
+   "couverture": 0.42
   }
  },
  "temps_ms": {
-  "construction": 2853,
-  "rendu": 8491,
-  "controle": 1137,
-  "total_page": 16041
+  "construction": 4266,
+  "rendu": 6201,
+  "controle": 4222,
+  "total_page": 20783
  }
 }

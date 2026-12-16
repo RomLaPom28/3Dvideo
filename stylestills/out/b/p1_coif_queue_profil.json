@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « queue » · Profil",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 0,
-     "lum_fond": 0.78,
-     "lum_perso": 0.65,
-     "ecart_couleur": 32
+     "lum_fond": 0.75,
+     "lum_perso": 0.49,
+     "ecart_couleur": 25
     }
-   ]
+   ],
+   "vide_haut": 0.17,
+   "vide_bas": 0,
+   "couverture": 0.53
   }
  },
  "temps_ms": {
-  "construction": 1861,
-  "rendu": 11377,
-  "controle": 1754,
-  "total_page": 16447
+  "construction": 2561,
+  "rendu": 12094,
+  "controle": 3039,
+  "total_page": 22807
  }
 }

@@ -60,15 +60,22 @@ export function controle({ renderer, scene, camera, persos, W, H, canvas, attend
   // ---------- Masque d'identifiants : part visible de chaque personnage ----------
   const sw = Math.round(W / 2), sh = Math.round(H / 2), rt = new THREE.WebGLRenderTarget(sw, sh, { samples: 0 });
   const saved = [], idMat = persos.map((_, i) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB((i + 1) / 16, 0, 0) }));
+  const idVet = persos.map((_, i) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB((i + 1) / 16, 1, 0) })); // vêtements : canal vert
   const noir = new THREE.MeshBasicMaterial({ color: 0x000000 }), charOf = (o) => { for (let x = o; x; x = x.parent) { const k = persos.findIndex((p) => p.root === x); if (k >= 0) return k; } return -1; };
   scene.traverse((o) => { if (!o.isMesh) return; saved.push([o, o.material, o.visible]); const k = charOf(o);
     if (o.material.transparent) { o.visible = false; return; }
-    o.material = k >= 0 ? idMat[k] : noir; });
+    o.material = k >= 0 ? (o.parent?.userData.vetement ? idVet[k] : idMat[k]) : noir; });
   const bg = scene.background, fog = scene.fog; scene.background = null; scene.fog = null;
   const lire = () => { renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 1); renderer.clear(); renderer.render(scene, camera); renderer.setRenderTarget(null);
     const buf = new Uint8Array(sw * sh * 4); renderer.readRenderTargetPixels(rt, 0, 0, sw, sh, buf); return buf; };
   const ids = lire(), idAt = (x, y) => { const v = ids[((sh - 1 - y) * sw + x) * 4]; return v < 8 ? -1 : Math.round(v / 16) - 1; };
-  const vis = persos.map(() => 0); for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const k = idAt(x, y); if (k >= 0) vis[k]++; }
+  const vetAt = (x, y) => ids[((sh - 1 - y) * sw + x) * 4 + 1] > 128;
+  const vis = persos.map(() => 0); let y0 = sh, y1 = -1, npx = 0;
+  for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) { const k = idAt(x, y); if (k >= 0) { vis[k]++; npx++; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+  // vide au-dessus des têtes (plafond, ciel) et sous le personnage le plus bas (sol) ; idAt lit déjà l'image de haut en bas
+  if (y1 >= 0) { mesures.vide_haut = +(y0 / sh).toFixed(2); mesures.vide_bas = +((sh - 1 - y1) / sh).toFixed(2); mesures.couverture = +(npx / (sw * sh)).toFixed(2);
+    if (persos.length >= 2 && W / H < 0.6 && !attendu.large && mesures.vide_haut + mesures.vide_bas > 0.35)
+      add('alerte', 'cadrage', `groupe en 9:16 : ${Math.round((mesures.vide_haut + mesures.vide_bas) * 100)} % de la hauteur sans personnage (haut ${Math.round(mesures.vide_haut * 100)} %, bas ${Math.round(mesures.vide_bas * 100)} %, seuil 35 %)`); }
   const seul = persos.map((p, i) => { const keep = []; scene.traverse((o) => { if (o.isMesh && o.visible && charOf(o) !== i) { keep.push(o); o.visible = false; } });
     const b = lire(); keep.forEach((o) => (o.visible = true)); let n = 0; for (let k = 0; k < b.length; k += 4) if (b[k] >= 8) n++; return n; });
   saved.forEach(([o, m, v]) => { o.material = m; o.visible = v; }); scene.background = bg; scene.fog = fog; rt.dispose();
@@ -79,6 +86,15 @@ export function controle({ renderer, scene, camera, persos, W, H, canvas, attend
   const lab = ([r, g2, b]) => { const f = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; }; const R0 = f(r), G0 = f(g2), B0 = f(b);
     const X = (0.4124 * R0 + 0.3576 * G0 + 0.1805 * B0) / 0.9505, Y = 0.2126 * R0 + 0.7152 * G0 + 0.0722 * B0, Z = (0.0193 * R0 + 0.1192 * G0 + 0.9505 * B0) / 1.089;
     const t = (v) => (v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116); return [116 * t(Y) - 16, 500 * (t(X) - t(Y)), 200 * (t(Y) - t(Z))]; };
+
+  // assise lisible : aucun meuble entre la caméra et le bassin ou les genoux d'un personnage assis (assise, coussin, dossier tolérés)
+  const ray = new THREE.Raycaster(), admis = /assise|coussin|canape|dossier|banc/;
+  persos.forEach((p, i) => { if (!p.spec.assis) return; const r = R[i]; // à table (attendu.table), le plateau qui cache les genoux est normal
+    if (attendu.table) return;
+    for (const [k, pt] of [['bassin', r.hanches], ['genou', r.genoux[0].clone().lerp(r.genoux[1], 0.5)]]) {
+      const dir = pt.clone().sub(camPos), L = dir.length(); ray.set(camPos, dir.normalize()); ray.far = L - 0.12;
+      const hit = ray.intersectObjects(solides, false).find((h) => !admis.test(h.object.name || ''));
+      if (hit) add('alerte', 'lisibilité', `${nom(i)} assis : ${k} caché par « ${hit.object.name || hit.object.geometry.type} », la pose assise se lit mal`); } });
 
   // ---------- Par personnage : cadrage, lisibilité, superposition, contraste ----------
   const tetes = [];
@@ -111,10 +127,13 @@ export function controle({ renderer, scene, camera, persos, W, H, canvas, attend
     if (m.visible < 0.5 && seul[i] > 0 && main) add('alerte', 'superposition', `${nom(i)} : seulement ${Math.round(m.visible * 100)} % du personnage est visible`, box);
     // contraste : anneau de fond autour de la silhouette (masque à demi-résolution) vs intérieur du personnage
     let nf = 0, lf = 0, np = 0, lp = 0; const cf = [0, 0, 0], cp = [0, 0, 0]; const acc = (a, v) => { a[0] += v[0]; a[1] += v[1]; a[2] += v[2]; }; const rr = Math.ceil((m.contour_px + 4) / 2), r2 = rr + 2; // anneau au-delà du contour noir
-    const near = (x, y, r) => idAt(x - r, y) === i || idAt(x + r, y) === i || idAt(x, y - r) === i || idAt(x, y + r) === i;
+    // mesure sur les VÊTEMENTS (haut, manches) contre le décor qui les borde ; à défaut de vêtement visible, sur tout le personnage
+    let aVet = false; for (let y = 0; y < sh && !aVet; y += 2) for (let x = 0; x < sw; x += 2) if (idAt(x, y) === i && vetAt(x, y)) { aVet = true; break; }
+    const est = (x, y) => idAt(x, y) === i && (!aVet || vetAt(x, y));
+    const near = (x, y, r) => est(x - r, y) || est(x + r, y) || est(x, y - r) || est(x, y + r);
     for (let y = r2; y < sh - r2; y += 1) for (let x = r2; x < sw - r2; x += 1) {
       const k = idAt(x, y);
-      if (k === i) { if (idAt(x - 3, y) === i && idAt(x + 3, y) === i && idAt(x, y - 3) === i && idAt(x, y + 3) === i) { np++; lp += lum(x, y); acc(cp, rgb(x, y)); } }
+      if (k === i) { if (est(x, y) && est(x - 3, y) && est(x + 3, y) && est(x, y - 3) && est(x, y + 3)) { np++; lp += lum(x, y); acc(cp, rgb(x, y)); } }
       else if (k === -1 && !near(x, y, rr) && near(x, y, r2)) { nf++; lf += lum(x, y); acc(cf, rgb(x, y)); }
     }
     if (nf > 20 && np > 20) { m.lum_fond = +(lf / nf).toFixed(2); m.lum_perso = +(lp / np).toFixed(2);
@@ -136,4 +155,31 @@ export function controle({ renderer, scene, camera, persos, W, H, canvas, attend
   verres.forEach((o) => (o.visible = true));
   issues.push(...anciens.map((x) => ({ ...x, kind: { flotte: 'géométrie', yeux: 'superposition', lumière: 'lisibilité', lueur: 'lisibilité', 'premier plan': 'cadrage' }[x.kind] || x.kind })));
   return { issues, mesures };
+}
+
+// GARANTIE DE CONTRASTE vêtement / fond, mesurée sur l'IMAGE FINALE (post-traitement compris) avec la même mesure que le contrôle :
+// tant qu'un personnage principal est sous ΔE 16 (seuil 15 + marge), la valeur de ses vêtements (haut, manches) s'éloigne de celle
+// du fond (assombrie sur fond clair, éclaircie sur fond sombre), teinte conservée ; puis nouveau rendu. Au plus `tours` reprises.
+export async function assurerContraste({ S, rendre, mesurer, cible = 16, tours = 4 }) {
+  const journal = [], facteur = S.persos.map(() => 1), sens = S.persos.map(() => 0), prec = S.persos.map(() => null), inverse = S.persos.map(() => false);
+  const vet = S.persos.map((p) => { const m = new Set(); p.root.traverse((o) => { if (o.isMesh && !o.material.isShaderMaterial && o.parent?.userData.vetement) m.add(o.material); }); return [...m]; });
+  let qa = mesurer();
+  for (let t = 0; t < tours; t++) {
+    let change = false;
+    qa.mesures.personnages.forEach((m, i) => {
+      if (m.ecart_couleur === undefined || m.ecart_couleur >= cible || !vet[i]?.length) return;
+      // sens : d'abord assombrir (fond clair) ou éclaircir (fond sombre) ; si le pas précédent n'a rien gagné, on annule et on inverse
+      if (prec[i] && m.ecart_couleur <= prec[i].dE + 1 && !inverse[i]) { vet[i].forEach((mt) => mt.color.multiplyScalar(1 / prec[i].f)); facteur[i] /= prec[i].f; sens[i] = -sens[i]; inverse[i] = true; }
+      if (sens[i] === 0) sens[i] = m.lum_perso < m.lum_fond || m.lum_fond > 0.55 ? -1 : 1;
+      const f = sens[i] < 0 ? 0.7 : 1.2;
+      if (facteur[i] * f < 0.4 || facteur[i] * f > 1.32) return;
+      prec[i] = { dE: m.ecart_couleur, f };
+      if (!journal.find((x) => x.nom === m.nom)) journal.push({ nom: m.nom, ecart_initial: m.ecart_couleur });
+      facteur[i] *= f; vet[i].forEach((mt) => mt.color.multiplyScalar(f)); change = true;
+    });
+    if (!change) break;
+    await rendre(); qa = mesurer();
+  }
+  journal.forEach((j) => { const i = S.persos.findIndex((p) => p.root.userData.actor === j.nom); j.valeur_vetement = +facteur[i].toFixed(2); j.ecart_final = qa.mesures.personnages[i].ecart_couleur; });
+  return { qa, journal };
 }

@@ -1,20 +1,24 @@
 {
  "id": "p3_assis",
  "phase": 3,
- "titre": "Assise sur une chaise, mains sur les genoux (cuisine)",
+ "titre": "Assise sur une chaise libre, vue de trois-quarts (cuisine)",
  "W": 1080,
  "H": 1920,
  "params": {
-  "titre": "Assise sur une chaise, mains sur les genoux (cuisine)",
+  "titre": "Assise sur une chaise libre, vue de trois-quarts (cuisine)",
   "ambiance": "interieur",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
-    1.621,
-    0.984,
-    4.172
+    3.028,
+    1.201,
+    4.099
    ],
-   "fov": 34
+   "fov": 32
   },
   "personnages": [
    {
@@ -37,11 +41,11 @@
     },
     "objet": null,
     "p": [
-     -0.823170580303842,
+     -0.543142043850891,
      0,
-     0.2808060461173628
+     1.4687874542569475
     ],
-    "ry": 1,
+    "ry": 0.35,
     "expr": "tristesse",
     "assis": true,
     "teinte": "#fff1df"
@@ -49,40 +53,31 @@
   ]
  },
  "qa": {
-  "issues": [
-   {
-    "level": "alerte",
-    "kind": "lisibilité",
-    "msg": "Source lumineuse très grande à l’écran : ampoule (51 px de rayon)",
-    "box": [
-     1017.2457476368933,
-     67.18739318195463,
-     1120.0429743097316,
-     169.98461985479287
-    ]
-   }
-  ],
+  "issues": [],
   "mesures": {
    "personnages": [
     {
      "nom": "Odette",
-     "visible": 0.91,
-     "distance": 4.42,
-     "tete_px": 206,
-     "oeil_px": 82,
-     "contour_px": 10.3,
-     "face": 0.9,
-     "lum_fond": 0.42,
-     "lum_perso": 0.48,
-     "ecart_couleur": 15
+     "visible": 0.99,
+     "distance": 4.26,
+     "tete_px": 228,
+     "oeil_px": 91,
+     "contour_px": 11.4,
+     "face": 0.95,
+     "lum_fond": 0.28,
+     "lum_perso": 0.23,
+     "ecart_couleur": 40
     }
-   ]
+   ],
+   "vide_haut": 0.17,
+   "vide_bas": 0.16,
+   "couverture": 0.19
   }
  },
  "temps_ms": {
-  "construction": 1177,
-  "rendu": 11218,
-  "controle": 3762,
-  "total_page": 22786
+  "construction": 8468,
+  "rendu": 19312,
+  "controle": 1911,
+  "total_page": 30722
  }
 }

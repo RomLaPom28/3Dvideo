@@ -7,12 +7,16 @@
  "params": {
   "titre": "Éclairage nuit (rue, entre deux réverbères)",
   "ambiance": "nuit",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
     0.413,
-    1.203,
-    3.399
+    1.206,
+    3.433
    ],
    "fov": 36
   },
@@ -49,10 +53,10 @@
     "kind": "lisibilité",
     "msg": "Source lumineuse très grande à l’écran : vitrine (182 px de rayon)",
     "box": [
-     894.5519415472867,
-     889.9234726647659,
-     1258.8955134481726,
-     1254.2670445656518
+     893.7313631153843,
+     890.692789128288,
+     1257.2970817147316,
+     1254.2585077276353
     ]
    },
    {
@@ -60,10 +64,10 @@
     "kind": "lisibilité",
     "msg": "Source lumineuse très grande à l’écran : fenetre (58 px de rayon)",
     "box": [
-     82.67923071769806,
-     586.9234703386069,
-     197.93076741125807,
-     702.1750070321668
+     83.59195545690196,
+     588.3396749877663,
+     198.59743651715743,
+     703.3451560480219
     ]
    }
   ],
@@ -72,22 +76,25 @@
     {
      "nom": "Inès",
      "visible": 1,
-     "distance": 2.7,
-     "tete_px": 328,
-     "oeil_px": 131,
-     "contour_px": 16.4,
-     "face": 0.97,
-     "lum_fond": 0.19,
-     "lum_perso": 0.32,
-     "ecart_couleur": 22
+     "distance": 2.73,
+     "tete_px": 324,
+     "oeil_px": 130,
+     "contour_px": 16.2,
+     "face": 0.98,
+     "lum_fond": 0.25,
+     "lum_perso": 0.35,
+     "ecart_couleur": 31
     }
-   ]
+   ],
+   "vide_haut": 0.08,
+   "vide_bas": 0,
+   "couverture": 0.54
   }
  },
  "temps_ms": {
-  "construction": 5201,
-  "rendu": 12627,
-  "controle": 7218,
-  "total_page": 31472
+  "construction": 7804,
+  "rendu": 18548,
+  "controle": 9215,
+  "total_page": 39386
  }
 }

@@ -7,12 +7,16 @@
  "params": {
   "titre": "Expression « colere » · plan moyen (salon)",
   "ambiance": "interieur",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
-    0.305,
-    1.183,
-    3.496
+    0.299,
+    1.192,
+    3.54
    ],
    "fov": 36
   },
@@ -53,22 +57,25 @@
     {
      "nom": "Malo",
      "visible": 1,
-     "distance": 2.9,
-     "tete_px": 306,
-     "oeil_px": 122,
-     "contour_px": 15.3,
-     "face": 0.98,
-     "lum_fond": 0.4,
-     "lum_perso": 0.43,
-     "ecart_couleur": 16
+     "distance": 2.94,
+     "tete_px": 301,
+     "oeil_px": 121,
+     "contour_px": 15.1,
+     "face": 0.99,
+     "lum_fond": 0.29,
+     "lum_perso": 0.35,
+     "ecart_couleur": 27
     }
-   ]
+   ],
+   "vide_haut": 0.11,
+   "vide_bas": 0,
+   "couverture": 0.4
   }
  },
  "temps_ms": {
-  "construction": 4884,
-  "rendu": 9477,
-  "controle": 3995,
-  "total_page": 23516
+  "construction": 7687,
+  "rendu": 13938,
+  "controle": 3069,
+  "total_page": 27854
  }
 }

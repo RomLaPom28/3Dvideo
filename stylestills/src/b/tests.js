@@ -1,13 +1,13 @@
 // CATALOGUE DES TESTS D'IMAGES FIXES (phases 1 à 5). Chaque test est une donnée : décor, ambiance, personnages (fiches),
 // poses, cadrage. tests[id].build(renderer) → { scene, camera, persos, post, blur, attendu, params } ; rendu par b.html.
 import * as THREE from 'three';
-import { personnage, asseoir, atteindre, visageVersCamera, reperes, regleTrait, objetEnMain, PLANCHE_EXPR, COIFFURES } from './perso.js';
-import { DECORS, AMBIANCES, environnement, teinteLocale, ECHELLE } from './decors.js';
+import { personnage, asseoir, atteindre, visageVersCamera, mainSurEpaule, reperes, regleTrait, objetEnMain, PLANCHE_EXPR, COIFFURES } from './perso.js';
+import { DECORS, AMBIANCES, environnement, teinteLocale, ECHELLE, chaise, MAT } from './decors.js';
 
 // ---------- Distribution de test (aucun personnage de la référence : silhouettes, couleurs et coiffures propres) ----------
 export const FICHES = {
   lea: { nom: 'Léa', morpho: 'enfant', peau: 0xf3dcc8, coiffure: 'queue', cheveux: 0xc4552a, cheveux2: 0x2f6fd6, haut: { type: 'salopette', couleur: 0xf2ece0, couleur2: 0x4f6fa0 }, bas: 0x4f6fa0, chaussures: 0xb8392b, taches: true },
-  hugo: { nom: 'Hugo', morpho: 'mince', peau: 0xd9a77e, coiffure: 'raie', cheveux: 0x2a1e18, haut: { type: 'costume', couleur: 0x5a6878, cravate: 0x8e2a2a }, bas: 0x4a5664, chaussures: 0x2a2320 },
+  hugo: { nom: 'Hugo', morpho: 'mince', ajuste: { jambe: 1.95, tronc: 2.25, bras: 2.05 }, peau: 0xd9a77e, coiffure: 'raie', cheveux: 0x2a1e18, haut: { type: 'costume', couleur: 0x3f5679, cravate: 0xb8392b }, bas: 0x2f3a4c, chaussures: 0x2a2320 },
   bernard: { nom: 'Bernard', morpho: 'corpulent', peau: 0xe9c9a6, coiffure: 'boucles', cheveux: 0x6a4a32, haut: { type: 'pull', couleur: 0x8e3b3b, couleur2: 0xe6dcc6, rayures: true }, bas: 0x4a4038, chaussures: 0x3a2a22, moustache: true },
   odette: { nom: 'Odette', morpho: 'age', peau: 0xf1dfcf, coiffure: 'chignon', cheveux: 0xb9b6b0, cheveux2: 0x8a4fc2, haut: { type: 'manteau', couleur: 0x7a4f7a, boutons: '#e6dcc6' }, bas: 0x4a4038, chaussures: 0x3a2a22, lunettes: true, echarpe: { couleur: 0xd9b84a }, objet: { main: 'R', type: 'canne' } },
   gaspard: { nom: 'Gaspard', morpho: 'colosse', peau: 0xb07a52, coiffure: 'bonnet', cheveux: 0x1b1714, cheveux2: 0xc0473a, haut: { type: 'gilet', couleur: 0xe07a2e, couleur2: 0xd9dde0 }, bas: 0x2e3a4f, chaussures: 0x3a2a22, manches: 0x3d4a5c },
@@ -53,17 +53,30 @@ export function cadrer(cam, reps, type, { W = 1080, H = 1920, azimut = 0, ry = 0
 
 // Cadrage d'un groupe sous un angle donné : la caméra vise le groupe (élévation, azimut) et recule jusqu'à ce que toutes
 // les boîtes des personnages tiennent dans le cadre avec une marge (haut : place pour les têtes ; bas : marge de légende 9:16 réglable).
-export function cadrerGroupe(cam, reps, { W = 1080, H = 1920, fov = 40, elev = 10, azimut = 0, marge = 0.06, bas = 0.06, haut = 0.08, vise = 0.5, plafond = Infinity } = {}) {
-  const box = new THREE.Box3(); reps.forEach((r) => box.union(r.boite));
+export function cadrerGroupe(cam, reps, { W = 1080, H = 1920, fov = 40, elev = 10, azimut = 0, marge = 0.06, bas = 0.06, haut = 0.08, vise = 0.5, plafond = Infinity, coupe = null, cotes = 'corps' } = {}) {
+  // coupe : 'cuisse' (plan américain : chaque corps est tronqué à mi-cuisse), un nombre (hauteur monde) ou null (en pied).
+  // cotes : 'tete' = seules les têtes doivent tenir entre les bords gauche et droit (bras et épaules extérieurs peuvent sortir).
+  const yCoupe = (r) => coupe === 'cuisse' ? r.hanches.y - 0.55 * (r.hanches.y - r.pieds) : typeof coupe === 'number' ? coupe : -Infinity;
+  const box = new THREE.Box3(); reps.forEach((r) => { const b = r.boite.clone(); b.min.y = Math.min(b.max.y - 0.1, Math.max(b.min.y, yCoupe(r))); box.union(b); });
   const c = box.getCenter(new THREE.Vector3()); c.y = box.min.y + (box.max.y - box.min.y) * vise;
   const e = THREE.MathUtils.degToRad(elev), dir = new THREE.Vector3(Math.sin(azimut) * Math.cos(e), Math.sin(e), Math.cos(azimut) * Math.cos(e));
   cam.fov = fov; cam.aspect = W / H; cam.updateProjectionMatrix();
-  const pts = []; reps.forEach((r) => { const b = r.boite; for (let i = 0; i < 8; i++) pts.push(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z)); });
+  const pts = []; reps.forEach((r) => {
+    const b = r.boite, y0 = Math.max(b.min.y, yCoupe(r));
+    for (let i = 0; i < 8; i++) pts.push([new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : y0, i & 4 ? b.max.z : b.min.z), cotes !== 'tete']);
+    const t = r.tete, k = r.R * 1.08; for (let i = 0; i < 8; i++) pts.push([new THREE.Vector3(t.x + (i & 1 ? k : -k), i & 2 ? b.max.y : t.y - k, t.z + (i & 4 ? k : -k)), true]);
+  });
   const tient = (d) => { cam.position.copy(c).addScaledVector(dir, d); cam.lookAt(c); cam.updateMatrixWorld();
-    return pts.every((p) => { const q = p.clone().project(cam); return q.z < 1 && Math.abs(q.x) <= 1 - 2 * marge && q.y <= 1 - 2 * haut && q.y >= -1 + 2 * bas; }); };
+    return pts.every(([p, lat]) => { const q = p.clone().project(cam); return q.z < 1 && (!lat || Math.abs(q.x) <= 1 - 2 * marge) && q.y <= 1 - 2 * haut && q.y >= -1 + 2 * bas; }); };
   let lo = 0.5, hi = 60; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (tient(m)) hi = m; else lo = m; }
   tient(hi);
-  if (cam.position.y > plafond - 0.2 && elev > 0) return cadrerGroupe(cam, reps, { W, H, fov, elev: elev - 2, azimut, marge, bas, haut, vise, plafond }); // ne pas sortir au-dessus du plafond
+  if (coupe != null) { // plan américain : si la largeur impose le recul, on cale les têtes en haut du cadre et les corps descendent jusqu'au bord bas
+    const tops = pts.filter(([, lat], k) => lat && (k % 16) >= 8).map(([p]) => p), base = cam.position.clone(), cible = c.clone();
+    const yMax = () => Math.max(...tops.map((p) => p.clone().project(cam).y));
+    let a = 0, b = 3; for (let k = 0; k < 30; k++) { const m = (a + b) / 2; cam.position.copy(base).y -= m; cam.lookAt(cible.clone().setY(cible.y - m)); cam.updateMatrixWorld(); if (yMax() < 1 - 2 * haut) a = m; else b = m; }
+    cam.position.copy(base).y -= a; cam.lookAt(cible.clone().setY(cible.y - a)); cam.updateMatrixWorld();
+  }
+  if (cam.position.y > plafond - 0.2 && elev > 0) return cadrerGroupe(cam, reps, { W, H, fov, elev: elev - 2, azimut, marge, bas, haut, vise, plafond, coupe, cotes }); // ne pas sortir au-dessus du plafond
   return cam;
 }
 
@@ -82,11 +95,11 @@ function acteur(scene, D, fiche, extra = {}) {
 }
 const fiches = (persos) => persos.map((p) => { const { teinte, ...s } = p.spec; return { ...s, teinte: '#' + new THREE.Color(teinte).getHexString() }; });
 // triche : chaque visage glisse vers la caméra d'une fraction de l'angle (0 = collé à la tête) ; testée en phase 1, appliquée ailleurs.
-export const TRICHE = 0.35;
+export const TRICHE = 0.5; // fraction de l'écart rattrapée par la rotation de la tête (plafond 0,6 rad), voir visageVersCamera
 function fin({ scene, D, camera, persos, blur = false, attendu = {}, titre, extra = {}, W, H, triche = TRICHE }) {
-  regleTrait(camera, H); if (triche) persos.forEach((p) => visageVersCamera(p, camera, triche));
+  regleTrait(camera, H); if (triche) persos.forEach((p) => { if (!p.spec.profilStrict) visageVersCamera(p, camera, triche); });
   return { scene, camera, persos, roots: persos.map((p) => p.root), post: POST[D.ambiance], blur, attendu: { sol: D.sol || 0, ...attendu }, W, H,
-    params: { titre, ambiance: D.ambiance, triche_visage: triche, camera: { position: camera.position.toArray().map((v) => +v.toFixed(3)), fov: camera.fov }, personnages: fiches(persos), ...extra } };
+    params: { titre, ambiance: D.ambiance, triche_visage: triche ? { methode: 'rotation de la tête', k: triche, max_rad: 0.6 } : 0, camera: { position: camera.position.toArray().map((v) => +v.toFixed(3)), fov: camera.fov }, personnages: fiches(persos), ...extra } };
 }
 const cam = (W, H) => new THREE.PerspectiveCamera(35, W / H, 0.05, 300);
 // mains posées sur une table devant soi
@@ -111,7 +124,7 @@ for (const f of [...MORPHOS, 'yasmine']) for (const [v, ry] of Object.entries(VU
   const { scene, D } = monde('studio', {}, r), p = acteur(scene, D, f, { ry, expr: 'neutre' }), c = cam(W, H);
   cadrer(c, reperes(p), 'PL', { W, H, fov: 22 }); c.position.y = reperes(p).tete.y * 0.62; c.lookAt(0, c.position.y, 0); // même cadrage pour les 4 vues
   const rp = reperes(p), Hf = (rp.sommet + 0.12) / 0.97; c.position.set(0, Hf / 2 - 0.02, Hf / (2 * Math.tan(THREE.MathUtils.degToRad(11)))); c.lookAt(0, Hf / 2 - 0.02, 0); c.updateMatrixWorld();
-  return fin({ scene, D, camera: c, persos: [p], attendu: { pieds: true, dos: v !== 'face' && v !== 'trois_quarts' }, titre: `${FICHES[f].nom} (${p.M.nom}) · ${NOMS_VUES[v]}`, extra: { vue: v, hauteur_m: +rp.sommet.toFixed(2), tetes: +(rp.sommet / (2 * rp.R)).toFixed(2) }, W, H });
+  return fin({ scene, D, camera: c, persos: [p], attendu: { pieds: true, dos: v !== 'face' && v !== 'trois_quarts' }, titre: `${FICHES[f].nom} (${p.M.nom}) · ${NOMS_VUES[v]}`, extra: { vue: v, hauteur_m: +rp.sommet.toFixed(2), tetes: +(rp.sommet / (2 * rp.R)).toFixed(2) }, W, H, triche: 0 });
 });
 const COIF_TEINTES = { boucles: 0x1b1714, piques: 0x5a3a24, chignon: 0x8a5a3a, chauve: 0x9a9a9a, carre: 0xc4552a, longs: 0x2a1e18, queue: 0xe0b54a, bonnet: 0x3a2a22, raie: 0x6a4a32 };
 for (const c0 of COIFFURES) for (const v of ['face', 'trois_quarts', 'profil', 'dos']) T(`p1_coif_${c0}_${v}`, 1, 720, 900, `${c0} · ${NOMS_VUES[v]}`, (r, W, H) => {
@@ -119,7 +132,7 @@ for (const c0 of COIFFURES) for (const v of ['face', 'trois_quarts', 'profil', '
   const p = personnage(scene, { nom: c0, morpho: 'adulte', peau: 0xe9c9a6, coiffure: c0, cheveux: COIF_TEINTES[c0], cheveux2: 0xc0473a, haut: { type: 'pull', couleur: 0x8f8a80 }, bas: 0x3a3a40, ry: VUES[v], teinte: 0xffffff });
   const c = cam(W, H), rp = reperes(p), Hf = 3.1 * rp.R, D2 = Hf / (2 * Math.tan(THREE.MathUtils.degToRad(12)));
   c.fov = 24; c.position.set(0, rp.tete.y + 0.1 * rp.R, D2); c.lookAt(0, rp.tete.y + 0.1 * rp.R, 0); c.updateProjectionMatrix(); c.updateMatrixWorld();
-  return fin({ scene, D, camera: c, persos: [p], attendu: { dos: true, gros: true }, titre: `Coiffure « ${c0} » · ${NOMS_VUES[v]}`, extra: { coiffure: c0, vue: v }, W, H });
+  return fin({ scene, D, camera: c, persos: [p], attendu: { dos: true, gros: true }, titre: `Coiffure « ${c0} » · ${NOMS_VUES[v]}`, extra: { coiffure: c0, vue: v }, W, H, triche: 0 });
 });
 const VETEMENTS = { manteau: { couleur: 0x7a4f7a, boutons: '#e6dcc6' }, pull: { couleur: 0x8e3b3b, couleur2: 0xe6dcc6, rayures: true }, robe: { couleur: 0x2a8a80, couleur2: 0x1f6a62, pois: true },
   gilet: { couleur: 0xe07a2e, couleur2: 0xd9dde0, manches: 0x3d4a5c }, costume: { couleur: 0x5a6878 }, salopette: { couleur: 0xf2ece0, couleur2: 0x4f6fa0 } };
@@ -127,14 +140,17 @@ for (const [vt, h] of Object.entries(VETEMENTS)) for (const v of ['face', 'trois
   const { scene, D } = monde('studio', {}, r);
   const p = personnage(scene, { nom: vt, morpho: 'adulte', peau: 0xd9a77e, coiffure: 'raie', cheveux: 0x2a1e18, haut: { type: vt, ...h }, bas: 0x3a3a40, collants: 0x2a2a35, ry: VUES[v], teinte: 0xffffff });
   const c = cam(W, H), rp = reperes(p), Hf = (rp.sommet + 0.1) / 0.96; c.fov = 22; c.position.set(0, Hf / 2 - 0.02, Hf / (2 * Math.tan(THREE.MathUtils.degToRad(11)))); c.lookAt(0, Hf / 2 - 0.02, 0); c.updateProjectionMatrix(); c.updateMatrixWorld();
-  return fin({ scene, D, camera: c, persos: [p], attendu: { pieds: true, dos: true }, titre: `Vêtement « ${vt} » · ${NOMS_VUES[v]}`, extra: { vetement: vt, vue: v }, W, H });
+  return fin({ scene, D, camera: c, persos: [p], attendu: { pieds: true, dos: true }, titre: `Vêtement « ${vt} » · ${NOMS_VUES[v]}`, extra: { vetement: vt, vue: v }, W, H, triche: 0 });
 });
-// Profils : visage strictement collé à la tête vs « triche » (le visage glisse de 35 % vers la caméra)
-for (const [k, tr] of [['sans', 0], ['triche', 0.35]]) for (const v of ['trois_quarts', 'profil']) T(`p1_profil_${k}_${v}`, 1, 720, 900, `Visage ${k === 'sans' ? 'fixe' : 'qui suit la caméra'} · ${NOMS_VUES[v]}`, (r, W, H) => {
-  const { scene, D } = monde('studio', {}, r), p = acteur(scene, D, 'malo', { ry: VUES[v], expr: 'sourire' }), c = cam(W, H), rp = reperes(p), Hf = 3.1 * rp.R;
-  c.fov = 24; const D2 = Hf / (2 * Math.tan(THREE.MathUtils.degToRad(12))); c.position.set(0, rp.tete.y + 0.1 * rp.R, D2); c.lookAt(0, rp.tete.y + 0.1 * rp.R, 0); c.updateProjectionMatrix(); c.updateMatrixWorld();
-  if (tr) visageVersCamera(p, c, tr);
-  return fin({ scene, D, camera: c, persos: [p], attendu: { gros: true, dos: true }, titre: `Malo · ${NOMS_VUES[v]} · visage ${tr ? 'qui suit la caméra (35 %)' : 'fixe'}`, extra: { triche: tr, vue: v }, W, H, triche: 0 });
+// Rotation du visage vers la caméra : 3 méthodes × 6 angles du corps (0 = de face, 90 = profil, 135 = trois-quarts dos).
+// fixe : rien ; glisse : l'ancien calque qui glisse de 35 % (le visage se décolle de la coiffure) ;
+// tete : la tête entière tourne de 50 % de l'écart, au plus 0,6 rad (34°), pupilles compensées (méthode retenue).
+export const ROT_ANGLES = [0, 30, 45, 60, 90, 135], ROT_METHODES = { fixe: 'Visage fixe', glisse: 'Calque qui glisse (ancien)', tete: 'Tête qui tourne (nouveau)' };
+for (const m of Object.keys(ROT_METHODES)) for (const deg of ROT_ANGLES) T(`p1_rot_${m}_${deg}`, 1, 600, 750, `${ROT_METHODES[m]} · ${deg}°`, (r, W, H) => {
+  const { scene, D } = monde('studio', {}, r), p = acteur(scene, D, 'malo', { ry: -THREE.MathUtils.degToRad(deg), expr: 'sourire', regard: [0, 0] }), c = cam(W, H), rp = reperes(p), Hf = 4.2 * rp.R;
+  c.fov = 24; const D2 = Hf / (2 * Math.tan(THREE.MathUtils.degToRad(12))), y = rp.tete.y - 0.45 * rp.R; c.position.set(0, y, D2); c.lookAt(0, y, 0); c.updateProjectionMatrix(); c.updateMatrixWorld();
+  const d = m === 'tete' ? visageVersCamera(p, c, 0.5) : m === 'glisse' ? visageVersCamera(p, c, 0.35, { methode: 'glisse' }) : 0;
+  return fin({ scene, D, camera: c, persos: [p], attendu: { gros: true, dos: true }, titre: `Malo à ${deg}° · ${ROT_METHODES[m]}`, extra: { methode: m, angle_corps: deg, rotation_tete_deg: +THREE.MathUtils.radToDeg(d || 0).toFixed(1) }, W, H, triche: 0 });
 });
 
 // ======================= PHASE 2 : 12 expressions, gros plan et plan moyen ; 3 expressions × 5 morphologies =======================
@@ -157,58 +173,63 @@ for (const f of [...MORPHOS, 'yasmine']) for (const e of ['joie', 'colere', 'ple
 });
 
 // ======================= PHASE 3 : scènes à plusieurs =======================
+// Règle de cadrage des groupes en 9:16 : personnages étagés en profondeur (les têtes s'étagent en hauteur), caméra légèrement
+// plongeante, plan américain (coupe à mi-cuisse), seules les têtes doivent tenir entre les bords. Contrôle : sol + plafond vides ≤ 35 %.
 T('p3_discussion', 3, 1080, 1920, 'Deux personnages qui discutent', (r, W, H) => {
   const { scene, D } = monde('salon', {}, r);
-  const a = acteur(scene, D, 'malo', { p: [-0.5, 0, 0.5], ry: 0.75, expr: 'parle', regard: [0.7, 0], pose: { shR: [-0.6, 0, 0.35], elR: [-1.3, 0, 0] } });
-  const b = acteur(scene, D, 'ines', { p: [0.5, 0, 0.45], ry: -0.75, expr: 'mefiance', pose: { shL: [-0.3, 0, -0.1], elL: [-1.6, 0, 0], shR: [-0.3, 0, 0.1], elR: [-1.6, 0, 0] } });
-  const c = cam(W, H); cadrer(c, [reperes(a), reperes(b)], 'PM', { W, H });
-  return fin({ scene, D, camera: c, persos: [a, b], titre: 'Deux personnages qui discutent (salon)', W, H });
+  const a = acteur(scene, D, 'malo', { p: [-0.2, 0, 0.95], ry: 0.7, expr: 'parle', regard: [0.6, 0], pose: { shR: [-0.6, 0, 0.35], elR: [-1.3, 0, 0] } });
+  const b = acteur(scene, D, 'ines', { p: [0.24, 0, -0.55], ry: -0.45, expr: 'mefiance', pose: { shL: [-0.3, 0, -0.1], elL: [-1.6, 0, 0], shR: [-0.3, 0, 0.1], elR: [-1.6, 0, 0] } });
+  const c = cam(W, H); cadrerGroupe(c, [reperes(a), reperes(b)], { W, H, fov: 34, elev: 20, coupe: 'cuisse', cotes: 'tete', marge: 0.04, bas: 0.0, haut: 0.06, plafond: D.plafond });
+  return fin({ scene, D, camera: c, persos: [a, b], titre: 'Deux personnages qui discutent, étagés, plan américain (salon)', W, H });
 });
 T('p3_table', 3, 1080, 1920, 'Trois personnages autour d’une table', (r, W, H) => {
-  const { scene, D } = monde('cuisine', {}, r), [g, m, d] = D.places.table;
+  // 9:16 : les deux places latérales avancent vers les coins avant de la table (têtes en triangle, plus d'étalement en largeur)
+  const { scene, D } = monde('cuisine', { places: [[-0.5, 0.42, 0.7], [0, -0.68, 0], [0.5, 0.42, -0.7]] }, r), [g, m, d] = D.places.table;
   const who = [['odette', g, 'sourire', [0.8, 0]], ['lea', m, 'joie', [0, 0]], ['bernard', d, 'parle', [-0.8, 0]]];
-  const persos = who.map(([f, [x, z, ry], e, reg]) => { const sp = { ...FICHES[f], objet: null };
+  const persos = who.map(([f, [x, z, ry], e, reg]) => {
     const p = acteur(scene, D, f, { p: [x + Math.sin(ry) * 0.02, 0, z + Math.cos(ry) * 0.02], ry, expr: e, regard: [reg[0] * 0.7, reg[1]], assis: true, objet: undefined });
-    void sp; asseoir(p, ECHELLE.assise + 0.025); mainsSurTable(p, D.places.tableY); return p; });
-  const c = cam(W, H); cadrerGroupe(c, persos.map(reperes), { W, H, fov: 40, elev: 14, bas: 0.14, haut: 0.1, plafond: D.plafond });
-  return fin({ scene, D, camera: c, persos, titre: 'Trois personnages autour d’une table (cuisine)', W, H });
+    asseoir(p, ECHELLE.assise + 0.025); mainsSurTable(p, D.places.tableY); return p; });
+  // caméra plus haute (le plateau ne cache plus les bassins), cadrage coupé juste sous le plateau
+  const c = cam(W, H); cadrerGroupe(c, persos.map(reperes), { W, H, fov: 24, elev: 31, coupe: ECHELLE.table - 0.12, cotes: 'tete', marge: 0.03, bas: 0.0, haut: 0.05 }); // plafond à sens unique : invisible du dessus
+  return fin({ scene, D, camera: c, persos, titre: 'Trois personnages autour d’une table, plongée (cuisine)', attendu: { table: true }, W, H });
 });
 T('p3_cinq', 3, 1080, 1920, 'Cinq personnages dans une pièce', (r, W, H) => {
   const { scene, D } = monde('salon', {}, r);
-  const b = acteur(scene, D, 'bernard', { p: [-0.5, 0, -1.6], ry: 0, expr: 'rire', assis: true }); asseoir(b, ECHELLE.canape + 0.02); mainsSurGenoux(b);
-  const o = acteur(scene, D, 'odette', { p: [0.5, 0, -1.55], ry: -0.1, expr: 'sourire', assis: true, objet: null }); asseoir(o, ECHELLE.canape + 0.02); mainsSurGenoux(o);
-  const g = acteur(scene, D, 'gaspard', { p: [1.05, 0, -0.55], ry: -0.45, expr: 'surprise' });
-  const h = acteur(scene, D, 'hugo', { p: [-1.0, 0, -0.35], ry: 0.4, expr: 'mefiance', pose: { shL: [-0.3, 0, -0.1], elL: [-1.7, 0, 0], shR: [-0.3, 0, 0.1], elR: [-1.7, 0, 0] } });
-  const l = acteur(scene, D, 'lea', { p: [0.15, 0, 0.75], ry: -0.1, expr: 'joie', pose: { shR: [-0.2, 0, 1.4], elR: [0, 0, 0.6] } });
-  const c = cam(W, H); cadrerGroupe(c, [b, o, g, h, l].map(reperes), { W, H, fov: 42, elev: 9, bas: 0.08, plafond: D.plafond });
-  return fin({ scene, D, camera: c, persos: [b, o, g, h, l], titre: 'Cinq personnages dans une pièce, étagés en profondeur (salon)', W, H });
+  const b = acteur(scene, D, 'bernard', { p: [-0.42, 0, -1.6], ry: 0.1, expr: 'rire', assis: true }); asseoir(b, ECHELLE.canape + 0.02); mainsSurGenoux(b);
+  const o = acteur(scene, D, 'odette', { p: [0.42, 0, -1.55], ry: -0.1, expr: 'sourire', assis: true, objet: null }); asseoir(o, ECHELLE.canape + 0.02); mainsSurGenoux(o);
+  const g = acteur(scene, D, 'gaspard', { p: [0.78, 0, -0.6], ry: -0.35, expr: 'surprise' });
+  const h = acteur(scene, D, 'hugo', { p: [0.0, 0, -2.32], ry: 0.0, expr: 'mefiance', pose: { shL: [-0.3, 0, -0.1], elL: [-1.7, 0, 0], shR: [-0.3, 0, 0.1], elR: [-1.7, 0, 0] } });
+  const l = acteur(scene, D, 'lea', { p: [-0.5, 0, 0.05], ry: 0.15, expr: 'joie', pose: { shR: [-0.2, 0, 1.4], elR: [0, 0, 0.6] } });
+  const c = cam(W, H); cadrerGroupe(c, [b, o, g, h, l].map(reperes), { W, H, fov: 26, elev: 24, coupe: 'cuisse', cotes: 'tete', marge: 0.03, bas: 0.0, haut: 0.05 });
+  return fin({ scene, D, camera: c, persos: [b, o, g, h, l], titre: 'Cinq personnages sur trois plans : assis, debout derrière, debout devant (salon)', W, H });
 });
-for (const [k, loin] of [['epaule_loin', true], ['epaule_pres', false]]) T(`p3_${k}`, 3, 1080, 1920, loin ? 'Se tenir par les épaules (main sur l’épaule opposée)' : 'Se tenir par les épaules (main sur l’épaule proche)', (r, W, H) => {
+// Contact : main posée sur l'épaule PROCHE du partenaire (mainSurEpaule) ; l'épaule opposée est abandonnée.
+for (const [k, az, mutuel] of [['epaule_face', 0, false], ['epaule_trois_quarts', -0.55, false], ['epaule_mutuel', 0, true]]) T(`p3_${k}`, 3, 1080, 1920, `Main sur l’épaule proche (${k})`, (r, W, H) => {
   const { scene, D } = monde('rue', {}, r);
-  const a = acteur(scene, D, 'malo', { p: [-0.32, 0, 0.4], ry: 0.12, expr: 'rire' }), b = acteur(scene, D, 'hugo', { p: [0.3, 0, 0.4], ry: -0.12, expr: 'joie' });
-  const ra = reperes(a), rb = reperes(b);
-  // Malo (bras côté Hugo = R) vers l'épaule de Hugo ; Hugo (bras côté Malo = L) vers l'épaule de Malo
-  const tA = (loin ? rb.epaules[1] : rb.epaules[0]).clone().add(new THREE.Vector3(0, 0.05, -0.02)), tB = (loin ? ra.epaules[0] : ra.epaules[1]).clone().add(new THREE.Vector3(0, 0.05, -0.02));
-  const okA = atteindre(a, 'R', tA.toArray(), [0.2, 0.3, -1]), okB = atteindre(b, 'L', tB.toArray(), [-0.2, 0.3, -1]);
-  const c = cam(W, H); cadrer(c, [reperes(a), reperes(b)], 'PM', { W, H });
-  return fin({ scene, D, camera: c, persos: [a, b], titre: `Se tenir par les épaules, main sur l’épaule ${loin ? 'opposée' : 'proche'} (rue)`, extra: { portee: { malo: okA, hugo: okB } }, W, H });
+  const a = acteur(scene, D, 'malo', { p: [-0.33, 0, 0.4], ry: 0.15, expr: 'rire' }), b = acteur(scene, D, 'hugo', { p: [0.33, 0, 0.35], ry: -0.15, expr: 'joie' });
+  const ma = mainSurEpaule(a, b), mb = mutuel ? mainSurEpaule(b, a) : null;
+  const c = cam(W, H); cadrerGroupe(c, [reperes(a), reperes(b)], { W, H, fov: 32, elev: 6, azimut: az, coupe: 'cuisse', cotes: 'tete', marge: 0.04, bas: 0.0, haut: 0.06 });
+  return fin({ scene, D, camera: c, persos: [a, b], titre: `Main sur l’épaule proche${mutuel ? ', les deux' : ''}${az ? ', vue de trois-quarts' : ''} (rue)`, extra: { portee: { malo: ma.ok, hugo: mb ? mb.ok : null } }, W, H });
 });
 T('p3_objet', 3, 1080, 1920, 'Un personnage qui tient un objet', (r, W, H) => {
   const { scene, D } = monde('chambre', {}, r);
-  const p = acteur(scene, D, 'lea', { p: [-0.25, 0, 1.0], ry: 0.2, expr: 'surprise', regard: [0, -0.5] });
+  const p = acteur(scene, D, 'lea', { p: [-0.2, 0, 1.0], ry: 0.2, expr: 'surprise', regard: [0, -0.5] });
   const rp = reperes(p), f = new THREE.Vector3(0, 0, 1).applyQuaternion(p.root.quaternion), base = rp.tete.clone().add(f.clone().multiplyScalar(0.32)); base.y = rp.hanches.y + 0.28;
   atteindre(p, 'R', base.clone().add(new THREE.Vector3(0.09, 0, 0).applyQuaternion(p.root.quaternion)).toArray(), [0.8, -0.6, -0.3]);
   atteindre(p, 'L', base.clone().add(new THREE.Vector3(-0.09, 0, 0).applyQuaternion(p.root.quaternion)).toArray(), [-0.8, -0.6, -0.3]);
   const livre = objetEnMain(p.ctx, p.J.haR, 'livre', p.R); livre.position.set(-0.08, 0.02, 0.02); livre.rotation.set(-0.5, 0, 0);
-  const b = acteur(scene, D, 'malo', { p: [0.75, 0, -0.2], ry: -0.5, expr: 'sourire', objet: { main: 'R', type: 'tasse' }, pose: { shR: [-0.45, 0, 0.15], elR: [-1.4, 0, 0] } });
-  const c = cam(W, H); cadrerGroupe(c, [reperes(p), reperes(b)], { W, H, fov: 38, elev: 4, bas: 0.2, vise: 0.55 });
+  const b = acteur(scene, D, 'malo', { p: [0.42, 0, 0.2], ry: -0.5, expr: 'sourire', objet: { main: 'R', type: 'tasse' }, pose: { shR: [-0.45, 0, 0.15], elR: [-1.4, 0, 0] } });
+  const c = cam(W, H); cadrerGroupe(c, [reperes(p), reperes(b)], { W, H, fov: 34, elev: 12, coupe: 'cuisse', cotes: 'tete', marge: 0.04, bas: 0.0, haut: 0.06, plafond: D.plafond });
   return fin({ scene, D, camera: c, persos: [p, b], titre: 'Tenir un objet : livre à deux mains, tasse (chambre)', W, H });
 });
-T('p3_assis', 3, 1080, 1920, 'Un personnage assis sur une chaise', (r, W, H) => {
-  const { scene, D } = monde('cuisine', {}, r), [x, z, ry] = D.places.table[0];
-  const p = acteur(scene, D, 'odette', { p: [x + Math.sin(ry) * 0.02, 0, z + Math.cos(ry) * 0.02], ry, expr: 'tristesse', assis: true, objet: null }); asseoir(p, ECHELLE.assise + 0.025); mainsSurGenoux(p);
-  const c = cam(W, H); cadrer(c, reperes(p), 'PL', { W, H, ry, azimut: -0.45, fov: 34 });
-  return fin({ scene, D, camera: c, persos: [p], titre: 'Assise sur une chaise, mains sur les genoux (cuisine)', W, H });
+// Assise lisible : chaise libre (rien entre la caméra et le bassin), vue de trois-quarts du côté ouvert, caméra à hauteur de poitrine
+// assise : on voit la cuisse à l'horizontale, le genou plié, l'assise et le dossier de la chaise.
+for (const [k, az] of [['assis', 0.6], ['assis_profil', 1.25]]) T(`p3_${k}`, 3, 1080, 1920, 'Un personnage assis sur une chaise', (r, W, H) => {
+  const { scene, D } = monde('cuisine', {}, r), ry = 0.35, pos = [-0.55, 0, 1.45];
+  chaise(scene, pos, ry, MAT.bois(0x9a7048));
+  const p = acteur(scene, D, 'odette', { p: [pos[0] + Math.sin(ry) * 0.02, 0, pos[2] + Math.cos(ry) * 0.02], ry, expr: 'tristesse', assis: true, objet: null }); asseoir(p, ECHELLE.assise + 0.025); mainsSurGenoux(p);
+  const c = cam(W, H); cadrerGroupe(c, [reperes(p)], { W, H, fov: 32, elev: 5, azimut: ry + az, marge: 0.06, bas: 0.04, haut: 0.06, plafond: D.plafond });
+  return fin({ scene, D, camera: c, persos: [p], titre: `Assise sur une chaise libre, vue ${az > 1 ? 'presque de profil' : 'de trois-quarts'} (cuisine)`, attendu: { pieds: true }, W, H });
 });
 
 // ======================= PHASE 4 : décors et matières =======================
@@ -250,10 +271,11 @@ for (const [k, o] of [['jour', {}], ['nuit', { nuit: true }]]) T(`p5_distances_$
 });
 T('p5_foule_9x16', 5, 1080, 1920, 'Groupe serré en 9:16', (r, W, H) => {
   const { scene, D } = monde('rue', {}, r);
-  const persos = [['gaspard', [0.55, 0, -0.6], 'determination'], ['hugo', [-0.5, 0, -0.5], 'mefiance'], ['bernard', [0.1, 0, 0.05], 'rire'], ['odette', [-0.75, 0, 0.55], 'sourire'], ['lea', [0.6, 0, 0.7], 'joie']]
+  // trois rangs en profondeur, décalés en quinconce : les têtes ne se touchent pas et s'étagent en hauteur
+  const persos = [['gaspard', [0.46, 0, -1.9], 'determination'], ['hugo', [-0.46, 0, -1.85], 'mefiance'], ['bernard', [0.0, 0, -0.85], 'rire'], ['odette', [-0.31, 0, 0.15], 'sourire'], ['lea', [0.3, 0, 0.25], 'joie']]
     .map(([f, p, e]) => acteur(scene, D, f, { p, ry: 0, expr: e }));
-  const c = cam(W, H); cadrer(c, persos.map(reperes), 'PL', { W, H });
-  return fin({ scene, D, camera: c, persos, titre: 'Groupe de cinq, serré, plan en pied 9:16 (rue)', attendu: { pieds: true }, W, H });
+  const c = cam(W, H); cadrerGroupe(c, persos.map(reperes), { W, H, fov: 34, elev: 32, coupe: 'cuisse', cotes: 'tete', marge: 0.03, bas: 0.0, haut: 0.05 });
+  return fin({ scene, D, camera: c, persos, titre: 'Groupe de cinq en quinconce, plongée, plan américain 9:16 (rue)', W, H });
 });
 
 export const ORDRE = Object.keys(TESTS);

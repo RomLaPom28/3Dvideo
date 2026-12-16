@@ -7,7 +7,11 @@
  "params": {
   "titre": "Personnages de 3 à 13 m de la caméra (rue, jour)",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": {
+   "methode": "rotation de la tête",
+   "k": 0.5,
+   "max_rad": 0.6
+  },
   "camera": {
    "position": [
     0,
@@ -149,17 +153,6 @@
   "issues": [
    {
     "level": "alerte",
-    "kind": "lisibilité",
-    "msg": "Léa : se détache mal du fond (écart de couleur ΔE 14 entre le vêtement et le décor autour, seuil 15)",
-    "box": [
-     561.7323724506832,
-     1290.3495188294928,
-     973.4879155339056,
-     1702.105061912715
-    ]
-   },
-   {
-    "level": "alerte",
     "kind": "superposition",
     "msg": "Bernard : seulement 23 % du personnage est visible",
     "box": [
@@ -167,17 +160,6 @@
      520.7094973324663,
      420.14193569681515,
      693.8957975555816
-    ]
-   },
-   {
-    "level": "alerte",
-    "kind": "lisibilité",
-    "msg": "Odette : se détache mal du fond (écart de couleur ΔE 11 entre le vêtement et le décor autour, seuil 15)",
-    "box": [
-     711.5804297743207,
-     541.5219259192324,
-     831.7923290196775,
-     661.7338251645892
     ]
    }
   ],
@@ -190,10 +172,10 @@
      "tete_px": 206,
      "oeil_px": 82,
      "contour_px": 10.3,
-     "face": 0.91,
-     "lum_fond": 0.64,
-     "lum_perso": 0.58,
-     "ecart_couleur": 14
+     "face": 0.92,
+     "lum_fond": 0.55,
+     "lum_perso": 0.59,
+     "ecart_couleur": 16
     },
     {
      "nom": "Malo",
@@ -203,21 +185,21 @@
      "oeil_px": 74,
      "contour_px": 9.3,
      "face": 0.98,
-     "lum_fond": 0.53,
-     "lum_perso": 0.42,
-     "ecart_couleur": 17
+     "lum_fond": 0.48,
+     "lum_perso": 0.37,
+     "ecart_couleur": 25
     },
     {
      "nom": "Inès",
-     "visible": 0.99,
+     "visible": 1,
      "distance": 6.51,
      "tete_px": 122,
      "oeil_px": 49,
      "contour_px": 6.1,
      "face": 0.99,
      "lum_fond": 0.55,
-     "lum_perso": 0.33,
-     "ecart_couleur": 29
+     "lum_perso": 0.4,
+     "ecart_couleur": 33
     },
     {
      "nom": "Bernard",
@@ -226,30 +208,30 @@
      "tete_px": 87,
      "oeil_px": 35,
      "contour_px": 4.3,
-     "face": 0.99,
-     "lum_fond": 0.51,
-     "lum_perso": 0.43,
-     "ecart_couleur": 20
+     "face": 1
     },
     {
      "nom": "Odette",
-     "visible": 0.89,
+     "visible": 0.9,
      "distance": 12.73,
      "tete_px": 60,
      "oeil_px": 24,
      "contour_px": 3,
      "face": 0.99,
-     "lum_fond": 0.54,
-     "lum_perso": 0.52,
-     "ecart_couleur": 11
+     "lum_fond": 0.5,
+     "lum_perso": 0.29,
+     "ecart_couleur": 39
     }
-   ]
+   ],
+   "vide_haut": 0.26,
+   "vide_bas": 0,
+   "couverture": 0.36
   }
  },
  "temps_ms": {
-  "construction": 10488,
-  "rendu": 6517,
-  "controle": 10129,
-  "total_page": 31110
+  "construction": 9620,
+  "rendu": 7310,
+  "controle": 9107,
+  "total_page": 34929
  }
 }

@@ -7,12 +7,12 @@
  "params": {
   "titre": "Bernard (Adulte corpulent) · Profil",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
-    1.022,
-    5.361
+    1.027,
+    5.387
    ],
    "fov": 22
   },
@@ -43,8 +43,8 @@
    }
   ],
   "vue": "profil",
-  "hauteur_m": 1.9,
-  "tetes": 3.07
+  "hauteur_m": 1.91,
+  "tetes": 3.08
  },
  "qa": {
   "issues": [],
@@ -53,22 +53,25 @@
     {
      "nom": "Bernard",
      "visible": 1,
-     "distance": 5.36,
-     "tete_px": 161,
+     "distance": 5.39,
+     "tete_px": 160,
      "oeil_px": 64,
      "contour_px": 8,
      "face": 0,
-     "lum_fond": 0.83,
-     "lum_perso": 0.34,
-     "ecart_couleur": 53
+     "lum_fond": 0.81,
+     "lum_perso": 0.28,
+     "ecart_couleur": 61
     }
-   ]
+   ],
+   "vide_haut": 0.07,
+   "vide_bas": 0,
+   "couverture": 0.29
   }
  },
  "temps_ms": {
-  "construction": 395,
-  "rendu": 6137,
-  "controle": 6742,
-  "total_page": 16029
+  "construction": 3345,
+  "rendu": 15715,
+  "controle": 2796,
+  "total_page": 24198
  }
 }

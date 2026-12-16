@@ -7,12 +7,12 @@
  "params": {
   "titre": "Léa (Enfant) · Dos",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
-    0.665,
-    3.522
+    0.662,
+    3.51
    ],
    "fov": 22
   },
@@ -43,8 +43,8 @@
    }
   ],
   "vue": "dos",
-  "hauteur_m": 1.21,
-  "tetes": 2.42
+  "hauteur_m": 1.2,
+  "tetes": 2.41
  },
  "qa": {
   "issues": [],
@@ -53,22 +53,25 @@
     {
      "nom": "Léa",
      "visible": 1,
-     "distance": 3.52,
-     "tete_px": 197,
+     "distance": 3.51,
+     "tete_px": 198,
      "oeil_px": 79,
      "contour_px": 9.9,
      "face": -1,
-     "lum_fond": 0.79,
-     "lum_perso": 0.52,
-     "ecart_couleur": 29
+     "lum_fond": 0.75,
+     "lum_perso": 0.62,
+     "ecart_couleur": 22
     }
-   ]
+   ],
+   "vide_haut": 0.1,
+   "vide_bas": 0.01,
+   "couverture": 0.3
   }
  },
  "temps_ms": {
-  "construction": 362,
-  "rendu": 6165,
-  "controle": 6531,
-  "total_page": 15067
+  "construction": 599,
+  "rendu": 12009,
+  "controle": 12584,
+  "total_page": 25852
  }
 }

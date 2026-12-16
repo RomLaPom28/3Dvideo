@@ -7,7 +7,7 @@
  "params": {
   "titre": "Coiffure « longs » · Profil",
   "ambiance": "jour",
-  "triche_visage": 0.35,
+  "triche_visage": 0,
   "camera": {
    "position": [
     0,
@@ -48,17 +48,20 @@
      "oeil_px": 116,
      "contour_px": 14.5,
      "face": 0,
-     "lum_fond": 0.79,
-     "lum_perso": 0.23,
-     "ecart_couleur": 57
+     "lum_fond": 0.75,
+     "lum_perso": 0.46,
+     "ecart_couleur": 28
     }
-   ]
+   ],
+   "vide_haut": 0.16,
+   "vide_bas": 0,
+   "couverture": 0.57
   }
  },
  "temps_ms": {
-  "construction": 1387,
-  "rendu": 7176,
-  "controle": 2640,
-  "total_page": 16008
+  "construction": 2187,
+  "rendu": 17244,
+  "controle": 3430,
+  "total_page": 26011
  }
 }
