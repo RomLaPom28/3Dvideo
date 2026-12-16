@@ -39,6 +39,15 @@ Options : `glasses`, `mustache`, `freckles`, `look: [x, y]` (direction du regard
 Les yeux font 0,17 rad (0,20 pour la peur et la surprise). Joues roses toujours présentes, sauf pour `shy`, qui a de grosses joues.
 Pour un animal ou un monstre, on garde les mêmes yeux. On ajoute seulement museau, crocs ou sourcils.
 
+**Moteur (phase A, `charte.js`)** : un visage est un vecteur de paramètres (`NEUTRAL`), les humeurs sont des préréglages (`EXPR`).
+- `face({ mood, ...surcharges })` : API historique, inchangée pour les scènes existantes.
+- `expr(mood, over)` → paramètres ; `mixFace(a, b, t)` → mélange ; `updateFace(tête, P)` redessine sur place (vidéo, redessin seulement si P change).
+- Paramètres utiles : `eyeOpen` (clignement), `mouthOpen` / `round` / `mouthW` (parole), `slit` (pupille fendue, menace), `eyeShape: 'glow'` (merveilleux), `lookX/lookY`.
+- Matériaux par registre : `mat(couleur, 'doux' | 'merveilleux' | 'menace')` (`lib.js`), indépendant de `setShading()`.
+- Contour constant à l'écran : `STYLE.outlineRef = <distance>` (désactivé par défaut ; essai : `node render.mjs 9,17 --ol=6`).
+- Coiffures : toutes dans `hair()` (9 styles).
+Planche de contrôle : `out/charte_visages_mix.png` (indice 25).
+
 ## 4. Variété des personnages
 On varie en priorité la coiffure (`curly`, `bowl`, `bun`, `spiky`, `ponytail`, `afro`, `bald`, `cap`, `bob`), puis la couleur de peau (`PALETTE.skins`), la taille (`scale` de 0,85 pour un enfant à 1,08 pour un adulte), les accessoires et la couleur du manteau.
 **Deux personnages d'une même scène ne partagent jamais la même coiffure et la même couleur de manteau.**

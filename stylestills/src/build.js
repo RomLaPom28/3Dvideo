@@ -1,9 +1,10 @@
 // Constructeurs réutilisables : humain, décors, accessoires.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { part, limb, toon, soft, flat, head, eye, rng } from './lib.js';
+import { part, limb, toon, soft, flat, head, eye, rng, INK } from './lib.js';
+import { hair } from './charte.js';
 
-export const INK = '#15110f';
+export { INK };
 
 export function canvasTex(w, h, draw, repeat) {
   const c = document.createElement('canvas');
@@ -23,7 +24,7 @@ export function human(parent, o) {
   const {
     p = [0, 0, 0], ry = 0, scale = 1,
     skin = 0xe9c9a6, coat = 0x2f6fd6, pants = 0x22305a, shoes = 0x3a2a22,
-    scarf, hair = 0x1b1714, hairStyle = 'curly', face, armL, armR, buttons = true, seed = 1, neck = 0,
+    scarf, hair: hairColor = 0x1b1714, hairStyle = 'curly', face, armL, armR, buttons = true, seed = 1, neck = 0,
   } = o;
   const g = new THREE.Group();
   g.position.set(...p); g.rotation.y = ry; g.scale.setScalar(scale);
@@ -57,43 +58,11 @@ export function human(parent, o) {
   const r = 0.52;
   if (neck) limb(g, [0, 1.05, 0], [0, 1.1 + neck, 0], 0.11, toon(skin), 0.02);
   const hd = head(g, { r, skin, p: [0, 1.1 + neck + r * 0.86, 0], face });
-  // cheveux
-  const R = rng(seed);
-  const hm = toon(hair);
-  if (hairStyle === 'curly') {
-    part(hd, new THREE.SphereGeometry(r * 1.05, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.4), hm, { r: [-0.3, 0, 0], o: 0.03 });
-    for (let i = 0; i < 14; i++) {
-      const th = R() * Math.PI * 2, ph = 0.1 + R() * 0.6;
-      const dir = new THREE.Vector3(Math.sin(ph) * Math.cos(th), Math.cos(ph), Math.sin(ph) * Math.sin(th));
-      dir.applyAxisAngle(new THREE.Vector3(1, 0, 0), -0.3);
-      if (dir.z > 0.3 && dir.y < 0.8) continue; // dégager le front
-      part(hd, new THREE.SphereGeometry(r * (0.2 + R() * 0.12), 16, 12), hm, { p: dir.multiplyScalar(r * 0.95).toArray(), o: 0.025 });
-    }
-  } else if (hairStyle === 'spiky') {
-    // mèches : cônes aplatis qui partent du crâne et retombent (frange, côtés, nuque)
-    part(hd, new THREE.SphereGeometry(r * 1.04, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.45), hm, { r: [-0.2, 0, 0], o: 0.025 });
-    const locks = [];
-    for (let i = 0; i < 7; i++) locks.push([-0.75 + i * 0.25, 0.82, 0.32]);         // frange courte, au-dessus des sourcils
-    for (let i = 0; i < 9; i++) locks.push([Math.PI * (0.45 + i * 0.14), 0.3, 1.0]);  // côtés et nuque
-    for (const [a, el, len] of locks) {
-      const dir = new THREE.Vector3(Math.sin(a), 0, Math.cos(a));
-      const base = dir.clone().multiplyScalar(r * 0.78).add(new THREE.Vector3(0, r * el, 0));
-      const tip = dir.clone().multiplyScalar(r * 1.02).add(new THREE.Vector3(0, r * (el - 0.55 * len) + (R() - 0.5) * 0.06, 0));
-      tip.x += (R() - 0.5) * 0.08;
-      const m = part(hd, new THREE.ConeGeometry(r * 0.2, base.distanceTo(tip) + 0.12, 10), hm, { p: base.clone().add(tip).multiplyScalar(0.5).toArray(), s: [1, 1, 0.45], o: 0.02 });
-      m.quaternion.setFromUnitVectors(new THREE.Vector3(0, -1, 0), tip.clone().sub(base).normalize());
-      m.rotateY(a);
-    }
-  } else if (hairStyle === 'bowl') {
-    part(hd, new THREE.SphereGeometry(r * 1.05, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.42), hm, { r: [-0.35, 0, 0], o: 0.03 });
-  } else if (hairStyle === 'bun') {
-    part(hd, new THREE.SphereGeometry(r * 1.04, 48, 24, 0, Math.PI * 2, 0, Math.PI * 0.4), hm, { r: [-0.3, 0, 0], o: 0.03 });
-    part(hd, new THREE.SphereGeometry(r * 0.32, 24, 16), hm, { p: [0, r * 1.02, -r * 0.25] });
-  }
+  hair(hd, hairStyle, hairColor, r, seed);
   return { g, head: hd };
 }
 
-// Visage humain standard.
+// Visage humain historique (images 1 à 8). Nouvelles scènes : face() de charte.js.
 export function humanFace({ look = [0, 0], mood = 'smile', brows = 'up', lidColor } = {}) {
   return (f) => {
     f.lidColor = lidColor;

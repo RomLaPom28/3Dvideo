@@ -1,15 +1,12 @@
 // Test « La ville qui se cache » : adaptation du concept d'une vidéo US (zombies + 100 bunkers) dans la charte.
 // Personnages registre doux (tête ronde), zombies registre menace (ombrage dur, yeux lumineux, dents 3D).
 import * as THREE from 'three';
-import { part, limb, tube, toon, soft, flat, rng, setShading, makeGrad, faceTexture } from './lib.js';
+import { part, limb, tube, toon, soft, flat, rng, setShading, makeGrad, faceTexture, glow, mat as regMat } from './lib.js';
 import { human, canvasTex, rbox, skyTex, INK, shade } from './build.js';
 import { townHouse, softLight, checker, mat } from './scenes2.js';
 import { face, hair } from './charte.js';
 
-const HARD = makeGrad([70, 150, 235]);
-const HM = new Map();
-const hard = (c, o = {}) => { const k = c + JSON.stringify(o); if (!HM.has(k)) HM.set(k, new THREE.MeshToonMaterial({ color: c, gradientMap: HARD, ...o })); return HM.get(k); };
-const glow = (hex, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k) });
+const hard = (c, o = {}) => regMat(c, 'menace', o);
 const cam = (pos, look, fov, up) => { const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, 0.05, 400); if (up) c.up.set(...up); c.position.set(...pos); c.lookAt(...look); return c; };
 const onSphere = (r, lon, lat, k = 1) => [r * k * Math.sin(lon) * Math.cos(lat), r * k * Math.sin(lat), r * k * Math.cos(lon) * Math.cos(lat)];
 const POST = (bloom = 0.5) => ({ ao: 0.9, bloom, grain: 0.04 });

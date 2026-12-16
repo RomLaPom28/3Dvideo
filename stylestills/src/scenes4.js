@@ -1,15 +1,13 @@
 // Registre « MENACE » : même grammaire (contour, lumière, étalonnage), dessin opposé aux personnages.
 // Yeux petits, fendus ou lumineux ; dents en 3D ; silhouette pointue ; ombrage dur ; contre-jour et lumière par en dessous.
 import * as THREE from 'three';
-import { part, limb, tube, soft, flat, rng, setShading, makeGrad } from './lib.js';
+import { part, limb, tube, soft, flat, rng, setShading, makeGrad, glow, mat as regMat } from './lib.js';
 import { human, canvasTex, skyTex } from './build.js';
 import { townHouse, softLight } from './scenes2.js';
 import { face } from './charte.js';
 import { boat } from './scenes3.js';
 
-const HARD = makeGrad([70, 150, 235]);
-const hard = (c, o = {}) => new THREE.MeshToonMaterial({ color: c, gradientMap: HARD, ...o });
-const glow = (hex, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k) });
+const hard = (c, o = {}) => regMat(c, 'menace', o);
 const cam = (pos, look, fov) => { const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, 0.05, 400); c.position.set(...pos); c.lookAt(...look); return c; };
 const V = (a) => new THREE.Vector3(...a);
 function orient(obj, dir) { obj.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize()); return obj; }
@@ -117,7 +115,7 @@ function scaryShark(parent, p, rot) {
   const pos = geo.attributes.position, nor = geo.attributes.normal, col = [];
   for (let i = 0; i < pos.count; i++) { const ny = nor.getY(i), t = THREE.MathUtils.smoothstep(ny, -0.35, 0.05); const c = new THREE.Color(0xe9ece8).lerp(new THREE.Color(0x34495a), t); col.push(c.r, c.g, c.b); }
   geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  part(g, geo, new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: HARD }), { o: 0.045 });
+  part(g, geo, regMat(0xffffff, 'menace', { vertexColors: true }), { o: 0.045 });
   const top = hard(0x34495a), white = hard(0xe9ece8), tooth = hard(0xf4efe2), gum = hard(0xb03848), throat = flat(0x1a0408);
   // gueule : intérieur sombre, gencives, deux rangées de dents
   part(g, new THREE.SphereGeometry(0.5, 24, 16), throat, { p: [0, -0.42, 1.2], s: [1.0, 0.75, 0.7], o: 0, shadow: false });

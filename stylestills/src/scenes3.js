@@ -1,13 +1,12 @@
 // Planches de la charte (expressions, personnages) et scènes mixtes « @novembreville + lumière cinéma ».
 import * as THREE from 'three';
-import { part, limb, tube, toon, soft, flat, head, eye, rng, setShading } from './lib.js';
+import { part, limb, tube, toon, soft, flat, head, eye, rng, setShading, glow } from './lib.js';
 import { human, canvasTex, rbox, skyTex, INK } from './build.js';
 import { cat, dragon } from './scenes.js';
 import { wallpaper, planks, mat, softLight, townHouse, bareTree } from './scenes2.js';
-import { face, hair } from './charte.js';
+import { face, hair, expr, mixFace, updateFace } from './charte.js';
 
 const cam = (pos, look, fov) => { const c = new THREE.PerspectiveCamera(fov, 1080 / 1920, 0.05, 400); c.position.set(...pos); c.lookAt(...look); return c; };
-const glow = (hex, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k) });
 function label(parent, text, p, size = 0.22, color = '#3a3028') {
   const t = canvasTex(512, 96, (g, W, H) => { g.fillStyle = color; g.font = '800 64px Fraunces'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, W / 2, H / 2); });
   part(parent, new THREE.PlaneGeometry(size * 512 / 96, size), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }), { p, o: 0, shadow: false });
@@ -35,6 +34,31 @@ export function sheetExpressions() {
     label(s, name, [x, y - 0.8, 0.4], 0.22);
   });
   const c = new THREE.OrthographicCamera(-2.3, 2.3, 4.09, -4.09, 0.1, 50); c.position.set(0, 3.45, 12); c.lookAt(0, 3.45, 0);
+  return { scene: s, camera: c, sub: '', post: { ao: 0.6, bloom: 0, grain: 0.02 } };
+}
+
+// ============ Planche 1 bis : visage paramétrique (mélanges, clignement, parole, registres) ============
+// Toutes les têtes passent par updateFace() : même chemin que l'animation vidéo.
+export function sheetFaceMix() {
+  setShading('flat');
+  const s = new THREE.Scene(); studio(s, '#f3ece0', '#e6dac6');
+  const E = (m, o) => expr(m, { lookX: 0.2, ...o });
+  const cells = [
+    [E('calm'), 'calme'], [mixFace(E('calm'), E('scared'), 0.5), 'calme→peur'], [E('scared'), 'peur'],
+    [E('happy'), 'joie'], [mixFace(E('happy'), E('angry'), 0.5), 'joie→colère'], [E('angry'), 'colère'],
+    [E('calm', { eyeOpen: 0.55 }), 'clignement 1'], [E('calm', { eyeOpen: 0.2 }), 'clignement 2'], [E('calm', { eyeOpen: 0, closeDir: 0 }), 'clignement 3'],
+    [E('talk', { mouthOpen: 0, mouthW: 0.06 }), 'parole « m »'], [E('talk', { mouthOpen: 0.09, mouthW: 0.09, round: 0.6 }), 'parole « a »'], [E('talk', { mouthW: 0.05, mouthOpen: 0.06 }), 'parole « o »'],
+    [E('angry', { slit: 0.85, blush: 0 }), 'menace'], [E('calm', { eyeShape: 'glow', blush: 0, mouthW: 0.05, smile: 0.02 }), 'merveilleux'], [mixFace(E('sad'), E('cry'), 0.3), 'triste→pleurs'],
+  ];
+  const skins = ['#e9c9a6', '#f3dcc8', '#d9a77e', '#ffffff'];
+  cells.forEach(([P, name], i) => {
+    const x = (i % 3 - 1) * 1.5, y = 6.75 - Math.floor(i / 3) * 1.6, sk = skins[i % 4];
+    const hd = head(s, { r: 0.6, skin: new THREE.Color(sk).getHex(), p: [x, y, 0], face: face({ skin: sk }) });
+    updateFace(hd, P, { skin: sk });
+    hair(hd, 'bob', [0x5a3a24, 0x1b1714, 0xc4552a, 0xe0b54a][i % 4], 0.6, i);
+    label(s, name, [x, y - 0.76, 0.4], 0.19);
+  });
+  const c = new THREE.OrthographicCamera(-2.3, 2.3, 4.09, -4.09, 0.1, 50); c.position.set(0, 3.55, 12); c.lookAt(0, 3.55, 0);
   return { scene: s, camera: c, sub: '', post: { ao: 0.6, bloom: 0, grain: 0.02 } };
 }
 

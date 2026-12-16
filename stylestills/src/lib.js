@@ -13,6 +13,8 @@ export function rng(seed) {
   };
 }
 
+export const INK = '#15110f';
+
 export function makeGrad(levels, smooth = false) {
   const d = new Uint8Array(levels.flatMap((v) => [v, v, v, 255]));
   const t = new THREE.DataTexture(d, levels.length, 1, THREE.RGBAFormat);
@@ -21,7 +23,8 @@ export function makeGrad(levels, smooth = false) {
   return t;
 }
 // Rampe d'ombrage des personnages. 'toon' = 3 aplats nets ; 'flat' = quasi plat, ombre très douce (style @novembreville).
-export const STYLE = { grad: makeGrad([165, 220, 255]) };
+// outlineRef > 0 : contour d'épaisseur constante à l'écran, calibré à cette distance caméra (m) ; 0 = unités monde (historique).
+export const STYLE = { grad: makeGrad([165, 220, 255]), outlineRef: 0 };
 export function setShading(mode) {
   STYLE.grad = mode === 'flat' ? makeGrad([205, 228, 246, 255, 255], true) : makeGrad([165, 220, 255]);
   for (const k of [...cache.keys()]) if (k[0] === 't') cache.delete(k);
@@ -34,6 +37,15 @@ export function toon(color, opts = {}) {
   if (!cache.has(k)) cache.set(k, new THREE.MeshToonMaterial({ color, gradientMap: STYLE.grad, ...opts }));
   return cache.get(k);
 }
+// Registres de la charte (docs/CHARTE-GRAPHIQUE.md §0) : rampe d'ombrage explicite, indépendante de setShading().
+const REG = { doux: makeGrad([205, 228, 246, 255, 255], true), merveilleux: makeGrad([175, 215, 245, 255], true), menace: makeGrad([70, 150, 235]) };
+export function mat(color, register = 'doux', opts = {}) {
+  const k = 'r' + register + color + JSON.stringify(opts);
+  if (!cache.has(k)) cache.set(k, new THREE.MeshToonMaterial({ color, gradientMap: REG[register], ...opts }));
+  return cache.get(k);
+}
+// Matériau lumineux (yeux, flammes) : k > 1 dépasse le blanc et déclenche le bloom.
+export const glow = (hex, k) => new THREE.MeshBasicMaterial({ color: new THREE.Color(hex).multiplyScalar(k) });
 // Matériau doux pour les décors.
 export function soft(color, opts = {}) {
   const k = 's' + color + JSON.stringify(opts);
@@ -46,8 +58,11 @@ export function flat(color, opts = {}) {
 
 function outlineMat(thick, color = 0x15110f) {
   return new THREE.ShaderMaterial({
-    uniforms: { t: { value: thick }, c: { value: new THREE.Color(color) } },
-    vertexShader: `uniform float t; void main(){ vec3 p = position + normal * t;
+    uniforms: { t: { value: thick }, c: { value: new THREE.Color(color) }, ref: { value: STYLE.outlineRef } },
+    vertexShader: `uniform float t; uniform float ref; void main(){
+      float k = 1.0;
+      if (ref > 0.0) k = clamp(-(modelViewMatrix * vec4(position,1.0)).z / ref, 0.35, 1.8);
+      vec3 p = position + normal * t * k;
       gl_Position = projectionMatrix * modelViewMatrix * vec4(p,1.0); }`,
     fragmentShader: `uniform vec3 c; void main(){ gl_FragColor = vec4(c,1.0); }`,
     side: THREE.BackSide,
@@ -149,19 +164,26 @@ export function faceTexture(draw) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 8;
+  // vidéo : redessiner le même canevas (pas de nouvelle texture par image)
+  t.userData.redraw = (d) => { g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); api.lidColor = undefined; d(api); t.needsUpdate = true; };
   return t;
 }
 
 // Œil du style : grand blanc cerclé noir, pupille noire, reflets blancs.
-export function eye(f, lon, lat, { r = 0.26, look = [0, 0], pupil = 0.55, lid = 0, glow } = {}) {
-  f.ell(lon, lat, r, r * 1.05, glow ? glow.white : '#ffffff', '#15110f', 0.045);
+// slit ∈ [0,1] : pupille fendue verticale (registre menace).
+// sy ∈ ]0,1] : œil écrasé verticalement (clignement), pupille découpée dans le blanc.
+export function eye(f, lon, lat, { r = 0.26, look = [0, 0], pupil = 0.55, lid = 0, glow, slit = 0, sy = 1 } = {}) {
+  if (sy < 0.12) { f.path([[lon - r, lat], [lon + r, lat]], { lw: 0.04 }); return; }
+  f.ell(lon, lat, r, r * 1.05 * sy, glow ? glow.white : '#ffffff', '#15110f', 0.045);
+  if (sy < 1) { f.g.save(); const [x, y] = f.P(lon, lat); f.g.beginPath(); f.g.ellipse(x, y, (r * f.K) / Math.cos(lat), r * 1.05 * sy * f.K, 0, 0, Math.PI * 2); f.g.clip(); }
   const pr = r * pupil;
   const plon = lon + look[0] * (r - pr) * 0.8, plat = lat + look[1] * (r - pr) * 0.8;
-  f.ell(plon, plat, pr, pr * 1.08, glow ? glow.pupil : '#15110f');
-  if (!glow) {
+  f.ell(plon, plat, pr * (1 - 0.8 * slit), pr * (1.08 + 0.5 * slit), glow ? glow.pupil : '#15110f');
+  if (!glow && slit < 0.5) {
     f.ell(plon - pr * 0.35, plat + pr * 0.38, pr * 0.32, pr * 0.32, '#ffffff');
     f.ell(plon + pr * 0.35, plat - pr * 0.35, pr * 0.13, pr * 0.13, '#ffffff');
   }
+  if (sy < 1) { f.g.restore(); f.ell(lon, lat, r, r * 1.05 * sy, null, '#15110f', 0.045); }
   if (lid > 0) { // paupière (fatigue / suspicion)
     f.g.save();
     const [x, y] = f.P(lon, lat);
@@ -188,11 +210,20 @@ export function head(parent, { r = 0.5, skin = 0xe9c9a6, p = [0, 0, 0], face, ea
       new THREE.MeshBasicMaterial({ map: faceTexture(face), transparent: true, toneMapped: false, depthWrite: false }));
     m.renderOrder = 2;
     g.add(m);
+    g.userData.faceMesh = m;
   }
   if (ears) for (const sx of [-1, 1]) {
     part(g, new THREE.SphereGeometry(r * 0.17, 24, 16), toon(skin), { p: [sx * r * 0.97, -r * 0.05, 0], s: [0.6, 1, 1], o: o * 0.8 });
   }
   return g;
+}
+
+// Change le visage d'une tête existante (animation). key : si identique au précédent, rien n'est redessiné.
+export function setFace(hd, draw, key) {
+  const m = hd.userData.faceMesh;
+  if (!m || (key !== undefined && m.userData.key === key)) return;
+  m.userData.key = key;
+  m.material.map.userData.redraw(draw);
 }
 
 export function lerp(a, b, t) { return a + (b - a) * t; }

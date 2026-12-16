@@ -23,6 +23,7 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
 </head><body><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div><div id="banner"></div><div id="tag"></div><canvas id="qa" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none"></canvas>
 <script type="module">
 import * as THREE from 'three';
+import { STYLE } from '/src/lib.js';
 import { SCENES } from '/src/scenes.js';
 import { sceneDinner, sceneSquare } from '/src/scenes2.js';
 SCENES.push(sceneDinner, sceneSquare);
@@ -34,8 +35,11 @@ import { ZSCENES } from '/src/scenes5.js';
 SCENES.push(...ZSCENES);
 import { qaTrap } from '/src/qatest.js';
 SCENES.push(qaTrap);
+import { sheetFaceMix } from '/src/scenes3.js';
+SCENES.push(sheetFaceMix);
 await document.fonts.load('900 40px Fraunces'); await document.fonts.load('italic 900 40px Mont'); await document.fonts.load('800 40px Fraunces');
 const i = +new URLSearchParams(location.search).get('s');
+const ol = new URLSearchParams(location.search).get('ol'); if (ol) STYLE.outlineRef = +ol;
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
 r.setPixelRatio(1); r.setSize(1080, 1920);
 r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.0;
