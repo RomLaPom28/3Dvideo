@@ -39,6 +39,8 @@ import { sheetFaceMix } from '/src/scenes3.js';
 SCENES.push(sheetFaceMix);
 import { sheetSilhouettes, sheetTurn } from '/src/scenes6.js';
 SCENES.push(sheetSilhouettes, sheetTurn(0), sheetTurn(1));
+import { D_SCENES } from '/src/scenes7.js';
+SCENES.push(...D_SCENES);
 await document.fonts.load('900 40px Fraunces'); await document.fonts.load('italic 900 40px Mont'); await document.fonts.load('800 40px Fraunces');
 const i = +new URLSearchParams(location.search).get('s');
 const ol = new URLSearchParams(location.search).get('ol'); if (ol) STYLE.outlineRef = +ol;

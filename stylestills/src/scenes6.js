@@ -8,11 +8,11 @@ import { character, setPose, POSES, walk, CAST_B } from './rig.js';
 const ORDER = ['enfant', 'mince', 'corpulent', 'age', 'renard', 'creature'];
 // pose d'action et angle de vue qui la rend lisible en silhouette
 const ACTION = { enfant: [POSES.course, 1.2], mince: [walk(0.25), 1.2], corpulent: [POSES.poings, 0.3], age: [walk(0.25, 0.4), 1.2], renard: [POSES.course, 1.2], creature: [POSES.attaque, 0.9] };
-function label(parent, text, p, size, color) {
+export function label(parent, text, p, size, color) {
   const t = canvasTex(640, 96, (g, W, H) => { g.fillStyle = color; g.font = '800 60px Fraunces'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, W / 2, H / 2); });
   part(parent, new THREE.PlaneGeometry(size * 640 / 96, size), new THREE.MeshBasicMaterial({ map: t, transparent: true, toneMapped: false }), { p, o: 0, shadow: false });
 }
-const ortho = (cy, tilt = 0, w = 2.7) => { const c = new THREE.OrthographicCamera(-w, w, w * 16 / 9, -w * 16 / 9, 0.1, 80); c.position.set(0, cy + tilt, 20); c.lookAt(0, cy, 0); return c; };
+export const ortho = (cy, tilt = 0, w = 2.7) => { const c = new THREE.OrthographicCamera(-w, w, w * 16 / 9, -w * 16 / 9, 0.1, 80); c.position.set(0, cy + tilt, 20); c.lookAt(0, cy, 0); return c; };
 
 // Silhouettes noires : 6 profils au repos (2 rangées), puis les mêmes en action (2 rangées).
 export function sheetSilhouettes() {

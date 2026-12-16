@@ -139,6 +139,7 @@ function traits(J, hd, b, tr, M, o, R) {
 // shL, elL, haL, shR, elR, haR, hipL, knL, hipR, knR, tail ; plus lift (m) pour monter/descendre le bassin.
 // Les pieds restent à plat automatiquement (ftL/ftR s'ajoutent en correction).
 export function setPose(rig, P = {}) {
+  if (rig.chains) return poseChains(rig, P);
   const { J, rest } = rig;
   for (const k of Object.keys(J)) {
     if (k.startsWith('ft')) continue;
@@ -153,6 +154,33 @@ export function setPose(rig, P = {}) {
   const [th, sh] = rig.legs;
   const h = (s) => th * Math.cos(J['hip' + s].rotation.x) * Math.cos(J['hip' + s].rotation.z) + sh * Math.cos(J['hip' + s].rotation.x + J['kn' + s].rotation.x);
   J.hips.position.y = rig.hipY - (th + sh) + Math.max(h('L'), h('R')) + (P.lift || 0);
+}
+
+// Variante générique (animaux et créatures de beast.js, rigs qui déclarent rig.chains = [{ foot, sole, ground }]) :
+// mêmes clés et même sens que setPose ; les pieds de chaque chaîne restent à plat (quelle que soit la pose du bassin et du dos)
+// et le corps est posé au sol par cinématique directe (la semelle la plus basse touche y = 0, plus P.lift).
+// P.tail [x, y, z] est réparti sur tous les segments de la queue (rig.tails) ; tail0, tail1… restent pilotables un à un.
+const Z3 = [0, 0, 0], _q = new THREE.Quaternion(), _qr = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3();
+function poseChains(rig, P) {
+  const { J, rest, root } = rig, feet = new Set(rig.chains.map((c) => c.foot)), nt = (rig.tails || []).length;
+  for (const k of Object.keys(J)) {
+    if (feet.has(k)) continue;
+    const a = rest[k] || Z3, d = P[k] || Z3, t = nt && k.startsWith('tail') && P.tail ? P.tail : Z3;
+    J[k].rotation.set(a[0] + d[0] + t[0] / nt, a[1] + d[1] + t[1] / nt, a[2] + d[2] + t[2] / nt);
+  }
+  J.hips.position.y = rig.hipY;
+  root.updateMatrixWorld(true);
+  root.getWorldQuaternion(_qr).invert();
+  for (const c of rig.chains) { // orientation du parent dans le repère du personnage, compensée : semelle horizontale
+    const f = J[c.foot], d = P[c.foot] || Z3;
+    f.parent.getWorldQuaternion(_q).premultiply(_qr).invert();
+    f.quaternion.copy(_q).multiply(new THREE.Quaternion().setFromEuler(_e.set(d[0], d[1], d[2])));
+  }
+  root.updateMatrixWorld(true);
+  let min = Infinity;
+  for (const c of rig.chains) if (c.ground) min = Math.min(min, root.worldToLocal(c.sole.getWorldPosition(_v)).y);
+  J.hips.position.y += -min + (P.lift || 0);
+  root.updateMatrixWorld(true);
 }
 
 export function mixPose(a, b, t) {

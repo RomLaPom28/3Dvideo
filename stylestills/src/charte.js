@@ -90,7 +90,7 @@ export function drawFace(f, P, { skin = '#e9c9a6', glasses = false, mustache = f
     if (P.browW > 0) f.arc([xi, bi], [(xi + xo) / 2, (bi + bo) / 2 + bb], [xo, bo], { lw: P.browW });
   }
   // bouche : trait fermé, ou forme pleine (lèvre haute / basse) quand elle s'ouvre
-  if (P.mouthOpen < 0.005) f.path(mouthEdge(P, P.smile, P.wave), { lw: 0.028 });
+  if (P.mouth === false) { /* pas de bouche dessinée (museau 3D, beast.js) */ } else if (P.mouthOpen < 0.005) f.path(mouthEdge(P, P.smile, P.wave), { lw: 0.028 });
   else {
     const up = mouthEdge(P, P.smile * 0.2 - P.mouthOpen * P.round, P.wave), lo = mouthEdge(P, P.smile + P.mouthOpen, 0).reverse();
     f.path([...up, ...lo], { fill: '#6b2228', lw: 0.028, close: true });

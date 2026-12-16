@@ -37,6 +37,10 @@ Pour chaque image : la liste des défauts dans la console, l'image annotée dans
 
 **Non-régression** : `node render.mjs 24 --qa` rend une scène piège (`src/qatest.js`) qui contient chaque défaut connu. Elle doit sortir en ÉCHEC avec tous les pièges trouvés. Chaque nouveau bug rencontré y est ajouté avec sa règle.
 
+**Non-régression visuelle** (avant de livrer une évolution du moteur) : rendre les scènes existantes avant et après, puis
+`python3 tests/compare.py <dossier avant> out` (depuis `stylestills/`). La comparaison se fait sur images réduites 4 fois : les scènes avec post-traitement ne sont pas déterministes au pixel près (≈ 0,3 % de pixels de bruit d'un rendu à l'autre).
+Les planches de validation (`b_*`, `d_*`) empilent plusieurs rangées au-dessus du sol : le contrôle « objet qui flotte » n'a pas de sens pour elles.
+
 ## 3. Relecture humaine (ce que la machine ne juge pas)
 En pleine résolution, pas sur la planche réduite :
 1. Recadrage serré de chaque visage principal : expression lisible, regard dans la bonne direction.

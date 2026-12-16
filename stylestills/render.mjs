@@ -17,7 +17,8 @@ const ol = (args.find((a) => a.startsWith('--ol=')) || '').slice(5); // contour 
 let total = 0;
 const ids = (args.find((a) => /^[0-9,]+$/.test(a)) || '0,1,2,3,4,5,6,7').split(',').map(Number);
 const names = ['1_personnage', '2_chat', '3_dragon', '4_monstre', '5_ville', '6_nuit_horreur', '7_diner_v2', '8_place_v2', 'charte_expressions', 'charte_personnages', '9_dragon', '10_chat_chien', '11_vague_requin', '12_espace', '13_dragon_menace', '14_requin_menace',
-  'z1_horde', 'z2_zombie', 'z3_bunker03', 'z4_bunker09', 'z5_bunker13', 'z6_bunker47', 'z7_bunker100', 'z8_registre', 'qa_piege', 'charte_visages_mix', 'b_silhouettes', 'b_rotation_1', 'b_rotation_2'];
+  'z1_horde', 'z2_zombie', 'z3_bunker03', 'z4_bunker09', 'z5_bunker13', 'z6_bunker47', 'z7_bunker100', 'z8_registre', 'qa_piege', 'charte_visages_mix', 'b_silhouettes', 'b_rotation_1', 'b_rotation_2',
+  'd_rotation_1', 'd_rotation_2', 'd_rotation_3', 'd_poses_1', 'd_poses_2', 'd_allures', 'd_echelle', 'd_silhouettes'];
 fs.mkdirSync(path.join(root, 'out'), { recursive: true });
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 for (const i of ids) {

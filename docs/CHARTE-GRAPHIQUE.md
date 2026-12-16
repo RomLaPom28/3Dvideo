@@ -61,6 +61,26 @@ On varie en priorité la coiffure (`curly`, `bowl`, `bun`, `spiky`, `ponytail`, 
 - Limite connue : avec une tête de 0,5, un geste de bras d'enfant au-dessus ou devant la tête n'est pas lisible de face. Montrer ses gestes de profil ou de trois-quarts, ou jouer la tête et le corps.
 Planches : `out/b_silhouettes.png` (repos et action, tout en noir), `out/b_rotation_1.png`, `out/b_rotation_2.png` (face, trois-quarts, profil).
 
+## 4 bis. Animaux et créatures (phase D, `src/beast.js`)
+`beast(parent, fiche)` construit un animal ou une créature articulé à partir d'une **fiche de données**. Aucun code par espèce.
+- Espèces de validation (`SPECIES`) : `renard`, `loup`, `ours`, `lapin`, `dragonnet` (merveilleux), `gardien` (bipède, menace).
+- Nouvelle espèce ou variante : `species('loup', { name: 'Louveteau', size: 0.55, head: { r: 0.34 } })` (fusion profonde, l'original n'est pas modifié).
+- Fiche (valeurs par défaut dans `BEAST_DEFAULT`) :
+  - `stance` : `quad` ou `biped` ; `register` : `doux`, `merveilleux`, `menace` ; `size` : échelle globale (le contour reste constant).
+  - `body` : `len` (bassin → poitrail), rayons `hip` / `belly` / `chest`, `width`, `tall`, `hump` (garrot), `lean` (bipède penché).
+  - `neck` : `len`, `rad`, `angle` (0 = horizontal, π/2 = vertical).
+  - `head` : `r`, `skull` [l, h, p], `mood` (humeurs de `charte.js`), `eyes` { x, y, r, pupil, slit, glow }, `muzzle` { len, w, h, tip, drop, pitch } (relatifs à `r`), `nose`, `nostrils`, `ears` { type `pointy` / `round` / `long` / `floppy` / `none`, size, spread, lat, tilt, back }, `cheeks` (touffes), `fangs`, `teeth`, `incisors`, `horns` { type `curved` / `straight` / `ram` / `antlers`, len, rad, spread }.
+  - `front` / `hind` : `len`, `rad`, `thigh`, `paw`, `foot`, `legs` = préréglage `LEGS` (`digiF`, `digiH`, `plantiF`, `plantiH`, `hopH`, `bipedH`, `arm`).
+  - `tail` : `shape` `taper` / `bushy` / `puff` / `none`, `len`, `rad`, `n` segments, `droop`, `curve`, `tip`, `spikes`.
+  - Appendices : `claws`, `spikes` (épines dorsales), `ruff` (collier de fourrure), `wings` { type `bat` / `feather`, span, chord, raise, sweep, fold }.
+  - `colors` : `fur`, `belly`, `muzzle`, `head` (crâne d'os…), `sock`, `mask`, `socket` (orbites), `nose`, `inner`, `horn`, `claw`, `wing`, `spike`, `tip`, `ruff`, `mouth`.
+- Articulations : `hips`, `spine`, `chest`, `neck`, `head`, `jaw`, `earL/R`, pattes avant `shL/elL/wrL/haL` (bras du bipède), pattes arrière `hipL/knL/hkL/ftL`, queue `tail0…`, ailes `wingL/R` + pointe `wingLt/Rt`.
+- Animation : `setPose()` / `mixPose()` de `rig.js` (mêmes conventions ; pieds à plat et corps posé au sol automatiquement, par cinématique directe). `P.tail` se répartit sur toute la queue.
+  Allures `gait(phase, 'walk' | 'trot' | 'gallop')`, `tailWag(phase)`, `flap(phase)` ; poses `BEAST_POSES` : `alerte`, `regarde`, `renifle`, `hurle`, `grogne`, `dresse`, `bondit`, `rugit`, `ailes`. Un bipède utilise aussi `walk()` et `POSES` de `rig.js`.
+- Pas de cinématique inverse : une patte posée sur une marche se règle à la main.
+Planches : `out/d_rotation_1..3.png` (face, 3/4, profil), `d_poses_1..2.png`, `d_allures.png` (cycles image par image), `d_echelle.png` (tailles réelles avec les humains), `d_silhouettes.png`.
+Tests : `node tests/beast.test.mjs` (47 tests : sol, pieds à plat, déterminisme, taille, compatibilité `rig.js`).
+
 ## 5. Lumière par genre
 | Genre | Ciel / fond | Lumière principale | Effets |
 |---|---|---|---|
