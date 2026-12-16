@@ -180,6 +180,7 @@ export function eye(f, lon, lat, { r = 0.26, look = [0, 0], pupil = 0.55, lid = 
 export function head(parent, { r = 0.5, skin = 0xe9c9a6, p = [0, 0, 0], face, ears = true, o = 0.035 }) {
   const g = new THREE.Group();
   g.position.set(...p);
+  g.userData.head = { r, face: !!face };
   parent.add(g);
   part(g, new THREE.SphereGeometry(r, 64, 48), toon(skin), { o }).children[0].receiveShadow = false; // peau propre, sans ombres de mèches
   if (face) {

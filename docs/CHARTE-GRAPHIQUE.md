@@ -62,6 +62,7 @@ On varie en priorité la coiffure (`curly`, `bowl`, `bun`, `spiky`, `ponytail`, 
 ACES, désaturation de 14 %, léger réchauffement, grain fixe, vignette. Le bloom ne touche que ce qui dépasse le blanc (lampes, flammes, yeux lumineux).
 
 ## 8. Pièges connus
+Contrôle automatique obligatoire avant livraison : `node render.mjs <indices> --qa` (voir `docs/PROCESS-QA.md`). Zéro erreur pour livrer.
 - Le flou de profondeur (BokehPass) efface les contours : ne pas l'utiliser.
 - Seuil de bloom sous 1 : les yeux blancs se mettent à briller.
 - Lumière ponctuelle trop proche d'une tête : le visage est brûlé. Garder plus d'1 m.

@@ -23,7 +23,8 @@ Respecter `CLAUDE.md` : tout est fonction de t, pas de `Math.random`, ne jamais 
    `python tools/voice_lines.py public/<id>/lines.json public/<id>` → `voice.wav` + `words.json` (temps au mot).
 2. **Plan de tournage** : 6 à 8 plans, ancrés sur les mots de `words.json`. Coupes franches ; travelling lent ou grue dans chaque plan. Alterner les échelles : large, plan moyen, gros plan visage, contrechamp. Toujours garder le personnage dans le cadre : en 9:16, le champ horizontal est étroit.
 3. **Scène** : copier `ForestEncounter.tsx` vers `src/proto3d/<Nom>.tsx`. Remplacer les clés de pose (`Key<Pose>[]`), d'expression et de créature, puis les plans (`SHOTS`). Déclarer la composition dans `src/Root.tsx`.
-4. **Planche avant tout rendu** :
+4. **Contrôle qualité** : appliquer `docs/PROCESS-QA.md` (règles de mise en scène, `--qa` sur les images fixes, zéro erreur, relecture en pleine résolution).
+   **Planche avant tout rendu** :
    `node tools/stills_sheet.mjs <Composition> out/<id>_sheet.png 1,3,5,... 0.3 8`
    La regarder. Corriger cadrages, lisibilité et luminosité au timecode près. Recommencer jusqu'à ce que ce soit propre (2 à 4 tours).
 5. **Bruitages** : copier `tools/sfx_forest.py`, recaler les instants sur la nouvelle timeline, générer `public/<id>/sfx.wav`.

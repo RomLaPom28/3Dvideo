@@ -20,7 +20,7 @@ html,body{margin:0;background:#000;width:1080px;height:1920px;overflow:hidden}
 #vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%)}
 </style>
 <script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
-</head><body><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div><div id="banner"></div><div id="tag"></div>
+</head><body><canvas id="c"></canvas><div id="vig"></div><div id="sub"></div><div id="banner"></div><div id="tag"></div><canvas id="qa" style="position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none"></canvas>
 <script type="module">
 import * as THREE from 'three';
 import { SCENES } from '/src/scenes.js';
@@ -32,6 +32,8 @@ import { sceneDragonNight, sceneSharkBelow } from '/src/scenes4.js';
 SCENES.push(sceneDragonNight, sceneSharkBelow);
 import { ZSCENES } from '/src/scenes5.js';
 SCENES.push(...ZSCENES);
+import { qaTrap } from '/src/qatest.js';
+SCENES.push(qaTrap);
 await document.fonts.load('900 40px Fraunces'); await document.fonts.load('italic 900 40px Mont'); await document.fonts.load('800 40px Fraunces');
 const i = +new URLSearchParams(location.search).get('s');
 const r = new THREE.WebGLRenderer({ canvas: document.getElementById('c'), antialias: true, preserveDrawingBuffer: true });
@@ -80,5 +82,10 @@ if (post) {
   }));
   c.render();
 } else r.render(scene, camera);
+if (new URLSearchParams(location.search).has('qa')) {
+  const { runQA, drawOverlay } = await import('/src/qa.js');
+  window.__qa = runQA({ scene, camera, sub, tag, banner, canvas: document.getElementById('c') });
+  drawOverlay(window.__qa, document.getElementById('qa'));
+}
 window.__done = true;
 </script></body></html>

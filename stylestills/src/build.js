@@ -27,6 +27,7 @@ export function human(parent, o) {
   } = o;
   const g = new THREE.Group();
   g.position.set(...p); g.rotation.y = ry; g.scale.setScalar(scale);
+  g.userData.actor = o.name || 'personnage';
   parent.add(g);
   // jambes et chaussures
   for (const sx of [-1, 1]) {
